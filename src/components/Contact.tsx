@@ -46,14 +46,12 @@ export default function Contact() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('sending');
-    setTimeout(() => {
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setStatus(''), 3000);
-    }, 1500);
+    const subject = encodeURIComponent(formData.subject || `Message from ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\n${formData.name} <${formData.email}>`);
+    setStatus('opened');
+    window.location.href = `mailto:faridsavarudin@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const reveal = (delay = 0) =>
@@ -199,17 +197,17 @@ export default function Contact() {
             disabled={status === 'sending'}
             className="w-full rounded-md bg-signal-amber py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-[#f0b358] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {status === 'sending' ? 'Sending...' : 'Send Message'}
+            Send by email
           </button>
 
           <p aria-live="polite" className="min-h-[1.5rem]">
-            {status === 'success' && (
+            {status === 'opened' && (
               <motion.span
                 initial={reduce ? false : { opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="block rounded-md border border-signal-green/40 bg-signal-green/10 px-4 py-3 text-sm text-signal-green"
               >
-                Message sent successfully! I&apos;ll get back to you soon.
+                Your email app should open with the message filled in. If nothing opens, write to faridsavarudin@gmail.com directly.
               </motion.span>
             )}
           </p>
