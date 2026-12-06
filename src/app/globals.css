@@ -63,12 +63,11 @@ body { font-feature-settings: "ss01"; }
 .stats .reading { font-variant-numeric: tabular-nums; font-size: var(--text-3xl); display: block; margin-block: var(--space-xs); }
 .stats .panel__note { color: var(--color-muted); font-size: var(--text-sm); }
 .stats--hero { grid-template-columns: 1fr; }
-.stats--hero .lead-panel { padding: var(--space-2xl) var(--space-xl); }
-.stats--hero .lead-panel .reading { font-size: var(--text-display); }
+.stats--hero .lead-panel { padding: var(--space-xl); }
 .stats--hero .pair { color: var(--color-ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-hair); background: var(--color-rule); padding: 0; }
 .stats--hero .pair > * { background: var(--color-paper-2); color: var(--color-ink); padding: var(--space-lg); min-width: 0; }
 .stats--hero .pair .word { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); letter-spacing: var(--tracking-display); line-height: 1.05; color: var(--color-ink); display: block; margin-block: var(--space-xs); }
-.stats--hero .lead-panel .reading { font-variant-numeric: tabular-nums; display: block; margin-block: var(--space-xs); }
+.stats--hero .word--lead { font-size: var(--text-display-s); }
 .stats--hero .panel__note { color: var(--color-muted); font-size: var(--text-sm); }
 
 /* ---------- the trail ---------- */

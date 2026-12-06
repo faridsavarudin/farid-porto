@@ -14,7 +14,7 @@ export default function Home() {
     name: "Farid Savarudin",
     alternateName: "Farid Savarudin Full-Stack Developer",
     jobTitle: "Full-Stack & Mobile Engineer",
-    description: "Full-stack and mobile engineer with 9 years of professional experience in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Based in Bandung, Indonesia.",
+    description: "Full-stack and mobile engineer working in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Based in Bandung, Indonesia.",
     url: "https://faridsavarudin.vercel.app",
     image: "https://faridsavarudin.vercel.app/opengraph-image",
     sameAs: [

@@ -47,8 +47,8 @@ export default async function Image() {
 
         <div style={{ display: 'flex', alignItems: 'stretch', border: `1px solid ${rule}`, background: panel, borderRadius: 10 }}>
           <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
-            <span style={{ fontSize: 20, color: muted }}>Experience</span>
-            <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>9 years</span>
+            <span style={{ fontSize: 20, color: muted }}>Web</span>
+            <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>Next.js</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
             <span style={{ fontSize: 20, color: muted }}>Mobile</span>

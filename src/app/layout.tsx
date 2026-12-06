@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     default: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI) | Portfolio",
     template: "%s | Farid Savarudin"
   },
-  description: "Full-stack and mobile engineer with 9 years of experience: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Based in Bandung, open to hybrid and remote opportunities.",
+  description: "Full-stack and mobile engineer: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Based in Bandung, open to hybrid and remote opportunities.",
   applicationName: "Farid Savarudin Portfolio",
   icons: {
     icon: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   classification: "Portfolio Website",
   openGraph: {
     title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
-    description: "Full-stack and mobile engineer, 9 years. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Based in Bandung.",
+    description: "Full-stack and mobile engineer. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Based in Bandung.",
     url: "/",
     siteName: "Farid Savarudin Portfolio",
     locale: "en_US",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@faridsavarudin",
     title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
-    description: "Full-stack and mobile engineer | 9 years | Flutter | Python / FastAPI | Laravel | PostgreSQL | React | Astro | Kotlin | AI-assisted development | Bandung",
+    description: "Full-stack and mobile engineer | Flutter | Python / FastAPI | Laravel | PostgreSQL | React | Astro | Kotlin | AI-assisted development | Bandung",
     creator: "@faridsavarudin",
     images: {
       url: "/opengraph-image",
