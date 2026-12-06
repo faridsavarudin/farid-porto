@@ -1,7 +1,5 @@
 'use client';
 
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { FaTimes } from 'react-icons/fa';
 import { useState, useEffect, useRef } from 'react';
 import Section from './Section';
 import SectionHeader from './SectionHeader';
@@ -382,7 +380,6 @@ export default function Projects() {
     },
   ];
 
-  const reduce = useReducedMotion();
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
 
@@ -409,206 +406,124 @@ export default function Projects() {
   const headingId = 'project-modal-title';
 
   return (
-    <Section id="projects">
+    <Section id="projects" tint="raised">
       <SectionHeader
-        index="03"
-        label="Projects"
-        title="My Projects"
-        intro="A selection of recent work — a full-stack deployment pipeline, a government monitoring platform, realtime systems for connected devices, a Kotlin Multiplatform app, Flutter apps, and earlier Android delivery"
+        title="Projects"
+        intro="A record of recent work, newest first: what was built, by which role, over what period. Open any entry for the detail."
       />
 
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="trail">
         {projects.map((project, index) => (
-          <motion.li
-            key={index}
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.4,
-              delay: Math.min((index % 3) * 0.05, 0.15),
-              ease: 'easeOut',
-            }}
-          >
-            <article
-              role="button"
-              tabIndex={0}
+          <li key={index}>
+            <button
+              type="button"
+              className="trail__item"
               aria-haspopup="dialog"
               aria-label={`View details: ${project.title}`}
               onClick={() => setSelectedProject(project)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedProject(project);
-                }
-              }}
-              className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-ink-800 bg-ink-900/50 p-6 transition-colors duration-200 hover:border-ink-600 hover:bg-ink-900"
             >
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${project.color} opacity-50 transition-opacity group-hover:opacity-100`}
-              />
-
-              <div className="flex items-center justify-between text-xs text-ink-500">
-                <span className="text-signal-amber">P-{String(index + 1).padStart(2, '0')}</span>
-                <span>{project.dateRange}</span>
-              </div>
-
-              <h3 className="mt-4 font-display text-[1.05rem] font-medium leading-snug text-ink-50">
-                {project.title}
-              </h3>
-              <p className="mt-1 text-xs text-ink-500">{project.company}</p>
-
-              <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-400">
-                {project.description}
-              </p>
-
-              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-ink-800 pt-4 text-xs">
-                <dt className="text-ink-600">role</dt>
-                <dt className="text-ink-600">duration</dt>
-                <dd className="truncate text-ink-300" title={project.role}>
-                  {project.role}
-                </dd>
-                <dd className="text-ink-300">{project.duration}</dd>
-              </dl>
-
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {project.technologies.slice(0, 4).map((tech, techIndex) => (
-                  <li
-                    key={techIndex}
-                    className="rounded border border-ink-800 px-2 py-0.5 font-mono text-[0.7rem] text-ink-400"
-                  >
-                    {tech}
-                  </li>
-                ))}
-                {project.technologies.length > 4 && (
-                  <li className="rounded px-2 py-0.5 font-mono text-[0.7rem] text-ink-600">
-                    +{project.technologies.length - 4}
-                  </li>
-                )}
-              </ul>
-
-              <span className="mt-5 text-sm text-ink-500 transition-colors group-hover:text-signal-amber">
-                View details →
+              <span className="when trail__when">{project.dateRange}</span>
+              <span>
+                <span className="trail__title">{project.title}</span>
+                <span className="who trail__who">{project.role}, {project.duration}</span>
+                <span className="trail__why">{project.description}</span>
+                <span className="trail__chips">
+                  {project.technologies.slice(0, 4).map((tech, techIndex) => (
+                    <span key={techIndex} className="chip chip--cool">
+                      {tech}
+                    </span>
+                  ))}
+                  {project.technologies.length > 4 && (
+                    <span className="chip">+{project.technologies.length - 4}</span>
+                  )}
+                </span>
               </span>
-            </article>
-          </motion.li>
+              <span className="trail__open">View details</span>
+            </button>
+          </li>
         ))}
-      </ul>
+      </ol>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink-950/85 p-4 backdrop-blur-sm sm:items-center"
-            onClick={() => setSelectedProject(null)}
+      {selectedProject && (
+        <div className="modal-backdrop" onClick={() => setSelectedProject(null)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={headingId}
+            className="modal"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby={headingId}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
-              animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="my-auto w-full max-w-3xl overflow-hidden rounded-xl border border-ink-800 bg-ink-900"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="relative border-b border-ink-800 p-6 pr-14">
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${selectedProject.color}`}
-                />
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Close"
-                  className="absolute right-4 top-4 rounded p-2 text-ink-400 transition-colors hover:text-ink-50"
-                >
-                  <FaTimes className="text-lg" />
-                </button>
-                <p className="text-sm text-ink-400">
-                  {selectedProject.dateRange}, {selectedProject.company}
-                </p>
-                <h2
-                  id={headingId}
-                  className="mt-3 font-display text-2xl font-semibold leading-tight text-ink-50"
-                >
-                  {selectedProject.title}
-                </h2>
+            <div className="modal__head">
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close"
+                className="modal__close"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+              <p className="when">
+                {selectedProject.dateRange}, {selectedProject.company}
+              </p>
+              <h2 id={headingId}>{selectedProject.title}</h2>
+            </div>
+
+            <div className="modal__body">
+              <p>{selectedProject.description}</p>
+
+              <div>
+                <h3>Key highlights</h3>
+                <ul className="list">
+                  {selectedProject.highlights.map((highlight, index) => (
+                    <li key={index}>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="max-h-[70vh] space-y-8 overflow-y-auto p-6">
-                <p className="text-[0.975rem] leading-relaxed text-ink-300">
-                  {selectedProject.description}
-                </p>
-
-                <div>
-                  <h3 className="mono-label mb-3">Key Highlights</h3>
-                  <ul className="space-y-2.5">
-                    {selectedProject.highlights.map((highlight, index) => (
-                      <li key={index} className="flex gap-3 text-sm leading-relaxed text-ink-300">
-                        <span className="mt-1 text-signal-green" aria-hidden="true">
-                          ▸
-                        </span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="mono-label mb-3">Technical Challenges</h3>
-                  <ul className="space-y-2.5">
-                    {selectedProject.challenges.map((challenge, index) => (
-                      <li key={index} className="flex gap-3 text-sm leading-relaxed text-ink-300">
-                        <span className="mt-1 text-signal-red" aria-hidden="true">
-                          ▸
-                        </span>
-                        <span>{challenge}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="mono-label mb-3">Impact &amp; Results</h3>
-                  <p className="text-sm leading-relaxed text-ink-300">{selectedProject.impact}</p>
-                </div>
-
-                <div className="grid gap-6 border-t border-ink-800 pt-6 sm:grid-cols-2">
-                  <div>
-                    <h4 className="mono-label mb-3">Technology Stack</h4>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {selectedProject.technologies.map((tech, index) => (
-                        <li
-                          key={index}
-                          className="rounded border border-ink-800 px-2 py-0.5 font-mono text-[0.72rem] text-ink-400"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <dl className="space-y-4 text-sm">
-                    <div>
-                      <dt className="mono-label">Project Duration</dt>
-                      <dd className="mt-1 text-ink-200">{selectedProject.duration}</dd>
-                    </div>
-                    <div>
-                      <dt className="mono-label">My Role</dt>
-                      <dd className="mt-1 text-ink-200">{selectedProject.role}</dd>
-                    </div>
-                  </dl>
-                </div>
+              <div>
+                <h3>Technical challenges</h3>
+                <ul className="list bad">
+                  {selectedProject.challenges.map((challenge, index) => (
+                    <li key={index}>
+                      <span>{challenge}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div>
+                <h3>Impact and results</h3>
+                <p>{selectedProject.impact}</p>
+              </div>
+
+              <div>
+                <h3>Technology stack</h3>
+                <ul className="trail__chips">
+                  {selectedProject.technologies.map((tech, index) => (
+                    <li key={index} className="chip chip--cool">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <dl className="modal__meta">
+                <div>
+                  <dt>Project duration</dt>
+                  <dd>{selectedProject.duration}</dd>
+                </div>
+                <div>
+                  <dt>My role</dt>
+                  <dd>{selectedProject.role}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      )}
     </Section>
   );
 }

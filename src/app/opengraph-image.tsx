@@ -10,6 +10,14 @@ export const size = {
 
 export const contentType = 'image/png'
 
+const ground = '#0d1013'
+const panel = '#15191c'
+const rule = '#2d3135'
+const ink = '#eceff2'
+const ink2 = '#c3c8cc'
+const muted = '#9da2a8'
+const accent = '#f7b83d'
+
 export default async function Image() {
   return new ImageResponse(
     (
@@ -20,77 +28,40 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#090d12',
-          color: '#c9d4de',
+          background: ground,
+          color: ink2,
           fontFamily: 'sans-serif',
           padding: '72px',
-          position: 'relative',
         }}
       >
-        {/* engineering grid */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(to right, rgba(122,143,163,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(122,143,163,0.06) 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-          }}
-        />
-        {/* horizon glow */}
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            bottom: 0,
-            width: '760px',
-            height: '420px',
-            background:
-              'radial-gradient(closest-side, rgba(231,163,62,0.16), transparent)',
-          }}
-        />
+        <div style={{ display: 'flex', fontSize: 28, color: muted }}>Bandung, Indonesia</div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, zIndex: 1 }}>
-          <span style={{ fontSize: 22, fontFamily: 'monospace', letterSpacing: 4, color: '#8698a9' }}>
-            Flutter, Python / FastAPI, AI-assisted development
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', zIndex: 1 }}>
-          <div
-            style={{
-              fontSize: 92,
-              fontWeight: 700,
-              color: '#f4f7f9',
-              letterSpacing: -2,
-              lineHeight: 1.05,
-            }}
-          >
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 96, fontWeight: 500, color: ink, letterSpacing: -3, lineHeight: 1.02 }}>
             Farid Savarudin
           </div>
-          <div style={{ fontSize: 34, color: '#a9b8c6', marginTop: 18 }}>
-            Full-Stack &amp; Mobile Engineer
+          <div style={{ fontSize: 40, color: ink2, marginTop: 20 }}>
+            Full-stack and mobile engineer
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            zIndex: 1,
-            fontFamily: 'monospace',
-            fontSize: 22,
-            color: '#8698a9',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e15656' }} />
-            <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e7a33e' }} />
-            <span style={{ width: 12, height: 12, borderRadius: 12, background: '#43c08d' }} />
-            <span style={{ marginLeft: 8, color: '#5a6f83' }}>9 years across mobile, backend, web and AI agents</span>
+        <div style={{ display: 'flex', alignItems: 'stretch', border: `1px solid ${rule}`, background: panel, borderRadius: 10 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
+            <span style={{ fontSize: 20, color: muted }}>Experience</span>
+            <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>9 years</span>
           </div>
-          <span>faridsavarudin.vercel.app</span>
+          <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
+            <span style={{ fontSize: 20, color: muted }}>Mobile</span>
+            <span style={{ fontSize: 34, color: accent, marginTop: 4 }}>Flutter</span>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
+            <span style={{ fontSize: 20, color: muted }}>Backend</span>
+            <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>FastAPI</span>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px' }}>
+            <span style={{ fontSize: 20, color: muted }}>Builds with</span>
+            <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>AI agents</span>
+          </div>
         </div>
       </div>
     ),

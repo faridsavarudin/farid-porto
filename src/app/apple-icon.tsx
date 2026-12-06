@@ -13,7 +13,7 @@ export default function AppleIcon() {
     (
       <div
         style={{
-          background: '#0d131a',
+          background: '#0d1013',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -23,7 +23,7 @@ export default function AppleIcon() {
           position: 'relative',
         }}
       >
-        <span style={{ fontSize: 92, fontWeight: 700, color: '#e7edf2', letterSpacing: -4 }}>
+        <span style={{ fontSize: 92, fontWeight: 700, color: '#eceff2', letterSpacing: -4 }}>
           fs
         </span>
         <span
@@ -33,7 +33,7 @@ export default function AppleIcon() {
             top: 48,
             width: 18,
             height: 74,
-            background: '#e7a33e',
+            background: '#f7b83d',
           }}
         />
         <span
@@ -43,7 +43,7 @@ export default function AppleIcon() {
             bottom: 34,
             width: 120,
             height: 5,
-            background: '#43c08d',
+            background: '#6ebcfc',
           }}
         />
       </div>

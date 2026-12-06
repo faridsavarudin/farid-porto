@@ -140,21 +140,15 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
       
-      <main className="relative min-h-screen bg-ink-950 text-ink-200 selection:bg-signal-amber/30">
-        <div
-          className="pointer-events-none fixed inset-0 signal-grid opacity-60"
-          aria-hidden="true"
-        />
-        <div className="relative">
-          <Navbar />
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Contact />
-          <Footer />
-        </div>
+      <Navbar />
+      <main>
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }

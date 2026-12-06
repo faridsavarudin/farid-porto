@@ -1,123 +1,27 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
-
 /**
- * A diagrammatic motif of the stack described in the copy: mobile, web, an
- * n8n automation and an AI agent all talking to one API. Decorative (aria-hidden).
+ * Hero panels: one lead panel and a pair, cut from one surface. The words are
+ * the page's own facts (years, the two stacks), not metrics.
  */
-const nodes = [
-  { id: 'mobile', label: 'flutter app', y: 46 },
-  { id: 'web', label: 'web dashboard', y: 132 },
-  { id: 'automation', label: 'n8n workflow', y: 218 },
-  { id: 'agent', label: 'AI agent', y: 304 },
-];
-
-const edges = [
-  { y: 46, label: 'REST' },
-  { y: 132, label: 'REST' },
-  { y: 218, label: 'webhook' },
-  { y: 304, label: 'OpenAPI' },
-];
-
-const HUB_X = 338;
-const HUB_Y = 175;
-const NODE_X = 52;
-
 export default function SystemDiagram() {
-  const reduce = useReducedMotion();
-
   return (
-    <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-5 shadow-[inset_0_1px_0_var(--inset-highlight)]">
-      <div className="mb-4 flex items-center justify-between">
-        <span className="mono-label">one api, four clients</span>
-        <span className="flex items-center gap-1.5 text-xs text-ink-500">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal-green" /> live
-        </span>
+    <div className="panels stats--hero" role="group" aria-label="At a glance">
+      <div className="lead-panel">
+        <p className="panel__title">Production experience</p>
+        <span className="reading">9 years</span>
+        <p className="panel__note">Mobile, backend and web</p>
       </div>
-
-      <svg
-        viewBox="-70 0 450 350"
-        className="w-full"
-        role="img"
-        aria-hidden="true"
-        fill="none"
-      >
-        {/* edges */}
-        {edges.map((edge, i) => {
-          const d = `M ${NODE_X + 12} ${nodes[i].y} C 150 ${nodes[i].y}, 220 ${HUB_Y}, ${HUB_X - 14} ${HUB_Y}`;
-          return (
-            <g key={edge.label + i}>
-              <path d={d} stroke="#273545" strokeWidth={1.5} />
-              <motion.path
-                d={d}
-                stroke="#43c08d"
-                strokeWidth={1.5}
-                strokeDasharray="4 10"
-                initial={{ strokeDashoffset: 0 }}
-                animate={reduce ? undefined : { strokeDashoffset: -140 }}
-                transition={{ duration: 3.5 + i, repeat: Infinity, ease: 'linear' }}
-                opacity={0.7}
-              />
-              <text
-                x={150}
-                y={(nodes[i].y + HUB_Y) / 2 - 6}
-                className="fill-ink-500 font-mono"
-                fontSize={9}
-                letterSpacing={1}
-              >
-                {edge.label}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* device nodes */}
-        {nodes.map((n) => (
-          <g key={n.id}>
-            <rect
-              x={NODE_X - 12}
-              y={n.y - 12}
-              width={24}
-              height={24}
-              rx={5}
-              className="fill-ink-850 stroke-ink-700"
-              strokeWidth={1.5}
-            />
-            <circle cx={NODE_X} cy={n.y} r={2.5} className="fill-signal-green" />
-            <text
-              x={NODE_X - 20}
-              y={n.y + 3}
-              textAnchor="end"
-              className="fill-ink-400 font-mono"
-              fontSize={10}
-            >
-              {n.label}
-            </text>
-          </g>
-        ))}
-
-        {/* control-centre hub */}
-        <rect
-          x={HUB_X - 14}
-          y={HUB_Y - 22}
-          width={28}
-          height={44}
-          rx={6}
-          className="fill-ink-850 stroke-signal-amber"
-          strokeWidth={1.5}
-        />
-        <circle cx={HUB_X} cy={HUB_Y} r={3} className="fill-signal-amber" />
-        <text
-          x={HUB_X}
-          y={HUB_Y + 40}
-          textAnchor="middle"
-          className="fill-ink-400 font-mono"
-          fontSize={10}
-        >
-          fastapi
-        </text>
-      </svg>
+      <div className="pair">
+        <div>
+          <p className="panel__title">Mobile</p>
+          <span className="word">Flutter</span>
+          <p className="panel__note">Riverpod, BLoC, Kotlin</p>
+        </div>
+        <div>
+          <p className="panel__title">Backend</p>
+          <span className="word">FastAPI</span>
+          <p className="panel__note">PostgreSQL, Laravel</p>
+        </div>
+      </div>
     </div>
   );
 }
