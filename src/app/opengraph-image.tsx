@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
-export const alt = 'Farid Savarudin - Android & Kotlin Multiplatform Engineer'
+export const alt = 'Farid Savarudin - Full-Stack & Mobile Engineer'
 export const size = {
   width: 1200,
   height: 630,
@@ -52,7 +52,7 @@ export default async function Image() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, zIndex: 1 }}>
           <span style={{ fontSize: 22, fontFamily: 'monospace', letterSpacing: 4, color: '#8698a9' }}>
-            ANDROID · KOTLIN MULTIPLATFORM · REALTIME SYSTEMS
+            FLUTTER · PYTHON / FASTAPI · AI-ASSISTED DEVELOPMENT
           </span>
         </div>
 
@@ -69,7 +69,7 @@ export default async function Image() {
             Farid Savarudin
           </div>
           <div style={{ fontSize: 34, color: '#a9b8c6', marginTop: 18 }}>
-            Android &amp; Kotlin Multiplatform Engineer
+            Full-Stack &amp; Mobile Engineer
           </div>
         </div>
 

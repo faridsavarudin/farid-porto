@@ -25,6 +25,53 @@ export default function Projects() {
 
   const projects: ProjectDetail[] = [
     {
+      title: "SEO Pulse — Astro + FastAPI + PostgreSQL + n8n",
+      dateRange: "Dec 2026",
+      company: "Personal project (github.com/faridsavarudin/seo-pulse)",
+      description: "SEO metrics dashboard on a Linux VPS: a FastAPI and PostgreSQL API, an Astro / TypeScript frontend behind a Caddy reverse proxy, GitHub Actions CI with SSH deploy, and a daily n8n workflow that asks an LLM for a short summary of the metrics. The data shown is sample data.",
+      highlights: [
+        "FastAPI, SQLAlchemy and Alembic migrations with token-protected writes, covered by pytest",
+        "Astro and TypeScript frontend served through Caddy, which also reverse-proxies the API",
+        "Four containers (database, API, web, n8n) managed with Docker Compose on Ubuntu",
+        "GitHub Actions runs lint, tests, Astro check and build on every push, then deploys over SSH with a dedicated deploy key",
+        "Daily n8n workflow (schedule plus webhook) that reads the metrics, asks an LLM through an OpenAI-compatible endpoint for a three-point summary that flags drops, and saves it through the API"
+      ],
+      challenges: [
+        "Keeping the n8n editor off the public internet while the workflow still reaches the API",
+        "Making the LLM endpoint configurable so the same workflow runs against any OpenAI-compatible gateway",
+        "Running Postgres, the API, Caddy and n8n comfortably on a small VPS"
+      ],
+      impact: "A small but complete pipeline from schema to deployment: push to main, CI passes, the server updates itself, and the dashboard shows a fresh AI-written summary each morning.",
+      technologies: ["Python", "FastAPI", "PostgreSQL", "Alembic", "Astro", "TypeScript", "Docker Compose", "Caddy", "GitHub Actions", "n8n", "LLM API"],
+      duration: "1 week",
+      role: "Solo project",
+      color: "from-emerald-600 to-teal-600"
+    },
+    {
+      title: "Government Construction Monitoring Platform",
+      dateRange: "Sep 2026 - Present",
+      company: "Government project (client name withheld)",
+      description: "Full-stack platform for monitoring field construction progress: an offline-first Flutter mobile app, a FastAPI backend on PostgreSQL / PostGIS, and a Next.js dashboard with Tailwind CSS, developed with an AI-assisted workflow.",
+      highlights: [
+        "Flutter (Dart) app with Riverpod, go_router and Drift storage: geofenced check-in, offline map tiles, photo evidence, signature capture and FCM push notifications, with dev / staging / prod flavors",
+        "FastAPI backend on a modular Clean Architecture over PostgreSQL / PostGIS, Redis, Celery and MinIO, with Alembic schema migrations",
+        "Delta-sync API that keeps the offline-first app consistent with the server",
+        "Next.js, TypeScript and Tailwind CSS dashboard screens for verification and evidence review",
+        "Shared OpenAPI contract checked in CI across mobile, web and backend; Docker Compose and GitLab CI gates (ruff, mypy, pytest, Semgrep)",
+        "AI-assisted workflow: OpenCode, OpenChamber and the oh-my-opencode-slim orchestrator run parallel specialist agents with non-overlapping scopes, AGENTS.md rules and OpenSpec proposals; every change is reviewed, linted and tested before merge"
+      ],
+      challenges: [
+        "A sync bug where changed records never reached the mobile app, traced to a missing timestamp update and fixed with an end-to-end test",
+        "Keeping mobile, web and backend consistent through one OpenAPI contract",
+        "Directing several AI agents in parallel without overlapping edits"
+      ],
+      impact: "One consistent system across mobile, web and API, where AI agents speed up delivery and human review, strict CI and an end-to-end test keep the quality bar.",
+      technologies: ["Flutter", "Dart", "Riverpod", "Python", "FastAPI", "PostgreSQL / PostGIS", "Next.js", "TypeScript", "Tailwind CSS", "Docker Compose", "GitLab CI", "OpenCode"],
+      duration: "Ongoing",
+      role: "Full-Stack Developer",
+      color: "from-indigo-600 to-violet-600"
+    },
+    {
       title: "XORA Connect — Kotlin Multiplatform Passenger App",
       dateRange: "Feb 2026 - Aug 2026",
       company: "Agora Techno Solution (Contract)",
@@ -367,7 +414,7 @@ export default function Projects() {
         index="03"
         label="Projects"
         title="My Projects"
-        intro="A selection of recent work — realtime systems for connected devices, a Kotlin Multiplatform app, freelance Flutter apps, and earlier Android delivery across enterprise and government"
+        intro="A selection of recent work — a full-stack deployment pipeline, a government monitoring platform, realtime systems for connected devices, a Kotlin Multiplatform app, Flutter apps, and earlier Android delivery"
       />
 
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

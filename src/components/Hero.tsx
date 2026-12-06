@@ -71,7 +71,7 @@ export default function Hero() {
             className="mt-5 text-xl text-ink-300 md:text-2xl"
             itemProp="jobTitle"
           >
-            Android, Kotlin Multiplatform &amp; Flutter Engineer
+            Full-Stack &amp; Mobile Engineer — Flutter, Python / FastAPI, AI-Assisted Development
           </motion.h2>
 
           <motion.p
@@ -79,11 +79,11 @@ export default function Hero() {
             className="mt-6 max-w-prose text-base leading-relaxed text-ink-400 md:text-lg"
             itemProp="description"
           >
-            Mobile engineer with 9 years shipping production apps across HR tech, transport,
-            IoT, media, and government — native Android, Kotlin Multiplatform, and Flutter.
-            Recently sole engineer on four realtime Android systems for connected devices and
-            field operations, including a Kotlin Multiplatform app at ~89% shared code, alongside
-            production Flutter apps built freelance. Based in Bandung.
+            Engineer with 9 years of production experience across mobile and full-stack: Flutter
+            (Dart) with Riverpod and BLoC, native Android and Kotlin Multiplatform, Python / FastAPI
+            and Laravel backends on PostgreSQL, and React, Next.js and Astro frontends with
+            Tailwind CSS. Ships daily with AI coding agents and n8n automation, containerized
+            with Docker and deployed through CI/CD. Based in Bandung.
           </motion.p>
 
           <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-3">

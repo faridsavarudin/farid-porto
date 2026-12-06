@@ -26,10 +26,10 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://faridsavarudin.vercel.app'),
   title: {
-    default: "Farid Savarudin - Android & Kotlin Multiplatform Engineer | Portfolio",
+    default: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI) | Portfolio",
     template: "%s | Farid Savarudin"
   },
-  description: "Android engineer with 9 years of experience — Kotlin, Kotlin Multiplatform, Jetpack Compose. Recently sole engineer on four realtime Android systems for connected devices and field operations: MQTT, WebSocket, WebRTC, GPS telemetry and geofencing. Based in Bandung, available for mobile development opportunities.",
+  description: "Full-stack and mobile engineer with 9 years of experience: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Based in Bandung, open to hybrid and remote opportunities.",
   applicationName: "Farid Savarudin Portfolio",
   icons: {
     icon: [
@@ -89,8 +89,8 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio Website",
   openGraph: {
-    title: "Farid Savarudin - Android & Kotlin Multiplatform Engineer",
-    description: "Android engineer, 9 years. Recently sole engineer on four realtime Android systems for connected devices and field operations — Kotlin, KMP, MQTT, WebSocket, WebRTC, GPS. Based in Bandung.",
+    title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
+    description: "Full-stack and mobile engineer, 9 years. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Based in Bandung.",
     url: "/",
     siteName: "Farid Savarudin Portfolio",
     locale: "en_US",
@@ -108,8 +108,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@faridsavarudin",
-    title: "Farid Savarudin - Android & Kotlin Multiplatform Engineer",
-    description: "Android engineer | 9 years | Kotlin | Kotlin Multiplatform | Jetpack Compose | realtime systems (MQTT, WebSocket, WebRTC) | Bandung | Available for opportunities",
+    title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
+    description: "Full-stack and mobile engineer | 9 years | Flutter | Python / FastAPI | Laravel | PostgreSQL | React | Astro | Kotlin | AI-assisted development | Bandung",
     creator: "@faridsavarudin",
     images: {
       url: "/og-image.jpg",
@@ -143,7 +143,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>Farid Savarudin - Android & Kotlin Multiplatform Engineer | Portfolio</title>
+        <title>Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI) | Portfolio</title>
         <meta name="theme-color" content="#090d12" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

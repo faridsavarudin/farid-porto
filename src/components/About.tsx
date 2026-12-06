@@ -1,28 +1,28 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { FaMobileAlt, FaWaveSquare, FaUserCheck } from 'react-icons/fa';
+import { FaLaptopCode, FaRobot, FaUserCheck } from 'react-icons/fa';
 import Section from './Section';
 import SectionHeader from './SectionHeader';
 
 const highlights = [
   {
-    icon: FaMobileAlt,
-    title: 'Android, Kotlin Multiplatform & Flutter',
+    icon: FaLaptopCode,
+    title: 'Full-Stack & Mobile',
     description:
-      'Nine years in Kotlin and Java — Jetpack Compose, Clean Architecture, and Compose Multiplatform shipped to Android and iOS from one codebase — plus production Flutter apps built freelance with BLoC and GetX.',
+      'Flutter (Dart) with Riverpod and BLoC, Python / FastAPI and Laravel backends on PostgreSQL, React, Next.js and Astro dashboards with Tailwind CSS, and nine years of native Android in Kotlin.',
   },
   {
-    icon: FaWaveSquare,
-    title: 'Realtime & Connected Devices',
+    icon: FaRobot,
+    title: 'AI-Assisted Development',
     description:
-      'MQTT, WebSocket and WebRTC, GPS telemetry and geofencing, offline durability — built for devices deployed in the field on unreliable networks.',
+      'Daily work with AI coding agents (OpenCode, OpenChamber, oh-my-opencode-slim, Claude Code) in parallel lanes with clear scopes, plus n8n workflows and LLM APIs. Every AI-generated change is reviewed, debugged and tested before merge.',
   },
   {
     icon: FaUserCheck,
     title: 'End-to-End Ownership',
     description:
-      'Sole engineer on four realtime Android systems — architecture, delivery, production debugging, and handover documentation.',
+      'From schema and API to mobile, web and deployment: Docker Compose on Linux VPS, GitHub Actions and GitLab CI, production debugging and written handover documentation.',
   },
 ];
 
@@ -40,33 +40,29 @@ export default function About() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
         >
           <h3 className="font-display text-xl font-medium leading-snug text-ink-100">
-            Mobile engineer, 9 years, across Android, Kotlin Multiplatform and Flutter
+            Full-stack and mobile engineer, 9 years, building with AI coding agents
           </h3>
           <div className="mt-5 space-y-4 text-[0.975rem] leading-relaxed text-ink-400">
             <p>
-              From 2020 to 2026 I owned the candidate-facing Android app at ASTRNT end to end,
-              including its incremental Java-to-Kotlin migration on a live app with no feature
-              freeze, the question-type engine, and a media-capture pipeline built to survive
-              unreliable networks and devices.
+              Today I build a government monitoring platform end to end: an offline-first Flutter
+              app with Riverpod, a FastAPI backend on PostgreSQL, and a Next.js dashboard with
+              Tailwind CSS, all behind a shared OpenAPI contract that CI checks on every change.
+              I direct AI coding agents in parallel lanes and review, debug and test every result
+              before it is merged.
             </p>
             <p>
-              Most recently I was the sole engineer on four realtime Android systems for
-              transport and field operations — a vehicle-mounted driver tablet, a fixed
-              monitoring unit, an on-board passenger-information display, and a Kotlin
-              Multiplatform passenger app shipped at ~89% shared code with hand-written MapKit
-              interop for the iOS target. Roughly 78,000 lines of Kotlin, sole author.
+              Before that, from 2020 to 2026 I owned the candidate-facing Android app at ASTRNT,
+              including its Java-to-Kotlin migration on a live app with no feature freeze, then
+              moved into full-stack work: Laravel, React and Vue web apps, a Node.js and
+              Playwright job-scraping pipeline that ran weekly in production for a year, and LLM
+              integration with model fallback.
             </p>
             <p>
-              Alongside that, I&apos;ve shipped Flutter freelance work in production —
-              an enterprise workflow app with approvals, e-signature and video meetings on a
-              BLoC codebase, and an e-learning app with quizzes and payments on GetX — picking
-              up each stack&apos;s own architecture rather than forcing one pattern everywhere.
-            </p>
-            <p>
-              I work in Kotlin, Java and Dart across Jetpack Compose, Clean Architecture,
-              MVI/MVVM, BLoC and GetX, and I am most useful on the failure modes that only show
-              up in production — half-open sockets, stale location caches, and errors that never
-              raise. Based in Bandung.
+              Earlier mobile work includes four realtime Android systems and a Kotlin Multiplatform
+              passenger app for Android and iOS, plus production Flutter apps built with BLoC and
+              GetX. I am most useful on failure modes that only show up in production: half-open
+              sockets, sync bugs and errors that never raise. Based in Bandung, open to hybrid and
+              remote work.
             </p>
           </div>
         </motion.div>

@@ -22,6 +22,11 @@ import {
   FaCubes,
   FaExchangeAlt,
   FaServer,
+  FaDocker,
+  FaPython,
+  FaRobot,
+  FaGithub,
+  FaCode,
 } from 'react-icons/fa';
 import {
   SiKotlin,
@@ -32,6 +37,15 @@ import {
   SiPostman,
   SiGradle,
   SiFlutter,
+  SiFastapi,
+  SiPostgresql,
+  SiTailwindcss,
+  SiTypescript,
+  SiNextdotjs,
+  SiAstro,
+  SiN8N,
+  SiCaddy,
+  SiGitlab,
 } from 'react-icons/si';
 import Section from './Section';
 import SectionHeader from './SectionHeader';
@@ -47,8 +61,12 @@ const skillCategories: { category: string; skills: Skill[] }[] = [
   {
     category: 'Languages',
     skills: [
+      { name: 'Python', icon: <FaPython className={ic} /> },
+      { name: 'Dart', icon: <SiFlutter className={ic} /> },
+      { name: 'TypeScript', icon: <SiTypescript className={ic} /> },
       { name: 'Kotlin', icon: <SiKotlin className={ic} /> },
       { name: 'Java', icon: <FaJava className={ic} /> },
+      { name: 'PHP', icon: <FaCode className={ic} /> },
     ],
   },
   {
@@ -90,24 +108,52 @@ const skillCategories: { category: string; skills: Skill[] }[] = [
       { name: 'Hilt / Koin', icon: <FaCubes className={ic} /> },
       { name: 'Room / SQLDelight', icon: <FaDatabase className={ic} /> },
       { name: 'Ktor', icon: <FaExchangeAlt className={ic} /> },
-      { name: 'BLoC / GetX', icon: <FaSitemap className={ic} /> },
-    ],
-  },
-  {
-    category: 'Web Development',
-    skills: [
-      { name: 'React', icon: <FaReact className={ic} /> },
-      { name: 'Vue.js', icon: <FaVuejs className={ic} /> },
-      { name: 'Laravel', icon: <FaLaravel className={ic} /> },
+      { name: 'Riverpod / BLoC / GetX', icon: <FaSitemap className={ic} /> },
     ],
   },
   {
     category: 'Backend & Database',
     skills: [
+      { name: 'FastAPI', icon: <SiFastapi className={ic} /> },
+      { name: 'Laravel', icon: <FaLaravel className={ic} /> },
+      { name: 'REST API / OpenAPI', icon: <FaDatabase className={ic} /> },
+      { name: 'PostgreSQL', icon: <SiPostgresql className={ic} /> },
+      { name: 'Alembic migrations', icon: <FaDatabase className={ic} /> },
+      { name: 'Node.js', icon: <FaServer className={ic} /> },
       { name: 'Firebase', icon: <SiFirebase className={ic} /> },
       { name: 'SQLite', icon: <SiSqlite className={ic} /> },
-      { name: 'REST API', icon: <FaDatabase className={ic} /> },
-      { name: 'Node.js Scraping', icon: <FaServer className={ic} /> },
+    ],
+  },
+  {
+    category: 'Web Frontend',
+    skills: [
+      { name: 'Astro', icon: <SiAstro className={ic} /> },
+      { name: 'React', icon: <FaReact className={ic} /> },
+      { name: 'Next.js', icon: <SiNextdotjs className={ic} /> },
+      { name: 'Vue.js', icon: <FaVuejs className={ic} /> },
+      { name: 'Tailwind CSS', icon: <SiTailwindcss className={ic} /> },
+    ],
+  },
+  {
+    category: 'DevOps & Deployment',
+    skills: [
+      { name: 'Docker / Compose', icon: <FaDocker className={ic} /> },
+      { name: 'Linux VPS', icon: <FaServer className={ic} /> },
+      { name: 'Caddy / Nginx', icon: <SiCaddy className={ic} /> },
+      { name: 'GitHub Actions', icon: <FaGithub className={ic} /> },
+      { name: 'GitLab CI', icon: <SiGitlab className={ic} /> },
+    ],
+  },
+  {
+    category: 'AI & Automation',
+    skills: [
+      { name: 'OpenCode / OpenChamber', icon: <FaRobot className={ic} /> },
+      { name: 'oh-my-opencode-slim', icon: <FaRobot className={ic} /> },
+      { name: 'Claude Code', icon: <FaRobot className={ic} /> },
+      { name: 'Multi-agent orchestration', icon: <FaRobot className={ic} /> },
+      { name: 'MCP servers', icon: <FaRobot className={ic} /> },
+      { name: 'n8n workflows', icon: <SiN8N className={ic} /> },
+      { name: 'LLM APIs', icon: <FaRobot className={ic} /> },
     ],
   },
   {

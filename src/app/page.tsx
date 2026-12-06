@@ -13,8 +13,8 @@ export default function Home() {
     "@type": "Person",
     name: "Farid Savarudin",
     alternateName: "Farid Savarudin Android Developer",
-    jobTitle: "Android & Kotlin Multiplatform Engineer",
-    description: "Android engineer with 9 years of professional experience in Kotlin, Kotlin Multiplatform and Jetpack Compose, specializing in realtime systems (MQTT, WebSocket, WebRTC), GPS telemetry and geofencing. Based in Bandung, Indonesia.",
+    jobTitle: "Full-Stack & Mobile Engineer",
+    description: "Full-stack and mobile engineer with 9 years of professional experience in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Based in Bandung, Indonesia.",
     url: "https://faridsavarudin.vercel.app",
     image: "https://faridsavarudin.vercel.app/og-image.jpg",
     sameAs: [
@@ -50,7 +50,7 @@ export default function Home() {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Android & Kotlin Multiplatform Engineer",
+      name: "Full-Stack & Mobile Engineer",
       occupationLocation: {
         "@type": "City",
         name: "Bandung"
@@ -60,8 +60,8 @@ export default function Home() {
         name: "base",
         currency: "IDR"
       },
-      description: "Builds native Android and Kotlin Multiplatform applications, with a focus on realtime data, GPS telemetry and field-deployed devices",
-      skills: "Kotlin, Java, Jetpack Compose, Kotlin Multiplatform, Android SDK, MQTT, WebSocket, WebRTC, Coroutines, Hilt, Room"
+      description: "Builds Flutter and native Android apps, Python / FastAPI and Laravel backends, and React, Next.js and Astro web interfaces",
+      skills: "Flutter, Dart, Riverpod, Python, FastAPI, PostgreSQL, Laravel, React, Next.js, Astro, Tailwind CSS, Docker, Kotlin, Android SDK, n8n"
     },
     knowsLanguage: ["English", "Indonesian"],
     award: "9 years professional Android development experience",
