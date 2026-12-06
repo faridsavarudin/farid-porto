@@ -16,7 +16,7 @@ export default function Hero() {
           </p>
           <h1 itemProp="jobTitle">Full-stack and mobile engineer</h1>
           <p className="lead" itemProp="description">
-            Shipping Flutter, FastAPI and Android apps, now with AI agents.
+            Shipping mobile, backend and web apps, now with AI agents.
           </p>
           <div className="actions">
             <a href="#projects" className="btn btn--primary">View my work</a>

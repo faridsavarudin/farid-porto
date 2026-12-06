@@ -6,9 +6,9 @@ export default function SystemDiagram() {
   return (
     <div className="panels stats--hero" role="group" aria-label="What I build with">
       <div className="lead-panel">
-        <p className="panel__title">Mobile</p>
-        <span className="word word--lead">Flutter</span>
-        <p className="panel__note">Riverpod, BLoC, Kotlin</p>
+        <p className="panel__title">Works across</p>
+        <span className="word word--lead">Mobile</span>
+        <p className="panel__note">Flutter, Kotlin Multiplatform, Android</p>
       </div>
       <div className="pair">
         <div>

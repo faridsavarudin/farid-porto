@@ -51,8 +51,8 @@ export default async function Image() {
             <span style={{ fontSize: 34, color: ink, marginTop: 4 }}>Next.js</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
-            <span style={{ fontSize: 20, color: muted }}>Mobile</span>
-            <span style={{ fontSize: 34, color: accent, marginTop: 4 }}>Flutter</span>
+            <span style={{ fontSize: 20, color: muted }}>Works across</span>
+            <span style={{ fontSize: 34, color: accent, marginTop: 4 }}>Mobile</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', padding: '20px 28px', borderRight: `1px solid ${rule}` }}>
             <span style={{ fontSize: 20, color: muted }}>Backend</span>
