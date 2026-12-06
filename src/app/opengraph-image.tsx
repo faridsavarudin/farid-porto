@@ -52,7 +52,7 @@ export default async function Image() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, zIndex: 1 }}>
           <span style={{ fontSize: 22, fontFamily: 'monospace', letterSpacing: 4, color: '#8698a9' }}>
-            FLUTTER · PYTHON / FASTAPI · AI-ASSISTED DEVELOPMENT
+            Flutter, Python / FastAPI, AI-assisted development
           </span>
         </div>
 
@@ -88,7 +88,7 @@ export default async function Image() {
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e15656' }} />
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e7a33e' }} />
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#43c08d' }} />
-            <span style={{ marginLeft: 8, color: '#5a6f83' }}>9 years · mobile, backend, web and AI agents</span>
+            <span style={{ marginLeft: 8, color: '#5a6f83' }}>9 years across mobile, backend, web and AI agents</span>
           </div>
           <span>faridsavarudin.vercel.app</span>
         </div>

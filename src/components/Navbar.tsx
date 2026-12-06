@@ -73,7 +73,7 @@ export default function Navbar() {
                     <a
                       href={item.href}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`relative rounded px-3 py-2 font-mono text-xs uppercase tracking-label transition-colors ${
+                      className={`relative rounded px-3 py-2 text-sm transition-colors ${
                         isActive ? 'text-ink-50' : 'text-ink-400 hover:text-ink-100'
                       }`}
                     >
@@ -113,7 +113,7 @@ export default function Navbar() {
                 <a
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="block rounded px-2 py-3 font-mono text-sm uppercase tracking-label text-ink-300 transition-colors hover:text-ink-50"
+                  className="block rounded px-2 py-3 text-sm text-ink-300 transition-colors hover:text-ink-50"
                 >
                   <span className="mr-2 text-ink-700" aria-hidden="true">
                     /

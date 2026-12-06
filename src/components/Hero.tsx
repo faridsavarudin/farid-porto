@@ -43,7 +43,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24 pb-20"
+      className="relative flex min-h-svh items-center overflow-hidden px-6 pt-24 pb-20"
       itemScope
       itemType="https://schema.org/Person"
     >
@@ -89,7 +89,7 @@ export default function Hero() {
           <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="rounded-md bg-signal-amber px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-[#f0b358]"
+              className="rounded-md bg-signal-amber px-6 py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal-amber-hover"
             >
               View My Work
             </a>
@@ -109,7 +109,7 @@ export default function Hero() {
                   aria-label={label}
                   itemProp={itemProp}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
-                  className="group flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-400 transition-colors hover:text-signal-amber"
+                  className="group flex items-center gap-2 text-sm text-ink-400 transition-colors hover:text-signal-amber"
                 >
                   <Icon size={16} aria-hidden="true" />
                   <span>{label}</span>

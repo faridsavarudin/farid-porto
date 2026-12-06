@@ -30,6 +30,7 @@ export default {
         // Railway signal aspects — a genuine motif for realtime rail / transit work.
         signal: {
           amber: "#e7a33e", // caution / wayfinding / primary interaction
+          "amber-hover": "#f0b358",
           green: "#43c08d", // clear / technical accent / positive
           red: "#e15656", // stop / challenge markers
         },

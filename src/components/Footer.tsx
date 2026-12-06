@@ -14,7 +14,7 @@ export default function Footer() {
               Made with <FaHeart className="text-signal-red" aria-hidden="true" /> by Farid
               Savarudin
             </p>
-            <p className="font-mono text-[0.7rem] uppercase tracking-label text-ink-600">
+            <p className="text-xs text-ink-600">
               © {currentYear} All rights reserved.
             </p>
           </div>
@@ -41,7 +41,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 font-mono text-[0.7rem] uppercase tracking-label text-ink-700">
+        <p className="mt-8 text-xs text-ink-700">
           Built with Next.js, TypeScript, and Tailwind CSS
         </p>
       </div>

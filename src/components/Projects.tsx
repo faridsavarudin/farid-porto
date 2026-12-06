@@ -448,7 +448,7 @@ export default function Projects() {
                 className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${project.color} opacity-50 transition-opacity group-hover:opacity-100`}
               />
 
-              <div className="flex items-center justify-between font-mono text-[0.7rem] text-ink-500">
+              <div className="flex items-center justify-between text-xs text-ink-500">
                 <span className="text-signal-amber">P-{String(index + 1).padStart(2, '0')}</span>
                 <span>{project.dateRange}</span>
               </div>
@@ -462,7 +462,7 @@ export default function Projects() {
                 {project.description}
               </p>
 
-              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-ink-800 pt-4 font-mono text-[0.7rem]">
+              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-ink-800 pt-4 text-xs">
                 <dt className="text-ink-600">role</dt>
                 <dt className="text-ink-600">duration</dt>
                 <dd className="truncate text-ink-300" title={project.role}>
@@ -487,7 +487,7 @@ export default function Projects() {
                 )}
               </ul>
 
-              <span className="mt-5 font-mono text-xs uppercase tracking-label text-ink-500 transition-colors group-hover:text-signal-amber">
+              <span className="mt-5 text-sm text-ink-500 transition-colors group-hover:text-signal-amber">
                 View details →
               </span>
             </article>
@@ -530,8 +530,8 @@ export default function Projects() {
                 >
                   <FaTimes className="text-lg" />
                 </button>
-                <p className="mono-label">
-                  {selectedProject.dateRange} · {selectedProject.company}
+                <p className="text-sm text-ink-400">
+                  {selectedProject.dateRange}, {selectedProject.company}
                 </p>
                 <h2
                   id={headingId}
@@ -593,7 +593,7 @@ export default function Projects() {
                       ))}
                     </ul>
                   </div>
-                  <dl className="space-y-4 font-mono text-sm">
+                  <dl className="space-y-4 text-sm">
                     <div>
                       <dt className="mono-label">Project Duration</dt>
                       <dd className="mt-1 text-ink-200">{selectedProject.duration}</dd>

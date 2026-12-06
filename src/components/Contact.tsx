@@ -56,7 +56,7 @@ export default function Contact() {
 
   const reveal = (delay = 0) =>
     reduce
-      ? { initial: false as const }
+      ? { initial: false as const, animate: { opacity: 1, y: 0 } }
       : {
           initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
@@ -85,7 +85,7 @@ export default function Contact() {
                     className="flex items-center gap-4 py-4 transition-colors hover:text-ink-50"
                   >
                     <Icon className="text-sm text-ink-500" aria-hidden="true" />
-                    <span className="font-mono text-[0.7rem] uppercase tracking-label text-ink-500">
+                    <span className="text-xs text-ink-500">
                       {item.title}
                     </span>
                     <span className="ml-auto text-sm text-ink-300">{item.value}</span>
@@ -119,7 +119,7 @@ export default function Contact() {
           <div>
             <label
               htmlFor="name"
-              className="mb-2 block font-mono text-[0.7rem] uppercase tracking-label text-ink-400"
+              className="mb-2 block text-xs text-ink-400"
             >
               Name
             </label>
@@ -138,7 +138,7 @@ export default function Contact() {
           <div>
             <label
               htmlFor="email"
-              className="mb-2 block font-mono text-[0.7rem] uppercase tracking-label text-ink-400"
+              className="mb-2 block text-xs text-ink-400"
             >
               Email
             </label>
@@ -157,7 +157,7 @@ export default function Contact() {
           <div>
             <label
               htmlFor="subject"
-              className="mb-2 block font-mono text-[0.7rem] uppercase tracking-label text-ink-400"
+              className="mb-2 block text-xs text-ink-400"
             >
               Subject
             </label>
@@ -176,7 +176,7 @@ export default function Contact() {
           <div>
             <label
               htmlFor="message"
-              className="mb-2 block font-mono text-[0.7rem] uppercase tracking-label text-ink-400"
+              className="mb-2 block text-xs text-ink-400"
             >
               Message
             </label>
@@ -195,7 +195,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full rounded-md bg-signal-amber py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-[#f0b358] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-md bg-signal-amber py-3 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal-amber-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             Send by email
           </button>

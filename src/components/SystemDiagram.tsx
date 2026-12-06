@@ -28,10 +28,10 @@ export default function SystemDiagram() {
   const reduce = useReducedMotion();
 
   return (
-    <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-5 shadow-[0_1px_0_rgba(255,255,255,0.03)_inset]">
+    <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-5 shadow-[inset_0_1px_0_var(--inset-highlight)]">
       <div className="mb-4 flex items-center justify-between">
         <span className="mono-label">one api, four clients</span>
-        <span className="flex items-center gap-1.5 font-mono text-[0.7rem] text-ink-500">
+        <span className="flex items-center gap-1.5 text-xs text-ink-500">
           <span className="h-1.5 w-1.5 rounded-full bg-signal-green" /> live
         </span>
       </div>
