@@ -3,7 +3,7 @@ module.exports = {
   siteUrl: 'https://faridsavarudin.vercel.app',
   generateRobotsTxt: true,
   generateIndexSitemap: false,
-  changefreq: 'daily',
+  changefreq: 'monthly',
   priority: 1.0,
   sitemapSize: 5000,
   exclude: ['/api/*'],
@@ -34,7 +34,7 @@ module.exports = {
 
     if (path === '/') {
       priority = 1.0;
-      changefreq = 'daily';
+      changefreq = 'monthly';
     }
 
     return {

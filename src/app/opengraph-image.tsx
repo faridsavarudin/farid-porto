@@ -88,7 +88,7 @@ export default async function Image() {
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e15656' }} />
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#e7a33e' }} />
             <span style={{ width: 12, height: 12, borderRadius: 12, background: '#43c08d' }} />
-            <span style={{ marginLeft: 8, color: '#5a6f83' }}>9 years · sole engineer, 4 realtime systems</span>
+            <span style={{ marginLeft: 8, color: '#5a6f83' }}>9 years · mobile, backend, web and AI agents</span>
           </div>
           <span>faridsavarudin.vercel.app</span>
         </div>

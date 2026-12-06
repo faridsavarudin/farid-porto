@@ -3,27 +3,26 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 /**
- * A generic diagrammatic motif for realtime-systems work: clients and devices
- * streaming to a backend over MQTT / WebSocket / BLE / GPS. Decorative
- * (aria-hidden) — it echoes the kind of systems described in the copy.
+ * A diagrammatic motif of the stack described in the copy: mobile, web, an
+ * n8n automation and an AI agent all talking to one API. Decorative (aria-hidden).
  */
 const nodes = [
-  { id: 'device', label: 'device', y: 46 },
-  { id: 'sensor', label: 'sensor', y: 132 },
-  { id: 'mobile', label: 'mobile', y: 218 },
-  { id: 'client', label: 'client', y: 304 },
+  { id: 'mobile', label: 'flutter app', y: 46 },
+  { id: 'web', label: 'web dashboard', y: 132 },
+  { id: 'automation', label: 'n8n workflow', y: 218 },
+  { id: 'agent', label: 'AI agent', y: 304 },
 ];
 
 const edges = [
-  { y: 46, label: 'MQTT' },
-  { y: 132, label: 'BLE' },
-  { y: 218, label: 'GPS' },
-  { y: 304, label: 'WebSocket' },
+  { y: 46, label: 'REST' },
+  { y: 132, label: 'REST' },
+  { y: 218, label: 'webhook' },
+  { y: 304, label: 'OpenAPI' },
 ];
 
 const HUB_X = 338;
 const HUB_Y = 175;
-const NODE_X = 30;
+const NODE_X = 52;
 
 export default function SystemDiagram() {
   const reduce = useReducedMotion();
@@ -31,14 +30,14 @@ export default function SystemDiagram() {
   return (
     <div className="rounded-xl border border-ink-800 bg-ink-900/70 p-5 shadow-[0_1px_0_rgba(255,255,255,0.03)_inset]">
       <div className="mb-4 flex items-center justify-between">
-        <span className="mono-label">data pipeline</span>
+        <span className="mono-label">one api, four clients</span>
         <span className="flex items-center gap-1.5 font-mono text-[0.7rem] text-ink-500">
           <span className="h-1.5 w-1.5 rounded-full bg-signal-green" /> live
         </span>
       </div>
 
       <svg
-        viewBox="-40 0 420 350"
+        viewBox="-70 0 450 350"
         className="w-full"
         role="img"
         aria-hidden="true"
@@ -116,7 +115,7 @@ export default function SystemDiagram() {
           className="fill-ink-400 font-mono"
           fontSize={10}
         >
-          backend
+          fastapi
         </text>
       </svg>
     </div>
