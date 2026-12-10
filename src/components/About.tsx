@@ -32,7 +32,7 @@ export default function About() {
     <Section id="about">
       <div className="about">
         <div className="about__main">
-          <SectionHeader eyebrow="About" title="Full-stack and mobile engineer, building with AI coding agents" />
+          <SectionHeader eyebrow="About" title="Mobile engineer for Android, Kotlin Multiplatform and Flutter" />
         <div className="about__body">
           <p>
             Today I build a government monitoring platform end to end: an offline-first Flutter

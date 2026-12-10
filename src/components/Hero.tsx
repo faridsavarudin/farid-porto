@@ -23,13 +23,13 @@ export default function Hero() {
       <div className="wrap hero__inner">
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker">Android{'\u00a0'}· Flutter · Kotlin — 9 years shipping mobile</p>
+            <p className="hero__kicker">Android{'\u00a0'}· Kotlin Multiplatform · Flutter</p>
             <h1 itemProp="jobTitle">
               Mobile <span className="grad">engineer</span>
             </h1>
             <p className="lead" itemProp="description">
-              Android and Flutter first, now building the backend and web around them with
-              FastAPI, Laravel and Next.js.
+              Native Android, Kotlin Multiplatform for Android and iOS, and Flutter — plus the
+              backend and web around them with FastAPI, Laravel and Next.js.
             </p>
             <div className="hero__actions">
               <a href="#projects" className="btn btn--primary">View my work</a>

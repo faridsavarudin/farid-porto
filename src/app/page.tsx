@@ -13,7 +13,7 @@ export default function Home() {
     "@type": "Person",
     name: "Farid Savarudin",
     alternateName: "Farid Savarudin Mobile Developer",
-    jobTitle: "Mobile & Full-Stack Engineer",
+    jobTitle: "Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
     description: "Full-stack and mobile engineer working in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Open to hybrid and remote work.",
     url: "https://faridsavarudin.vercel.app",
     image: "https://faridsavarudin.vercel.app/opengraph-image",
@@ -54,7 +54,7 @@ export default function Home() {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Mobile & Full-Stack Engineer",
+      name: "Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
       estimatedSalary: {
         "@type": "MonetaryAmountDistribution",
         name: "base",

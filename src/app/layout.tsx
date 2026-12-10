@@ -8,10 +8,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL('https://faridsavarudin.vercel.app'),
   title: {
-    default: "Farid Savarudin - Mobile Engineer (Android, Flutter) | Portfolio",
+    default: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter) | Portfolio",
     template: "%s | Farid Savarudin"
   },
-  description: "Mobile engineer and full-stack developer: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Open to hybrid and remote opportunities.",
+  description: "Mobile engineer: native Android and Kotlin Multiplatform in Kotlin, Flutter in Dart, plus full-stack work in Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Open to hybrid and remote opportunities.",
   applicationName: "Farid Savarudin Portfolio",
   icons: {
     icon: [
@@ -64,8 +64,8 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio Website",
   openGraph: {
-    title: "Farid Savarudin - Mobile Engineer (Android, Flutter)",
-    description: "Mobile engineer. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Open to hybrid and remote work.",
+    title: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
+    description: "Mobile engineer. Android, Kotlin Multiplatform, Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro. AI-assisted development and n8n automation. Open to hybrid and remote work.",
     url: "/",
     siteName: "Farid Savarudin Portfolio",
     locale: "en_US",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Farid Savarudin - Mobile & Full-Stack Engineer",
+        alt: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
         type: "image/png",
       },
     ],
@@ -83,12 +83,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@faridsavarudin",
-    title: "Farid Savarudin - Mobile Engineer (Android, Flutter)",
-    description: "Mobile engineer | Android | Flutter | Kotlin | Python / FastAPI | Laravel | React | Next.js | AI-assisted development",
+    title: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
+    description: "Mobile engineer | Android | Kotlin Multiplatform | Flutter | Python / FastAPI | Laravel | React | Next.js | AI-assisted development",
     creator: "@faridsavarudin",
     images: {
       url: "/opengraph-image",
-      alt: "Farid Savarudin - Mobile & Full-Stack Engineer"
+      alt: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)"
     },
   },
   robots: {
@@ -118,7 +118,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
       <head>
-        <title>Farid Savarudin - Mobile Engineer (Android, Flutter) | Portfolio</title>
+        <title>Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter) | Portfolio</title>
         <meta name="theme-color" content="#070a13" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
