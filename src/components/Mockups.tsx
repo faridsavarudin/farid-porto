@@ -6,7 +6,10 @@ type Layout = 'phones' | 'browser-phones' | 'cascade';
 function Device({ screen, title, style }: { screen: Screen; title: string; style?: CSSProperties }) {
   const body = screen.src ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={screen.src} alt={`${title}: ${screen.label}`} loading="lazy" decoding="async" />
+    <>
+      <img src={screen.src} alt={`${title}: ${screen.label}`} loading="lazy" decoding="async" />
+      <em className="dev__note" aria-hidden="true">Illustrative</em>
+    </>
   ) : (
     <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${screen.label}`}>
       <strong>{screen.label}</strong>

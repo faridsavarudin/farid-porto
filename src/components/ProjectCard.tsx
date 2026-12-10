@@ -9,9 +9,11 @@ interface Props {
   project: ProjectDetail;
   /** Present only on featured cards, which show the device gallery. */
   screens?: Screen[];
+  /** First screen, shown as a 16:9 crop on compact cards. */
+  thumb?: Screen;
 }
 
-export default function ProjectCard({ project, screens }: Props) {
+export default function ProjectCard({ project, screens, thumb }: Props) {
   const feature = Boolean(screens);
   const visible = feature ? 5 : 4;
   const [open, setOpen] = useState(false);
@@ -43,6 +45,20 @@ export default function ProjectCard({ project, screens }: Props) {
         </div>
       )}
 
+      {!screens && thumb && (
+        <div className="pcard__thumb">
+          {thumb.src ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={thumb.src} alt={`${project.title}: ${thumb.label}`} loading="lazy" decoding="async" />
+          ) : (
+            <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumb.label}`}>
+              <strong>{thumb.label}</strong>
+              <em aria-hidden="true">Illustrative</em>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="pcard__body">
         <p className="pcard__meta">
           <span className="when">{project.dateRange}</span>
@@ -51,6 +67,7 @@ export default function ProjectCard({ project, screens }: Props) {
             {'\u00a0'}
             {project.duration}
           </span>
+          {thumb?.src && <em className="pcard__ill">Illustrative</em>}
         </p>
         <div className="pcard__head">
           <h3 id={`${uid}-title`}>

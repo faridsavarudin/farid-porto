@@ -91,8 +91,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .dev__ph::before { top: var(--stripe-top); height: 24%; background: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 14%, transparent) 0 6px, transparent 6px 16px); opacity: 0.55; }
 .dev__ph::after { top: calc(var(--stripe-top) + 30%); bottom: 14%; background: color-mix(in oklab, var(--color-ink) 7%, transparent); border: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); }
 .dev__screen { container-type: inline-size; }
+.dev__note { position: absolute; left: 6%; bottom: 5%; z-index: 1; padding: 0.2em 0.5em; border-radius: var(--radius-full); background: rgb(0 0 0 / 0.55); color: #fff; font-size: min(0.625rem, 9.5cqw); font-style: normal; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 .dev__ph em { position: absolute; left: 8%; right: 4%; bottom: 4%; white-space: nowrap; color: var(--color-muted); font-size: min(0.625rem, 9.5cqw); font-style: normal; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
-.gallery--cascade .dev:not(:last-child) .dev__ph :is(strong, em), .gallery--browser-phones > .dev--browser .dev__ph em { display: none; }
+.gallery--cascade .dev:not(:last-child) .dev__ph :is(strong, em), .gallery--cascade .dev:not(:last-child) .dev__note, .gallery--browser-phones > .dev--browser .dev__ph em { display: none; }
 .dev--phone .dev__ph { --stripe-top: 36%; }
 .dev--phone .dev__ph strong { font-size: 0.75rem; }
 .dev--phone .dev__ph::before { height: 18%; }
@@ -119,9 +120,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .pcard > * { position: relative; }
 .pcard__media { min-width: 0; align-self: center; padding: var(--space-md) var(--space-md) 0; }
 .pcard__body { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; padding: var(--space-lg); }
+.pcard__thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
+.pcard__thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .pcard__meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
 .pcard__meta > span { white-space: nowrap; }
 .pcard__meta .when { color: var(--color-accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pcard__ill { font-style: normal; font-size: var(--text-xs); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); opacity: 0.8; }
 .pcard__head { display: grid; gap: var(--space-sm); }
 .pcard h3 { max-width: none; font-size: var(--text-title); text-wrap: balance; }
 .pcard__tag span { display: block; }
@@ -139,7 +143,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .pcard--feature .pcard__story { font-size: var(--text-lg); line-height: 1.5; }
 .plist > li:nth-child(even) .pcard--feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 .plist > li:nth-child(even) .pcard--feature .pcard__media { order: 2; }
-.pcard--compact { grid-template-rows: 1fr; }
+.pcard--compact { grid-template-rows: auto 1fr; }
 .pcard--compact .pcard__body { padding: var(--space-lg); }
 .pcard--compact h3 { font-size: var(--text-xl); }
 .pcard--compact .pcard__tag { font-size: 0.72em; }
@@ -247,6 +251,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .gallery--phones .dev:first-child { flex-basis: 46%; transform: none; }
   .gallery--cascade, .gallery--browser-phones { aspect-ratio: auto; }
   .gallery--cascade .dev, .gallery--browser-phones > .dev--browser { position: static; width: 100%; }
+  .gallery--cascade .dev:first-child .dev__note { display: block; }
   .more { margin-top: var(--space-2xl); }
 }
 @media (max-width: 30rem) {

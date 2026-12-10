@@ -29,7 +29,7 @@ export default function Projects() {
         <ol className="plist__more">
           {more.map((p) => (
             <li key={p.slug}>
-              <ProjectCard project={p} />
+              <ProjectCard project={p} thumb={resolveScreens(p)[0]} />
             </li>
           ))}
         </ol>

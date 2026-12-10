@@ -138,7 +138,7 @@ export const projects: ProjectDetail[] = [
   slug: "locoandroid",
   hue: 160,
   layout: "cascade",
-  screens: shots("locoandroid", [["Driver console", "tablet"], ["Waypoint warnings", "tablet"], ["Roadside camera", "tablet"]])
+  screens: shots("locoandroid", [["Driver console", "tablet"], ["Waypoint warnings", "tablet"], ["Advanced monitoring", "tablet"]])
 },
 {
   title: "JPLMonitor — Roadside Monitoring Unit",
@@ -162,7 +162,7 @@ export const projects: ProjectDetail[] = [
   slug: "jplmonitor",
   hue: 60,
   layout: "cascade",
-  screens: shots("jplmonitor", [["Monitoring post", "tablet"], ["Barrier control", "tablet"], ["Detection feed", "tablet"]])
+  screens: shots("jplmonitor", [["Monitoring post", "tablet"], ["Train alarm", "tablet"], ["Notification history", "tablet"]])
 },
 {
   title: "obupis — On-Board Passenger Information Unit",
@@ -188,7 +188,7 @@ export const projects: ProjectDetail[] = [
   slug: "obupis",
   hue: 330,
   layout: "cascade",
-  screens: shots("obupis", [["Stop announcement", "tablet"], ["Destination board", "tablet"]])
+  screens: shots("obupis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
 },
 {
   title: "ASTRNT Video Interview Platform",
@@ -239,7 +239,7 @@ export const projects: ProjectDetail[] = [
   slug: "islamic-mind",
   hue: 175,
   layout: "phones",
-  screens: shots("islamic-mind", [["Quiz result chart", "phone"], ["Profile summary", "phone"], ["Settings", "phone"]])
+  screens: shots("islamic-mind", [["Assessment result", "phone"], ["Profile summary", "phone"], ["Settings", "phone"]])
 },
 {
   title: "Ars. - AR/VR Media Platform",
@@ -442,7 +442,7 @@ export const projects: ProjectDetail[] = [
 ];
 
 /** Shown large, in this order. Everything else renders as a compact card. */
-export const featuredSlugs = ['gov-construction-monitoring', 'xora-connect', 'seo-pulse', 'astrnt-video-interview'];
+export const featuredSlugs = ['xora-connect', 'locoandroid', 'jplmonitor', 'obupis'];
 
 /** "XORA Connect — Kotlin Multiplatform Passenger App" -> short name plus a descriptor line. */
 export function splitTitle(title: string): { name: string; tag?: string } {
