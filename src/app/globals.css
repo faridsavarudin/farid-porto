@@ -88,8 +88,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .dev { position: relative; min-width: 0; background: var(--color-bezel); border: var(--rule-hair) solid var(--color-rule-2); box-shadow: 0 30px 60px -24px var(--color-shadow), 0 0 0 1px var(--color-bezel); }
 .dev__screen { position: relative; overflow: hidden; background: var(--color-paper-3); container-type: inline-size; }
 .dev__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.dev--phone { aspect-ratio: 9 / 19.5; border-radius: 15% / 7%; }
-.dev--phone .dev__screen { position: absolute; inset: 3.5%; border-radius: 11% / 5%; }
+.dev--phone { aspect-ratio: 9 / 19.5; border-radius: 15.5% / 7.15%; }
+.dev--phone .dev__screen { position: absolute; inset: 2.4%; border-radius: 12% / 5.5%; }
+/* front camera punch hole, Pixel / Galaxy style */
+.dev--phone .dev__screen::after { content: ""; position: absolute; z-index: 2; top: 0; left: 50%; width: 3.3%; aspect-ratio: 1; margin-top: 2.2%; transform: translateX(-50%); border-radius: 50%; background: #05070c; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14); }
 .dev__ph { --stripe-top: 30%; position: absolute; inset: 0; display: grid; align-content: start; padding: 8% 9% 0; background: radial-gradient(120% 90% at 20% 0%, oklch(var(--ph-a) var(--hue) / 0.9), transparent 70%), radial-gradient(90% 70% at 100% 100%, oklch(var(--ph-b) calc(var(--hue) + 40) / 0.9), transparent 70%), oklch(var(--ph-c) var(--hue)); }
 .dev__ph strong { position: relative; z-index: 1; color: var(--color-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .dev__ph::before, .dev__ph::after { content: ""; position: absolute; left: 9%; right: 9%; border-radius: 8px; }
@@ -114,10 +116,16 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .pcard > * { position: relative; }
 .pcard__body { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; padding: var(--space-lg); }
 .pcard__thumb { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 3.5%; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-md) var(--space-sm) var(--space-sm); background: var(--color-paper-3); }
-.thumb__dev { position: relative; flex: 0 1 auto; height: 94%; aspect-ratio: 390 / 845; padding: 2.4%; border: var(--rule-hair) solid var(--color-rule-2); border-radius: 14% / 6.4%; background: var(--color-bezel); box-shadow: 0 22px 36px -16px var(--color-shadow), 0 0 0 1px var(--color-bezel); }
-.thumb__dev img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-bezel); border-radius: 11% / 4.8%; animation: fade-in var(--dur-long) var(--ease-out) both; }
+.thumb__dev { position: relative; flex: 0 1 auto; height: 94%; aspect-ratio: 390 / 845; border: var(--rule-hair) solid var(--color-rule-2); border-radius: 15.5% / 7.15%; background: var(--color-bezel); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 36px -16px var(--color-shadow), 0 0 0 1px var(--color-bezel); }
+.thumb__dev img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-bezel); border-radius: 12% / 5.5%; animation: fade-in var(--dur-long) var(--ease-out) both; }
+.thumb__dev--phone { padding: 0; }
+/* inset keeps the bezel uniform and the screen at the shot's own ratio, so nothing is cropped */
+.thumb__dev--phone img { position: absolute; width: calc(100% - 4.8%); height: calc(100% - 4.8%); inset: 2.4%; object-fit: cover; border-radius: 13% / 6%; }
+.thumb__dev--phone::after { content: ""; position: absolute; z-index: 2; top: 3.4%; left: 50%; width: 3.6%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #05070c; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14); }
 .thumb__dev--tablet, .thumb__dev--browser { flex: 0 1 30%; height: auto; aspect-ratio: 16 / 10.5; align-self: center; padding: 1.6%; border-radius: 4% / 6%; }
 .thumb__dev--tablet img, .thumb__dev--browser img { border-radius: 2.4% / 3.6%; }
+/* four screens share the standard stage, so rows stay level; the phones simply step back */
+.pcard__thumb:has(> .thumb__dev:nth-child(4)) > .thumb__dev { height: 78%; }
 .thumb__dev:nth-child(1) { transform: rotate(-1.4deg); }
 .thumb__dev:nth-child(2) { transform: translateY(-2%); z-index: 1; }
 .thumb__dev:nth-child(3) { transform: rotate(1.4deg); }
@@ -258,8 +266,9 @@ body:has(.pcard__dialog[open]) { overflow: hidden; }
     .lbl-long { display: none; }
   .lbl-short { display: inline; }
   .pcard__thumb { aspect-ratio: 7 / 5; }
-  /* four screens still fit the phone stage without clipping at the edges */
-  .pcard__thumb:has(> .thumb__dev:nth-child(4)) { aspect-ratio: 2.1 / 1; }
+  /* single column here, so a four-screen stage can be shorter and keep its phones large */
+  .pcard__thumb:has(> .thumb__dev:nth-child(4)) { aspect-ratio: 16 / 9; }
+  .pcard__thumb:has(> .thumb__dev:nth-child(4)) > .thumb__dev { height: 72%; }
   .pcard__dialog { width: calc(100vw - 1rem); max-height: 92vh; }
   .pcard__dialog-inner { gap: var(--space-lg); padding: var(--space-lg); }
   .dcard__head { margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) 0; padding: var(--space-md) var(--space-lg); }
