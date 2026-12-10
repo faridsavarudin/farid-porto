@@ -77,8 +77,16 @@ const locoShell = (inner, right = '') => `<!doctype html><html><head><meta chars
   .near{position:relative;flex:1;border-radius:16px;border:1px solid rgba(245,158,11,.45);
         background:radial-gradient(115% 130% at 18% 4%,rgba(245,158,11,.20),rgba(17,24,39,.92) 62%),#111827;
         padding:20px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
-  .near.sos{border-color:rgba(255,59,63,.75);box-shadow:0 0 0 1px rgba(255,0,0,.25),0 0 26px rgba(255,59,63,.22);
-        background:radial-gradient(115% 130% at 18% 4%,rgba(255,59,63,.22),rgba(20,24,36,.94) 62%),#111827}
+  .near.sos{isolation:isolate;border-color:rgba(255,0,0,.35);box-shadow:0 0 0 1px rgba(255,0,0,.1),0 0 26px rgba(255,59,63,.1);
+        background:radial-gradient(115% 130% at 18% 4%,rgba(255,59,63,.08),rgba(20,24,36,.94) 62%),#111827;
+        animation:sosBorder .9s linear infinite alternate}
+  .near.sos::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+        background:radial-gradient(115% 130% at 18% 4%,transparent 30%,rgba(255,59,63,.40) 100%);
+        animation:sosGlow .9s linear infinite alternate}
+  .near.sos .sosbanner{animation:sosBanner .9s linear infinite alternate}
+  @keyframes sosBorder{to{border-color:rgba(255,0,0,1);box-shadow:0 0 0 1px rgba(255,0,0,.35),0 0 26px rgba(255,59,63,.35)}}
+  @keyframes sosGlow{from{opacity:.3}to{opacity:1}}
+  @keyframes sosBanner{from{background:rgba(255,59,63,.08);border-color:rgba(255,59,63,.35)}to{background:rgba(255,59,63,.18);border-color:rgba(255,59,63,.8)}}
   .nearhd{display:flex;align-items:center;gap:12px}
   .warnbadge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(245,158,11,.16);color:${LOCO.warn}}
   .warnbadge.red{background:rgba(239,68,68,.16);color:#FF6B6B}
@@ -316,6 +324,13 @@ const jplShell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><s
   .mk.st .pin{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid ${JPL.accent}}
   .mk.st .lb{background:rgba(255,255,255,.94);color:#0D1117;font-weight:700;font-size:10px}
   .train{position:absolute;transform:translate(-50%,-50%);color:#FBC02D;filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
+  .rt{position:absolute;left:50%;top:52%;width:38px;height:22px;margin:-11px 0 0 -19px;z-index:2;border-radius:6px;
+      background:#FBC02D;border:2px solid #0B1016;color:#0B1016;display:grid;place-items:center;
+      box-shadow:0 2px 8px rgba(0,0,0,.6);animation:rideDown 7s linear infinite}
+  .rt.up{background:#3B82F6;color:#fff;animation-name:rideUp;animation-delay:-3.5s}
+  .rt.up svg{transform:scaleX(-1)}
+  @keyframes rideDown{from{transform:translate(-560px,68.8px) rotate(-7deg)}to{transform:translate(560px,-68.8px) rotate(-7deg)}}
+  @keyframes rideUp{from{transform:translate(560px,-68.8px) rotate(-7deg)}to{transform:translate(-560px,68.8px) rotate(-7deg)}}
   .top{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;gap:14px;
       padding:0 16px;background:rgba(13,17,23,.86);border-bottom:1px solid rgba(255,255,255,.10);
       backdrop-filter:blur(8px);z-index:4}
@@ -393,7 +408,8 @@ const jplShell = (inner) => `<!doctype html><html><head><meta charset="utf-8"><s
       border-top:1px solid rgba(255,255,255,.10);font-size:10px;color:${JPL.muted}}
 </style></head><body>${inner}</body></html>`;
 
-const jplMap = (extra = '') => `
+const TRAIN = '<path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M3 11h18M7 20l1.5-4M17 20l-1.5-4"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/>';
+const jplMap = (extra = '', moving = false) => `
 <div class="map">
   <div class="g"></div>
   <div class="ring" style="width:300px;height:300px;border:1px solid rgba(34,197,94,.5);background:rgba(34,197,94,.07)"></div>
@@ -405,8 +421,10 @@ const jplMap = (extra = '') => `
   <div class="mk st" style="left:27%;top:43%"><div class="pin"></div><div class="lb">Cikudapateuh</div></div>
   <div class="mk st" style="left:73%;top:34%"><div class="pin"></div><div class="lb">Kiaracondong</div></div>
   <div class="mk st" style="left:78%;top:68%"><div class="pin"></div><div class="lb">Gedebage</div></div>
-  <div class="train" style="left:36%;top:46%">${svg('<path d="M4 20 20 12 4 4v6l9 2-9 2Z" fill="currentColor" stroke="none"/>', 16)}</div>
-  <div class="train" style="left:64%;top:58%;color:#3B82F6">${svg('<path d="M4 20 20 12 4 4v6l9 2-9 2Z" fill="currentColor" stroke="none"/>', 16)}</div>
+  ${moving
+    ? `<div class="rt">${svg(TRAIN, 16, 2)}</div><div class="rt up">${svg(TRAIN, 16, 2)}</div>`
+    : `<div class="train" style="left:36%;top:46%">${svg('<path d="M4 20 20 12 4 4v6l9 2-9 2Z" fill="currentColor" stroke="none"/>', 16)}</div>
+  <div class="train" style="left:64%;top:58%;color:#3B82F6">${svg('<path d="M4 20 20 12 4 4v6l9 2-9 2Z" fill="currentColor" stroke="none"/>', 16)}</div>`}
 </div>${extra}`;
 
 const jplTop = (bullet = '#22C55E') => `
@@ -451,7 +469,7 @@ const jplSchedule = (side) => `
 const jplScreens = [
   {
     file: 'screen-1',
-    html: jplShell(`${jplMap()}${jplTop()}${jplCtrl()}${jplSchedule('hulu')}${jplSchedule('hilir')}
+    html: jplShell(`${jplMap('', true)}${jplTop()}${jplCtrl()}${jplSchedule('hulu')}${jplSchedule('hilir')}
       <div class="zoom"><div>&minus;</div><i></i><div>${svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 14)}</div><i></i><div>+</div></div>`),
   },
   {
@@ -702,6 +720,7 @@ const XC = {
   muted: '#9CA3AF', warn: '#F5A623', ok: '#27AE60', danger: '#E84040',
 };
 
+const BUS = '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="15" r="1" fill="currentColor"/><circle cx="16" cy="15" r="1" fill="currentColor"/>';
 const xcShell = (content, { tabs = false, map = false } = {}) => `<!doctype html><html><head><meta charset="utf-8"><style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{width:390px;height:845px;overflow:hidden;position:relative;background:${XC.bg};color:${XC.ink};
@@ -714,8 +733,15 @@ const xcShell = (content, { tabs = false, map = false } = {}) => `<!doctype html
   .mapc .r2{left:-6%;right:-6%;top:62%;height:10px;transform:rotate(5deg)}
   .mapc .r3{top:-8%;bottom:-8%;left:26%;width:11px;transform:rotate(6deg)}
   .mapc .r4{top:-8%;bottom:-8%;left:68%;width:9px;transform:rotate(-11deg)}
-  .busmk{position:absolute;width:18px;height:18px;border-radius:5px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);
-         transform:translate(-50%,-50%)}
+  .busmk{position:absolute;width:24px;height:24px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);
+         color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%)}
+  .busmk.go{left:50%;margin:-12px 0 0 -12px;transform:none;animation:8s linear infinite}
+  .go.a{top:34%;animation-name:busA}.go.b{top:62%;animation-name:busB}
+  .go.c{left:27.4%;top:50%;animation-name:busC}.go.d{left:69.2%;top:50%;animation-name:busD}
+  @keyframes busA{from{transform:translate(-238px,33px)}to{transform:translate(238px,-33px)}}
+  @keyframes busB{from{transform:translate(239px,21px)}to{transform:translate(-239px,-21px)}}
+  @keyframes busC{from{transform:translate(-49px,-468px)}to{transform:translate(49px,468px)}}
+  @keyframes busD{from{transform:translate(-90px,462px)}to{transform:translate(90px,-462px)}}
   .usermk{position:absolute;width:14px;height:14px;border-radius:50%;background:#4285F4;border:3px solid #fff;
          box-shadow:0 0 0 5px rgba(66,133,244,.18)}
   .scrimmap{position:absolute;inset:0;background:rgba(0,0,0,.4)}
@@ -815,7 +841,7 @@ const xcShell = (content, { tabs = false, map = false } = {}) => `<!doctype html
 ${map ? `<div class="mapc">
   <div class="water"></div><div class="park"></div>
   <div class="rd r1"></div><div class="rd r2"></div><div class="rd r3"></div><div class="rd r4"></div>
-  ${content.markers || ''}
+  ${(content.markers || '').replace(/<div class="busmk([^"]*)"([^>]*)><\/div>/g, `<div class="busmk$1"$2>${svg(BUS, 13, 2.2)}</div>`)}
 </div>` : ''}
 <div class="screen">${content.html ?? content}
 ${tabs ? `<div class="nav">
@@ -926,12 +952,12 @@ const xcScreens = [
       tab: 'Peta',
       markers: `
         <div class="usermk" style="left:47%;top:52%"></div>
-        <div class="busmk" style="left:25%;top:26%;background:#FBC02D"></div>
-        <div class="busmk" style="left:51%;top:19%;background:#1B6AD9"></div>
-        <div class="busmk" style="left:69%;top:33%;background:#FBC02D"></div>
-        <div class="busmk" style="left:38%;top:40%;background:#FBC02D"></div>
-        <div class="busmk" style="left:79%;top:57%;background:#9E9E9E"></div>
-        <div class="busmk" style="left:18%;top:63%;background:#1B6AD9"></div>`,
+        <div class="busmk go a" style="background:#FBC02D"></div>
+        <div class="busmk go a" style="background:#1B6AD9;animation-delay:-4s"></div>
+        <div class="busmk go b" style="background:#9E9E9E;animation-delay:-2.5s"></div>
+        <div class="busmk go c" style="background:#FBC02D;animation-delay:-1.5s"></div>
+        <div class="busmk go d" style="background:#1B6AD9;animation-delay:-5.5s"></div>
+        <div class="busmk go d" style="background:#FBC02D;animation-delay:-1s"></div>`,
       html: `
       <div class="topcard"><div class="ib">${svg(IC.route, 19)}</div>
         <div><b>Rute &amp; Halte</b><span>Lihat daftar rute dan halte terdekat</span></div><div class="ch">${svg(IC.chev, 16)}</div></div>

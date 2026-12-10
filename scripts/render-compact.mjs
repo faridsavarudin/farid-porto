@@ -24,7 +24,7 @@ const FONT = 'Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif';
 
 const data = (p) => `data:image/png;base64,${fs.readFileSync(p).toString('base64')}`;
 const dataW = (p) => `data:image/webp;base64,${fs.readFileSync(p).toString('base64')}`;
-const dataJ = (p) => `data:image/jpeg;base64,${fs.readFileSync(p).toString('base64')}`;
+const dataJ = (p) => fs.existsSync(p) ? `data:image/jpeg;base64,${fs.readFileSync(p).toString('base64')}` : ''; // stock photos lived in /tmp; blank when gone
 
 const IMG = '/Volumes/Data Farid/kerja/kerja/islamicmind/assets/images';
 const IM = `${IMG}/learn-icon`;
@@ -1620,6 +1620,8 @@ const CERI_GRAPH = html(`
   .chart{margin:16px 14px 0;height:300px;border:1px solid #E7EBF5;border-radius:6px;position:relative}
   .legend{position:absolute;top:10px;left:12px;display:flex;gap:12px;font-size:9px;color:#7B7B7B}
   .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+  .ln{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 4s ease-in-out infinite}
+  @keyframes draw{0%{stroke-dashoffset:600}55%{stroke-dashoffset:0}82%{stroke-dashoffset:0}100%{stroke-dashoffset:-600}}
   .pdf{margin:18px 14px 0;height:44px;border-radius:6px;background:#3B6FD5;color:#fff;font-size:15px;
        display:grid;place-items:center}
 </style>
@@ -1640,9 +1642,9 @@ const CERI_GRAPH = html(`
         <text x="34" y="154" text-anchor="end">5</text><text x="34" y="209" text-anchor="end">3</text>
         <text x="34" y="264" text-anchor="end">0</text>
       </g>
-      <path d="M44 190 90 150 136 170 182 120 228 138 274 88 322 108" fill="none" stroke="#3B6FD5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M44 220 90 205 136 214 182 185 228 198 274 170 322 182" fill="none" stroke="#f75265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M44 245 90 236 136 240 182 226 228 232 274 215 322 222" fill="none" stroke="#6ef585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 190 90 150 136 170 182 120 228 138 274 88 322 108" class="ln" fill="none" stroke="#3B6FD5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 220 90 205 136 214 182 185 228 198 274 170 322 182" class="ln" fill="none" stroke="#f75265" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 245 90 236 136 240 182 226 228 232 274 215 322 222" class="ln" fill="none" stroke="#6ef585" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
   <div class="pdf">Generate PDF</div>`);
