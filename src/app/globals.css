@@ -75,8 +75,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .dev { position: relative; min-width: 0; background: var(--color-bezel); border: var(--rule-hair) solid var(--color-rule-2); box-shadow: 0 30px 60px -24px var(--color-shadow), 0 0 0 1px var(--color-bezel); }
 .dev__screen { position: relative; overflow: hidden; background: var(--color-paper-3); }
 .dev__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.dev--phone { aspect-ratio: 9 / 19.5; padding: 3.5%; border-radius: 15% / 7%; }
-.dev--phone .dev__screen { height: 100%; border-radius: 11% / 5%; }
+.dev--phone { aspect-ratio: 9 / 19.5; border-radius: 15% / 7%; }
+.dev--phone .dev__screen { position: absolute; inset: 3.5%; border-radius: 11% / 5%; }
 .dev--tablet { aspect-ratio: 16 / 10.5; padding: 2.5%; border-radius: 4% / 6%; }
 .dev--tablet .dev__screen { height: 100%; border-radius: 2% / 3%; }
 .dev--browser { aspect-ratio: 16 / 10.5; display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: 3.2% / 5%; overflow: hidden; }
@@ -120,12 +120,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .pcard > * { position: relative; }
 .pcard__media { min-width: 0; align-self: center; padding: var(--space-md) var(--space-md) 0; }
 .pcard__body { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; padding: var(--space-lg); }
-.pcard__thumb { position: relative; display: flex; gap: 2px; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
-/* Match the frame to the real screens so nothing is cropped: n portrait screens side by side. */
-.pcard__thumb[data-count="2"] { aspect-ratio: 782 / 845; }
-.pcard__thumb[data-count="3"] { aspect-ratio: 1174 / 845; }
-.pcard__thumb[data-count="4"] { aspect-ratio: 1566 / 845; }
-.pcard__thumb > img { display: block; flex: 1 1 0; min-width: 0; width: 0; height: 100%; object-fit: contain; object-position: center; }
+.pcard__thumb { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 3.5%; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-md) var(--space-sm) var(--space-sm); background: radial-gradient(95% 85% at 12% -5%, oklch(var(--ph-a) var(--hue) / 0.55), transparent 65%), radial-gradient(80% 95% at 102% 105%, oklch(var(--ph-b) calc(var(--hue) + 40) / 0.5), transparent 62%), linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3)); }
+.pcard__thumb::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(color-mix(in oklab, var(--color-ink) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--color-ink) 8%, transparent) 1px, transparent 1px); background-size: 28px 28px; opacity: 0.5; mask-image: radial-gradient(70% 70% at 50% 100%, var(--color-ink), transparent); }
+.thumb__dev { position: relative; flex: 0 1 auto; height: 94%; aspect-ratio: 390 / 845; padding: 2.4%; border: var(--rule-hair) solid var(--color-rule-2); border-radius: 14% / 6.4%; background: var(--color-bezel); box-shadow: 0 22px 36px -16px var(--color-shadow), 0 0 0 1px var(--color-bezel); }
+.thumb__dev img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-bezel); border-radius: 11% / 4.8%; }
+.thumb__dev:nth-child(1) { transform: rotate(-1.4deg); }
+.thumb__dev:nth-child(2) { transform: translateY(-2%); z-index: 1; }
+.thumb__dev:nth-child(3) { transform: rotate(1.4deg); }
 .pcard__meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
 .pcard__meta > span { white-space: nowrap; }
 .pcard__meta .when { color: var(--color-accent); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -256,6 +257,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .gallery--cascade, .gallery--browser-phones { aspect-ratio: auto; }
   .gallery--cascade .dev, .gallery--browser-phones > .dev--browser { position: static; width: 100%; }
   .gallery--cascade .dev:first-child .dev__note { display: block; }
+  .pcard__thumb { aspect-ratio: 7 / 5; }
   .more { margin-top: var(--space-2xl); }
 }
 @media (max-width: 30rem) {

@@ -46,17 +46,18 @@ export default function ProjectCard({ project, screens, thumbs }: Props) {
       )}
 
       {!screens && thumbs?.length ? (
-        <div className="pcard__thumb" data-count={thumbs.length}>
+        <div className="pcard__thumb">
           {thumbs.some((t) => t.src) ? (
             thumbs.map((t, i) => (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                key={`${t.label}-${i}`}
-                src={t.src}
-                alt={`${project.title}: ${t.label}`}
-                loading="lazy"
-                decoding="async"
-              />
+              <span className="thumb__dev" key={`${t.label}-${i}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={t.src}
+                  alt={`${project.title}: ${t.label}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
             ))
           ) : (
             <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumbs[0].label}`}>

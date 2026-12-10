@@ -86,7 +86,7 @@ export const projects: ProjectDetail[] = [
   slug: "gov-construction-monitoring",
   hue: 275,
   layout: "browser-phones",
-  screens: shots("gov-construction-monitoring", [["Verification dashboard", "browser"], ["Geofenced check-in", "phone"], ["Photo evidence", "phone"], ["Offline map", "phone"]])
+  screens: shots("gov-construction-monitoring", [["PPK workspace", "browser"], ["Sign in", "phone"], ["Package list", "phone"], ["Field report", "phone"]])
 },
 {
   title: "XORA Connect — Kotlin Multiplatform Passenger App",

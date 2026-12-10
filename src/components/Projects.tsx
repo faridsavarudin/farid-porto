@@ -29,10 +29,11 @@ export default function Projects() {
         <ol className="plist__more">
           {more.map((p) => {
             const shots = resolveScreens(p);
-            const real = shots.filter((s) => s.src);
+            const phones = shots.filter((s) => s.device === "phone");
+            const realPhones = phones.filter((s) => s.src);
             return (
               <li key={p.slug}>
-                <ProjectCard project={p} thumbs={real.length ? real : shots.slice(0, 1)} />
+                <ProjectCard project={p} thumbs={realPhones.length ? realPhones : phones.slice(0, 1)} />
               </li>
             );
           })}
