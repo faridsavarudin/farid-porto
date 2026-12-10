@@ -269,7 +269,7 @@ export const projects: ProjectDetail[] = [
   title: "SIDIK Mobile — Asset Inventory & Distribution",
   dateRange: "Oct 2023 - Jan 2024",
   company: "ABE (client project)",
-  description: "Kotlin Android app for asset inventory and distribution, \"Inventarisasi dan Distribusi\": QR-code asset lookup, condition reporting (serviceable, rusak ringan, rusak berat, unserviceable), distribution and delivery tracking, and Mapbox location views.",
+  description: "Kotlin Android app for asset inventory and distribution, run on landscape field tablets, \"Inventarisasi dan Distribusi\": QR-code asset lookup, condition reporting (serviceable, rusak ringan, rusak berat, unserviceable), distribution and delivery tracking, and Mapbox location views.",
   highlights: [
     "Dashboard summarising asset counts by condition, built on a Navigation Component + Hilt architecture",
     "QR scanner flow (code-scanner) for looking up assets from their label",
@@ -286,8 +286,8 @@ export const projects: ProjectDetail[] = [
   role: "Android Developer",
   slug: "sidikmobile",
   hue: 30,
-  layout: "phones",
-  screens: shots("sidikmobile", [["Sign in", "phone"], ["Asset dashboard", "phone"], ["QR scanner", "phone"]])
+  layout: "cascade",
+  screens: shots("sidikmobile", [["Sign in", "tablet"], ["Asset dashboard", "tablet"], ["QR scanner", "tablet"]])
 },
 {
   title: "Islamic Mind — Flutter E-Learning App",

@@ -950,9 +950,219 @@ const xcScreens = [
   },
 ];
 
+/* =========================================================================
+   SidikMobile (Android, Kotlin) — id.alpha.sidik, asset inventory.
+   Field app, used on landscape tablets. Strings and colours from
+   values/strings.xml, values/colors.xml (#f09041, body #F4F7FE) and
+   layout/activity_login, activity_dashboard, fragment_dashboard, activity_qrcode.
+   ========================================================================= */
+const SID = '/Volumes/Data Farid/kerja/SidikMobile/app/src/main/res';
+const sidikImg = (p, mime = 'image/webp') => `data:${mime};base64,${fs.readFileSync(p).toString('base64')}`;
+const SIDIK_ORANGE = '#f09041';
+
+const sidikShell = (inner, css = '') => `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{position:relative;width:1024px;height:672px;overflow:hidden;background:#F4F7FE;color:#111827;
+       font-family:${FONT};-webkit-font-smoothing:antialiased}
+  ${css}
+</style></head><body>${inner}</body></html>`;
+
+const SIDIK_LOGIN_T = sidikShell(`
+  <div class="split">
+    <aside>
+      <div class="halo"></div>
+      <div class="brand">
+        <img src="${sidikImg(`${SID}/drawable-xxhdpi/logomark.webp`)}" alt="">
+        <b>SIDIK</b>
+        <span>Inventarisasi dan Distribusi</span>
+      </div>
+    </aside>
+    <main>
+      <div class="form">
+        <div class="eyebrow">Sign in</div>
+        <div class="lb">Username</div>
+        <div class="fld">Enter your username</div>
+        <div class="lb">Password</div>
+        <div class="fld">Masukan Password</div>
+        <div class="remember"><i></i>Remember</div>
+        <div class="signin">Sign in</div>
+        <div class="reg">Belum registrasi device ? <b>Register</b></div>
+      </div>
+    </main>
+  </div>`, `
+  body{background:#fff}
+  .split{display:flex;height:100%}
+  aside{position:relative;width:44%;height:100%;overflow:hidden;
+        background:#2E3A45 url("${sidikImg(`${SID}/drawable-xxhdpi/bg_login_left.webp`)}") center/cover no-repeat}
+  aside::after{content:"";position:absolute;inset:0;
+        background:linear-gradient(180deg,rgba(15,21,29,.30),rgba(15,21,29,.86) 72%)}
+  .halo{position:absolute;left:-140px;bottom:-200px;width:520px;height:520px;border-radius:50%;
+        background:radial-gradient(closest-side,rgba(240,144,65,.42),transparent)}
+  .brand{position:absolute;left:0;right:0;bottom:15%;z-index:1;text-align:center;color:#fff}
+  .brand img{width:112px;display:block;margin:0 auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
+  .brand b{display:block;font-size:40px;letter-spacing:7px;font-weight:800;margin-top:14px}
+  .brand span{display:block;font-size:13px;letter-spacing:.6px;opacity:.82;margin-top:8px}
+  main{flex:1;display:grid;place-items:center;padding:0 60px}
+  .form{width:100%;max-width:380px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:${SIDIK_ORANGE};margin-bottom:26px}
+  .lb{font-size:12px;color:#6B7280;margin:16px 0 8px}
+  .fld{height:48px;border-radius:999px;border:1px solid #F2F2F5;background:#FDFDFD;
+       display:flex;align-items:center;padding:0 20px;font-size:13px;color:#b3b5b7}
+  .remember{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:12px;color:#6B7280}
+  .remember i{width:15px;height:15px;border-radius:3px;background:${SIDIK_ORANGE}}
+  .signin{margin-top:22px;height:50px;border-radius:999px;background:${SIDIK_ORANGE};color:#fff;
+       font-size:14px;font-weight:700;display:grid;place-items:center}
+  .reg{margin-top:20px;font-size:12px;color:#6B7280}
+  .reg b{color:${SIDIK_ORANGE}}`);
+
+const sidikStat = (label, bg, icon) => `
+  <div class="stat">
+    <div class="ic" style="background:${bg}">${svg(icon, 20, 1.9)}</div>
+    <div class="n">0</div>
+    <div class="t">${label}</div>
+  </div>`;
+
+const SIDIK_DASHBOARD_T = sidikShell(`
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <img src="${sidikImg(`${SID}/drawable-xxhdpi/logomark.webp`)}" alt="">
+        <div><b>SIDIK</b><span>Inventarisasi dan Distribusi</span></div>
+      </div>
+      <nav>
+        <a class="on">${svg('<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>')}Dashboard</a>
+        <a>${svg(IC.search)}Pencarian dan Filter</a>
+        <a>${svg('<path d="M4 8h13l-3-3M20 16H7l3 3"/>')}Distribusi Aset</a>
+        <a>${svg(IC.clock)}Riwayat Aktifitas</a>
+        <a>${svg(IC.bell)}Pesan</a>
+        <a>${svg('<circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>')}Administrasi</a>
+      </nav>
+    </aside>
+    <div class="right">
+      <header>
+        <div class="who">
+          <div class="ava"><img src="${sidikImg(`${SID}/drawable/profile.webp`)}" alt=""></div>
+          <div><b>Farid S.</b><span>Asset Admin</span></div>
+        </div>
+        <div class="tools">
+          <div class="date"><b>10 Oktober 2023</b><span>13:00</span></div>
+          <div class="ib">${svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/>')}</div>
+          <div class="ib">${svg(IC.bell)}</div>
+        </div>
+      </header>
+      <div class="body">
+        <h1>Pengelolaan Aset</h1>
+        <div class="stats">
+          ${sidikStat('Rusak Ringan', '#F04F47', '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>')}
+          ${sidikStat('Rusak Berat', '#b73054', '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/>')}
+          ${sidikStat('Serviceable', '#11C15B', IC.check)}
+          ${sidikStat('Unserviceable', '#f09041', '<circle cx="12" cy="12" r="8.5"/><path d="m7 7 10 10"/>')}
+        </div>
+        <div class="lower">
+          <section class="panel search">
+            <div class="ph">${svg(IC.search)}<span>Cari aset atau kode label</span></div>
+            <div class="chips">
+              <b class="on">Serviceable</b><b>Rusak Ringan</b><b>Rusak Berat</b><b>Unserviceable</b>
+            </div>
+            <div class="rows">
+              <div class="row"><i class="chip">${svg('<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 14h3v3h-3zM20 14h1M14 20h3M20 18v3"/>', 20, 1.7)}</i><div><b>Belum ada hasil</b><span>Pindai kode QR pada label aset untuk mulai</span></div></div>
+            </div>
+          </section>
+          <section class="panel actions">
+            <div class="h">Distribusi Aset</div>
+            <div class="act"><i>${svg('<path d="M4 8h13l-3-3M20 16H7l3 3"/>', 18)}</i><div><b>Riwayat Distribusi</b><span>Serah terima dan pengiriman aset</span></div><em>${svg(IC.chev, 16)}</em></div>
+            <div class="act"><i>${svg(IC.clock, 18)}</i><div><b>Riwayat Aktifitas</b><span>Perubahan kondisi setiap aset</span></div><em>${svg(IC.chev, 16)}</em></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>`, `
+  body{display:flex;background:#F4F7FE}
+  .shell{display:flex;width:100%;height:100%}
+  aside{width:238px;flex:none;background:#fff;border-right:1px solid #E8EEF9;padding:22px 16px;display:flex;flex-direction:column;gap:26px}
+  .brand{display:flex;align-items:center;gap:11px;padding:0 6px}
+  .brand img{width:38px}
+  .brand b{display:block;font-size:16px;font-weight:800;letter-spacing:1.4px}
+  .brand span{display:block;font-size:10.5px;color:#6B7280;margin-top:2px}
+  nav{display:flex;flex-direction:column;gap:4px}
+  nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;font-size:12.5px;
+        color:#6B7280;font-weight:600}
+  nav a svg{flex:none;color:#9AA6B8}
+  nav a.on{background:rgba(240,144,65,.12);color:${SIDIK_ORANGE}}
+  nav a.on svg{color:${SIDIK_ORANGE}}
+  .right{flex:1;display:flex;flex-direction:column;min-width:0}
+  header{height:76px;flex:none;background:#fff;border-bottom:1px solid #E8EEF9;display:flex;align-items:center;
+         gap:14px;padding:0 26px}
+  .who{display:flex;align-items:center;gap:11px}
+  .ava{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#E8EEF9}
+  .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .who b{display:block;font-size:13px;font-weight:700}
+  .who span{display:block;font-size:10.5px;color:#6B7280}
+  .tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .date{text-align:right;font-size:10.5px;color:#6B7280;margin-right:6px}
+  .date b{display:block;font-size:11.5px;color:#111827}
+  .ib{width:36px;height:36px;border-radius:50%;background:#F4F7FE;display:grid;place-items:center;color:#6B7280}
+  .body{flex:1;padding:24px 26px;display:flex;flex-direction:column;gap:18px;min-height:0}
+  h1{font-size:19px;font-weight:800;letter-spacing:-.2px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:#fff;border-radius:14px;padding:18px 18px 16px;box-shadow:0 8px 22px rgba(17,24,39,.05)}
+  .stat .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff}
+  .stat .n{font-size:32px;font-weight:800;margin-top:16px;line-height:1}
+  .stat .t{font-size:11.5px;color:#6B7280;margin-top:6px}
+  .lower{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;flex:1;min-height:0}
+  .panel{background:#fff;border-radius:14px;box-shadow:0 8px 22px rgba(17,24,39,.05);padding:18px}
+  .search{display:flex;flex-direction:column;gap:14px}
+  .ph{height:44px;border-radius:999px;background:#F4F7FE;display:flex;align-items:center;gap:10px;
+      padding:0 18px;color:#9AA6B8;font-size:12.5px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips b{font-size:11px;font-weight:600;color:#6B7280;border:1px solid #E8EEF9;border-radius:999px;
+         padding:7px 12px;text-align:center}
+  .chips b.on{background:${SIDIK_ORANGE};border-color:${SIDIK_ORANGE};color:#fff}
+  .rows{flex:1;border:1px dashed #E2E8F4;border-radius:12px;display:grid;place-items:center;padding:18px}
+  .row{display:flex;align-items:center;gap:13px;text-align:left}
+  .row .chip{width:44px;height:44px;border-radius:12px;background:rgba(240,144,65,.12);color:${SIDIK_ORANGE};
+        display:grid;place-items:center;flex:none}
+  .row b{display:block;font-size:12.5px}
+  .row span{display:block;font-size:11px;color:#6B7280;margin-top:3px}
+  .actions{display:flex;flex-direction:column;gap:12px}
+  .actions .h{font-size:12.5px;font-weight:700;color:#111827}
+  .act{display:flex;align-items:center;gap:12px;padding:13px;border-radius:12px;background:#F9FBFE;border:1px solid #EDF2FA}
+  .act i{width:34px;height:34px;border-radius:10px;background:rgba(240,144,65,.13);color:${SIDIK_ORANGE};
+        display:grid;place-items:center;flex:none}
+  .act b{display:block;font-size:12px;font-weight:700}
+  .act span{display:block;font-size:10.5px;color:#6B7280;margin-top:2px}
+  .act em{margin-left:auto;color:#B8C2D2;font-style:normal}`);
+
+const SIDIK_QR_T = sidikShell(`
+  <div class="cam"></div>
+  <div class="shade"></div>
+  <div class="frame"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i></div>
+  <div class="back">${svg('<path d="m15 6-6 6 6 6"/>', 26, 2)}</div>
+  <div class="hint">Arahkan kamera ke kode QR pada label aset</div>`, `
+  body{background:#0d0f12}
+  .cam{position:absolute;inset:0;background:
+      radial-gradient(55% 40% at 50% 44%,#2b3038 0%,#15181d 62%,#0b0d10 100%)}
+  .cam::before{content:"";position:absolute;inset:0;
+      background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px)}
+  .shade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .frame{position:absolute;top:48%;left:50%;width:300px;height:300px;transform:translate(-50%,-50%);
+      border-radius:8px;box-shadow:0 0 0 3000px rgba(0,0,0,.26)}
+  .c{position:absolute;width:44px;height:44px;border:4px solid ${SIDIK_ORANGE}}
+  .c1{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+  .c2{top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+  .c3{bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+  .c4{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+  .back{position:absolute;top:22px;left:26px;width:52px;height:52px;border-radius:50%;
+      background:rgba(255,255,255,.10);color:#fff;display:grid;place-items:center}
+  .hint{position:absolute;left:0;right:0;bottom:52px;text-align:center;color:rgba(255,255,255,.72);
+      font-size:12.5px;letter-spacing:.2px}`);
+
 /* ---------- write ---------- */
 const all = [
   ...locoScreens.map((s, i) => ({ slug: 'locoandroid', n: i + 1, w: 1024, h: 672, html: s.html })),
+  { slug: 'sidikmobile', n: 1, w: 1024, h: 672, html: SIDIK_LOGIN_T },
+  { slug: 'sidikmobile', n: 2, w: 1024, h: 672, html: SIDIK_DASHBOARD_T },
+  { slug: 'sidikmobile', n: 3, w: 1024, h: 672, html: SIDIK_QR_T },
   ...jplScreens.map((s, i) => ({ slug: 'jplmonitor', n: i + 1, w: 1024, h: 672, html: s.html })),
   ...pisScreens.map((s, i) => ({ slug: 'xora-pis', n: i + 1, w: 1024, h: 672, html: s.html })),
   ...xcScreens.map((s, i) => ({ slug: 'xora-connect', n: i + 1, w: 390, h: 845, html: s.html })),
