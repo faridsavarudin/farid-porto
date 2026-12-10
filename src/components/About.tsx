@@ -1,5 +1,6 @@
 import Section from './Section';
 import SectionHeader from './SectionHeader';
+import { projects } from '@/data/projects';
 
 const highlights = [
   {
@@ -19,12 +20,19 @@ const highlights = [
   },
 ];
 
+const numbers = [
+  { value: String(projects.length), label: 'projects in this record' },
+  { value: '~6 yrs', label: 'owning the ASTRNT candidate app' },
+  { value: '~89%', label: 'shared code in XORA Connect (KMP)' },
+  { value: '4', label: 'realtime Android systems shipped' },
+];
+
 export default function About() {
   return (
-    <Section id="about" tint="raised">
-      <SectionHeader title="Full-stack and mobile engineer, building with AI coding agents" />
-
+    <Section id="about">
       <div className="about">
+        <div className="about__main">
+          <SectionHeader eyebrow="About" title="Full-stack and mobile engineer, building with AI coding agents" />
         <div className="about__body">
           <p>
             Today I build a government monitoring platform end to end: an offline-first Flutter
@@ -48,16 +56,26 @@ export default function About() {
             remote work.
           </p>
         </div>
+        </div>
 
-        <ul className="panels cols">
-          {highlights.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+        <ul className="numbers" aria-label="In numbers">
+          {numbers.map((n) => (
+            <li key={n.label} className="number">
+              <span className="number__value grad">{n.value}</span>
+              <span className="number__label">{n.label}</span>
             </li>
           ))}
         </ul>
       </div>
+
+      <ul className="pillars">
+        {highlights.map((item) => (
+          <li key={item.title} className="pillar">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

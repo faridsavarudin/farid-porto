@@ -47,10 +47,10 @@ export default function Contact() {
 
   return (
     <Section id="contact">
-      <SectionHeader title="Get in touch" intro="Open to hybrid and remote roles. Write, call or send a message below." />
+      <SectionHeader eyebrow="Contact" title="Get in touch" intro="Open to hybrid and remote roles. Write, call or send a message below." />
 
       <div className="contact">
-        <div>
+        <div className="contact__aside">
           <ul className="contact__list">
             {contactInfo.map((item) => (
               <li key={item.title}>
@@ -76,6 +76,9 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+          <p className="contact__note">
+            Open to hybrid and remote roles from Bandung. Email is the quickest way to reach me; the form opens your mail app with the message filled in.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="form">

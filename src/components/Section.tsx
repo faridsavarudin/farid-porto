@@ -1,16 +1,10 @@
 import type { ReactNode } from 'react';
+import Reveal from './Reveal';
 
-interface SectionProps {
-  id: string;
-  /** "raised" sets the section on the deepest surface step. */
-  tint?: 'base' | 'raised';
-  children: ReactNode;
-}
-
-export default function Section({ id, tint = 'base', children }: SectionProps) {
+export default function Section({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <section id={id} className={tint === 'raised' ? 'section section--deep' : 'section'}>
-      <div className="wrap">{children}</div>
+    <section id={id} className="section">
+      <Reveal className="wrap">{children}</Reveal>
     </section>
   );
 }

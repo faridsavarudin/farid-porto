@@ -13,7 +13,7 @@ export default function Icon() {
     (
       <div
         style={{
-          background: '#0d1013',
+          background: '#070a13',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -24,7 +24,7 @@ export default function Icon() {
           position: 'relative',
         }}
       >
-        <span style={{ fontSize: 17, fontWeight: 700, color: '#eceff2', letterSpacing: -1 }}>
+        <span style={{ fontSize: 17, fontWeight: 700, color: '#f0f2f6', letterSpacing: -1 }}>
           fs
         </span>
         <span
@@ -34,7 +34,7 @@ export default function Icon() {
             top: 8,
             width: 4,
             height: 16,
-            background: '#f7b83d',
+            background: '#2ad7d7',
           }}
         />
       </div>

@@ -10,13 +10,13 @@ export const size = {
 
 export const contentType = 'image/png'
 
-const ground = '#0d1013'
-const panel = '#15191c'
-const rule = '#2d3135'
-const ink = '#eceff2'
-const ink2 = '#c3c8cc'
-const muted = '#9da2a8'
-const accent = '#f7b83d'
+const ground = '#070a13'
+const panel = '#0f121d'
+const rule = '#292d3b'
+const ink = '#f0f2f6'
+const ink2 = '#cbced4'
+const muted = '#9ca1ae'
+const accent = '#2ad7d7'
 
 export default async function Image() {
   return new ImageResponse(

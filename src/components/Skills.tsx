@@ -23,8 +23,8 @@ const skillCategories: { category: string; skills: string[] }[] = [
       skills: ["Docker / Compose", "Linux VPS", "Caddy / Nginx", "GitHub Actions", "GitLab CI"],
     },
     {
-      category: "Languages",
-      skills: ["Python", "Dart", "TypeScript", "Kotlin", "Java", "PHP"],
+      category: "Languages & Tools",
+      skills: ["Python", "Dart", "TypeScript", "Kotlin", "Java", "PHP", "Git", "Gradle", "Postman", "Figma"],
     },
     {
       category: "Architecture & Libraries",
@@ -34,22 +34,18 @@ const skillCategories: { category: string; skills: string[] }[] = [
       category: "Realtime, Location & IoT",
       skills: ["MQTT (HiveMQ)", "WebSocket", "WebRTC / RTSP", "GPS & Geofencing", "BLE"],
     },
-    {
-      category: "Tools & Others",
-      skills: ["Git", "Gradle", "Postman", "Figma"],
-    },
 ];
 
 export default function Skills() {
   return (
     <Section id="skills">
-      <SectionHeader title="Skills" intro="What I use week to week, grouped by the work it serves." />
+      <SectionHeader eyebrow="Toolbox" title="Skills" intro="What I use week to week, grouped by the work it serves." />
 
-      <div className="panels skills">
+      <div className="skills">
         {skillCategories.map((category) => (
-          <div key={category.category}>
+          <div key={category.category} className={category.category === 'Architecture & Libraries' ? 'skill skill--wide' : 'skill'}>
             <h3>{category.category}</h3>
-            <ul>
+            <ul className="chips">
               {category.skills.map((skill) => (
                 <li key={skill} className="chip">
                   {skill}
