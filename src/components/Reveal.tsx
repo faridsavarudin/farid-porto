@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 /** Fades content in once as it scrolls into view. Content below the fold is armed after mount, so SSR output and no-JS stay fully visible. */
-export default function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+export default function Reveal({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function Reveal({ children, className }: { children: ReactNode; c
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );

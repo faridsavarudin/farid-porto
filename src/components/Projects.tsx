@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react';
 import Section from './Section';
+import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
 import ProjectCard from './ProjectCard';
 import { projects } from '@/data/projects';
@@ -14,16 +16,18 @@ export default function Projects() {
       />
 
       <ol className="plist__more">
-        {projects.map((p) => {
+        {projects.map((p, i) => {
           const shots = resolveScreens(p);
           const real = shots.filter((s) => s.src);
           const phones = real.filter((s) => s.device === 'phone');
           return (
             <li key={p.slug}>
-              <ProjectCard
-                project={p}
-                thumbs={phones.length ? phones.slice(0, 4) : real.length ? real.slice(0, 4) : shots.slice(0, 1)}
-              />
+              <Reveal className="plist__item" style={{ '--rd': i % 2 } as CSSProperties}>
+                <ProjectCard
+                  project={p}
+                  thumbs={phones.length ? phones.slice(0, 4) : real.length ? real.slice(0, 4) : shots.slice(0, 1)}
+                />
+              </Reveal>
             </li>
           );
         })}
