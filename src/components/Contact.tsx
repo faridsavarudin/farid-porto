@@ -15,11 +15,6 @@ const contactInfo = [
     value: '+62 853-5349-8964',
     link: 'tel:+6285353498964',
   },
-  {
-    title: 'Location',
-    value: 'Bandung, Indonesia',
-    link: '#',
-  },
 ];
 
 const socialLinks = [
@@ -77,7 +72,7 @@ export default function Contact() {
             ))}
           </ul>
           <p className="contact__note">
-            Open to hybrid and remote roles from Bandung. Email is the quickest way to reach me; the form opens your mail app with the message filled in.
+            Open to hybrid and remote roles. Email is the quickest way to reach me; the form opens your mail app with the message filled in.
           </p>
         </div>
 

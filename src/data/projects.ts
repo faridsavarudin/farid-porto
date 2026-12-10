@@ -86,7 +86,7 @@ export const projects: ProjectDetail[] = [
   slug: "gov-construction-monitoring",
   hue: 275,
   layout: "browser-phones",
-  screens: shots("gov-construction-monitoring", [["PPK workspace", "browser"], ["Sign in", "phone"], ["Package list", "phone"], ["Field report", "phone"]])
+  screens: shots("gov-construction-monitoring", [["PPK workspace", "browser"], ["Sign in", "phone"], ["Create report", "phone"], ["Field report", "phone"]])
 },
 {
   title: "XORA Connect — Kotlin Multiplatform Passenger App",
@@ -165,7 +165,7 @@ export const projects: ProjectDetail[] = [
   screens: shots("jplmonitor", [["Monitoring post", "tablet"], ["Train alarm", "tablet"], ["Notification history", "tablet"]])
 },
 {
-  title: "obupis — On-Board Passenger Information Unit",
+  title: "Xora PIS — On-Board Passenger Information Unit",
   dateRange: "Feb 2026 - Aug 2026",
   company: "Agora Techno Solution (Contract)",
   description: "Tablet unit mounted inside the vehicle that drives automatic stop announcements and an LED destination board from GPS. 100% Jetpack Compose, MVVM with an event-bus architecture. Live on operating routes. Sole engineer.",
@@ -185,10 +185,10 @@ export const projects: ProjectDetail[] = [
   technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Geofencing", "FusedLocationProvider", "MQTT5 (HiveMQ)", "TextToSpeech", "Foreground Service", "UDP Discovery"],
   duration: "7 months",
   role: "Sole Android Engineer",
-  slug: "obupis",
+  slug: "xora-pis",
   hue: 330,
   layout: "cascade",
-  screens: shots("obupis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
+  screens: shots("xora-pis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
 },
 {
   title: "ASTRNT Video Interview Platform",
@@ -216,7 +216,78 @@ export const projects: ProjectDetail[] = [
   slug: "astrnt-video-interview",
   hue: 290,
   layout: "phones",
-  screens: shots("astrnt-video-interview", [["Enter code", "phone"], ["Section overview", "phone"], ["Multiple-choice question", "phone"]])
+  screens: shots("astrnt-video-interview", [["Enter code", "phone"], ["Section overview", "phone"], ["Multiple-choice question", "phone"], ["Video recording", "phone"]])
+},
+{
+  title: "AwalKarir — Job & Internship Marketplace (Nuxt)",
+  dateRange: "Sep 2025 - Jun 2026",
+  company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
+  description: "Nuxt 2 marketplace for Indonesian fresh graduates at awalkarir.id: job and internship listings, courses, career events, employer postings and self-assessment, with an ASTRNT-powered interview-academy entry point. I worked on the frontend across releases POP-0.9.x.",
+  highlights: [
+    "Maintained job, course and event pages in a Vue 2 / BootstrapVue app with Nuxt 2 routing and Vuex state",
+    "Worked on auth and account flows — login, email verification, profile and education data",
+    "Built career self-assessment pages and the ASTRNT interview-academy registration path",
+    "Fixes around canonical URLs, SEO metadata and release merges across the 0.9.x line"
+  ],
+  challenges: [
+    "Touching a large shared marketplace codebase (also used for other branded portals) without regressing their flows",
+    "Keeping server-rendered pages SEO-sound while adding client-side auth and assessment flows"
+  ],
+  impact: "Kept the live job marketplace shipping through 0.9.x releases, including account and self-assessment features used by fresh-graduate job seekers.",
+  technologies: ["Nuxt 2", "Vue 2", "BootstrapVue", "Vuex", "Axios", "SCSS", "Socket.IO", "Sentry"],
+  duration: "10 months",
+  role: "Frontend Developer",
+  slug: "awalkarir",
+  hue: 80,
+  layout: "cascade",
+  screens: shots("awalkarir", [["Landing page", "browser"], ["Career expo event", "browser"], ["Self-assessment", "browser"]])
+},
+{
+  title: "CDC UI — Career Development Center Portal (Nuxt)",
+  dateRange: "Oct 2025 - Jan 2026",
+  company: "ASTRNT • Universitas Indonesia",
+  description: "Career portal for Universitas Indonesia students and alumni at cdc.ui.ac.id, built from the same Nuxt 2 marketplace codebase with CDC-UI branding: job search, company pages, graduate and employer registration, and an ASTRNT interview entry point.",
+  highlights: [
+    "Applied the CDC-UI visual identity (black and yellow) over the shared marketplace frontend",
+    "Worked on the job search, company and about pages, plus graduate and employer login",
+    "Release merges through the CDC-0.7.x line and content updates such as hiding the contact page"
+  ],
+  challenges: [
+    "Keeping a second branded portal in sync with the same upstream marketplace codebase",
+    "Auditing which shared pages and links should stay visible for a university audience"
+  ],
+  impact: "Delivered the branded CDC-UI portal on top of the existing marketplace frontend, live for UI students and employers.",
+  technologies: ["Nuxt 2", "Vue 2", "BootstrapVue", "Vuex", "Axios", "SCSS"],
+  duration: "4 months",
+  role: "Frontend Developer",
+  slug: "cdc-ui",
+  hue: 95,
+  layout: "cascade",
+  screens: shots("cdc-ui", [["Landing page", "browser"], ["About CDC-UI", "browser"], ["Log in", "browser"]])
+},
+{
+  title: "SIDIK Mobile — Asset Inventory & Distribution",
+  dateRange: "Oct 2023 - Jan 2024",
+  company: "ABE (client project)",
+  description: "Kotlin Android app for asset inventory and distribution, \"Inventarisasi dan Distribusi\": QR-code asset lookup, condition reporting (serviceable, rusak ringan, rusak berat, unserviceable), distribution and delivery tracking, and Mapbox location views.",
+  highlights: [
+    "Dashboard summarising asset counts by condition, built on a Navigation Component + Hilt architecture",
+    "QR scanner flow (code-scanner) for looking up assets from their label",
+    "Asset condition and distribution forms, delivery and history screens, and a live Mapbox map",
+    "Retrofit + RxJava data layer with EasyCam photo capture and Glide image handling"
+  ],
+  challenges: [
+    "Working with a compact, fast-moving Kotlin codebase (Hilt, Navigation) where screens share one dashboard shell",
+    "Getting camera, QR scanning and location permission flows right on a wide range of field devices"
+  ],
+  impact: "Field staff could scan an asset, record its condition and follow its distribution from a single Android app.",
+  technologies: ["Kotlin", "Android SDK", "Hilt", "Navigation Component", "Retrofit", "RxJava", "Mapbox", "CodeScanner", "Glide"],
+  duration: "4 months",
+  role: "Android Developer",
+  slug: "sidikmobile",
+  hue: 30,
+  layout: "phones",
+  screens: shots("sidikmobile", [["Sign in", "phone"], ["Asset dashboard", "phone"], ["QR scanner", "phone"]])
 },
 {
   title: "Islamic Mind — Flutter E-Learning App",
@@ -240,6 +311,30 @@ export const projects: ProjectDetail[] = [
   hue: 175,
   layout: "phones",
   screens: shots("islamic-mind", [["Assessment result", "phone"], ["Home", "phone"], ["Quiz question", "phone"]])
+},
+{
+  title: "Tomaas — Toyota TMMIN Employee Transport",
+  dateRange: "Mar 2021 - Apr 2021",
+  company: "Mobito (devsquad-id)",
+  description: "Kotlin Android app for Toyota Motor Manufacturing Indonesia employee transport: book a car or shuttle seat, pick a vehicle and pickup point, follow the trip on a live map, and chat with the driver in the app. Sign-in supports both email and company LDAP.",
+  highlights: [
+    "Booking flow from new trip through vehicle choice (capacity, plate, price) to trip detail",
+    "LDAP login alongside the regular email/password login",
+    "Live location tracking screen and passenger/driver chat on the Chat SDK (Firebase)",
+    "Trip history, driver trip management and passenger registration screens"
+  ],
+  challenges: [
+    "Working on a shared Kotlin codebase with both passenger and driver flows in one app",
+    "Handling location updates and chat in a corporate-network environment"
+  ],
+  impact: "Shipped the booking, LDAP login and live-tracking screens used by TMMIN employees for daily transport.",
+  technologies: ["Kotlin", "Android SDK", "Retrofit", "RxJava", "Chat SDK", "Firebase", "SmartLocation", "Glide"],
+  duration: "2 months",
+  role: "Android Developer",
+  slug: "tomaas",
+  hue: 15,
+  layout: "phones",
+  screens: shots("tomaas", [["Log in", "phone"], ["Home", "phone"], ["Choose car", "phone"]])
 },
 {
   title: "Ars. - AR/VR Media Platform",
@@ -267,6 +362,30 @@ export const projects: ProjectDetail[] = [
   screens: shots("ars-ar-vr", [["New upload", "phone"], ["Sign in", "phone"], ["Register", "phone"]])
 },
 {
+  title: "CeriTech — Smart Coffee Monitoring",
+  dateRange: "Jan 2020 - Apr 2023",
+  company: "CeriTech • PT Dycode Cominfotech Development",
+  description: "Android app for coffee fermentation and drying. CeriFer and CeriGar devices stream pH, temperature, light, bean moisture and MC readings into charts, with process history, device pairing, alarms and product/bean records.",
+  highlights: [
+    "Live measurement graphs in MPAndroidChart with All / 1 hour / 1 day / 7 days / 15 days ranges and PDF export",
+    "CeriFer (fermentation) and CeriGar (drying) dashboards with ongoing-process counts",
+    "Device list and connection state, alarm scheduling, and drying/fermentation history",
+    "Product and green-bean records, login/forgot-password flows, and a custom SpaceNavigationView bottom bar"
+  ],
+  challenges: [
+    "Plotting several sensor series (pH, T, light, bean, MC) readably on a phone chart",
+    "Keeping long-lived device connections and history screens usable across Android versions"
+  ],
+  impact: "Gave coffee producers a phone-side view of fermentation and drying runs instead of manual readings, with exportable charts.",
+  technologies: ["Java", "Kotlin", "Android SDK", "MPAndroidChart", "Retrofit", "RxJava", "Glide", "Firebase"],
+  duration: "~3 years",
+  role: "Android Developer",
+  slug: "ceritech",
+  hue: 265,
+  layout: "phones",
+  screens: shots("ceritech", [["Log in", "phone"], ["Home", "phone"], ["Measurement graph", "phone"]])
+},
+{
   title: "kendali — Enterprise Workflow App (Flutter)",
   dateRange: "Sep 2020 - Oct 2020",
   company: "Codelite (Freelance)",
@@ -288,56 +407,6 @@ export const projects: ProjectDetail[] = [
   hue: 220,
   layout: "phones",
   screens: shots("kendali", [["Registration", "phone"], ["Sign in", "phone"], ["Dashboard", "phone"]])
-},
-{
-  title: "SMARTernak - Livestock Monitoring System",
-  dateRange: "Jul 2018 - Mar 2019",
-  company: "PT Dycode Cominfotech Development",
-  description: "IoT-based livestock monitoring application tracking animal location, movement, weight, and health status. Connected to IoT devices via internet and Bluetooth with AI-powered health analysis for accurate cattle condition assessment.",
-  highlights: [
-    "Built comprehensive livestock tracking and monitoring system",
-    "Integrated IoT devices with real-time data synchronization",
-    "Implemented AI-powered health analysis for cattle condition monitoring",
-    "Developed location tracking and movement pattern analysis"
-  ],
-  challenges: [
-    "Real-time IoT device communication and data synchronization",
-    "AI model integration for health prediction",
-    "Battery optimization for continuous monitoring"
-  ],
-  impact: "Revolutionized livestock management with real-time monitoring, enabling farmers to track health and location of cattle more accurately and efficiently.",
-  technologies: ["Android", "IoT", "Bluetooth", "AI/ML", "Real-time Data", "Location Services"],
-  duration: "9 months",
-  role: "Android Developer",
-  slug: "smarternak",
-  hue: 140,
-  layout: "phones",
-  screens: shots("smarternak", [["Livestock map", "phone"], ["Animal health", "phone"], ["Weight tracking", "phone"]])
-},
-{
-  title: "JogjaBike - Smart Bike Sharing Platform",
-  dateRange: "Jun 2018 - Dec 2018",
-  company: "PT Dycode Cominfotech Development",
-  description: "Smart bike-sharing platform for Yogyakarta, Indonesia. Public bicycle lending service with QR-Code access, smart lock integration, live location tracking, and anti-theft system ensuring rider safety and bike security.",
-  highlights: [
-    "Built complete bike-sharing platform with QR-Code access system",
-    "Implemented smart lock integration for secure bike access",
-    "Developed real-time GPS tracking and anti-theft security system",
-    "Created user-friendly bike rental and return workflow"
-  ],
-  challenges: [
-    "Smart lock integration and reliable unlocking mechanism",
-    "Real-time location tracking and geofencing",
-    "Anti-theft system implementation"
-  ],
-  impact: "Provided convenient public transportation solution for Yogyakarta's urban environment, promoting eco-friendly mobility and reducing traffic congestion.",
-  technologies: ["Android", "QR-Code", "GPS", "IoT", "Smart Lock", "Maps API"],
-  duration: "7 months",
-  role: "Android Developer",
-  slug: "jogjabike",
-  hue: 210,
-  layout: "phones",
-  screens: shots("jogjabike", [["QR unlock", "phone"], ["Live location", "phone"], ["Rental", "phone"]])
 },
 {
   title: "My Nissan Car - Indomobil Service App",
@@ -363,86 +432,10 @@ export const projects: ProjectDetail[] = [
   hue: 25,
   layout: "phones",
   screens: shots("my-nissan-car", [["Service booking", "phone"], ["Dashboard", "phone"], ["Sign in", "phone"]])
-},
-{
-  title: "APIaward - Anugerah Pesona Indonesia",
-  dateRange: "Feb 2018 - Jun 2018",
-  company: "Ministry of Tourism RI",
-  description: "Indonesia's most popular tourism event application supported by the Ministry of Tourism. Platform for awarding top tourism destinations through people's choice voting, involving communities from regency to provincial level to promote tourism areas across Indonesia.",
-  highlights: [
-    "Built national tourism awards and voting platform",
-    "Implemented secure voting system with fraud prevention",
-    "Developed comprehensive tourism destination showcase",
-    "Created community engagement features for tourism promotion"
-  ],
-  challenges: [
-    "Secure voting system with duplicate prevention",
-    "High traffic handling during peak voting periods",
-    "Multi-region data aggregation and reporting"
-  ],
-  impact: "Successfully promoted tourism potential from urban to remote areas across Indonesia, increasing tourist visits and highlighting best tourism destinations nationwide.",
-  technologies: ["Android", "Voting System", "Firebase", "Analytics", "Media Gallery"],
-  duration: "5 months",
-  role: "Android Developer",
-  slug: "apiaward",
-  hue: 85,
-  layout: "phones",
-  screens: shots("apiaward", [["Destinations", "phone"], ["Voting", "phone"], ["Media gallery", "phone"]])
-},
-{
-  title: "SAPP - Sistem Administrasi Pertanggungjawaban",
-  dateRange: "Feb 2019 - Mar 2019",
-  company: "PT Dycode Cominfotech Development • Kominfo",
-  description: "Administrative accountability system for Ministry of Communication and Information. Digital platform enabling Kominfo staff to submit and manage official business travel reports and expense accountability documentation.",
-  highlights: [
-    "Built government administrative reporting system",
-    "Implemented document management and submission workflow",
-    "Developed expense tracking and accountability features",
-    "Created approval workflow for supervisors and admin"
-  ],
-  challenges: [
-    "Government compliance and security requirements",
-    "Document digitization and validation",
-    "Multi-level approval workflow implementation"
-  ],
-  impact: "Digitalized government administrative processes, improving efficiency and accountability in business travel reporting for Kominfo staff.",
-  technologies: ["Android", "Document Management", "PDF", "Secure Storage", "Workflow System"],
-  duration: "2 months",
-  role: "Android Developer",
-  slug: "sapp",
-  hue: 265,
-  layout: "phones",
-  screens: shots("sapp", [["Report submission", "phone"], ["Approval workflow", "phone"]])
-},
-{
-  title: "Antar AQUA - AHS Ladies Management",
-  dateRange: "Sep 2017 - Feb 2018",
-  company: "PT Dycode Cominfotech Development • AQUA",
-  description: "Order management application for AQUA Home Service (AHS) Ladies registered as Antar AQUA outlets. Platform enabling AHS Ladies to accept, reject, and manage customer orders with integrated reporting for sales, inventory, and consumer data.",
-  highlights: [
-    "Built complete order management system for water delivery service",
-    "Implemented real-time order notification and acceptance workflow",
-    "Developed comprehensive reporting (sales, inventory, consumer list)",
-    "Created inventory tracking and management features"
-  ],
-  challenges: [
-    "Real-time order distribution to available outlets",
-    "Inventory synchronization across multiple outlets",
-    "Offline capability for areas with poor connectivity"
-  ],
-  impact: "Streamlined AQUA home delivery operations, enabling efficient order management and improving service quality for AHS Ladies and customers.",
-  technologies: ["Android", "Order Management", "Real-time Notifications", "Reporting", "Inventory System"],
-  duration: "6 months",
-  role: "Android Developer",
-  slug: "antar-aqua",
-  hue: 235,
-  layout: "phones",
-  screens: shots("antar-aqua", [["Order inbox", "phone"], ["Reports", "phone"], ["Inventory", "phone"]])
-},
+}
 ];
 
 /** Shown large, in this order. Everything else renders as a compact card. */
-export const featuredSlugs = ['xora-connect', 'locoandroid', 'jplmonitor', 'obupis'];
 
 /** "XORA Connect — Kotlin Multiplatform Passenger App" -> short name plus a descriptor line. */
 export function splitTitle(title: string): { name: string; tag?: string } {

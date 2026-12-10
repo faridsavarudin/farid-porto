@@ -8,10 +8,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL('https://faridsavarudin.vercel.app'),
   title: {
-    default: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI) | Portfolio",
+    default: "Farid Savarudin - Mobile Engineer (Android, Flutter) | Portfolio",
     template: "%s | Farid Savarudin"
   },
-  description: "Full-stack and mobile engineer: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Based in Bandung, open to hybrid and remote opportunities.",
+  description: "Mobile engineer and full-stack developer: Flutter (Dart), Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro, Kotlin and Android. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Open to hybrid and remote opportunities.",
   applicationName: "Farid Savarudin Portfolio",
   icons: {
     icon: [
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   keywords: [
     "Farid Savarudin",
     "Farid Savarudin Portfolio",
-    "Full-Stack Developer Bandung",
+    "Full-Stack Developer",
     "Fullstack Mobile Developer",
-    "Flutter Developer Bandung",
+    "Flutter Developer",
     "Flutter Developer Indonesia",
     "Flutter Riverpod",
     "Python FastAPI Developer",
@@ -44,11 +44,11 @@ export const metadata: Metadata = {
     "LLM API Integration",
     "Docker Compose",
     "CI/CD GitHub Actions",
-    "Android Developer Bandung",
+    "Android Developer",
     "Kotlin Developer",
     "Kotlin Multiplatform Developer",
     "Jetpack Compose",
-    "Mobile Developer Bandung",
+    "Mobile Developer",
     "Remote Developer Indonesia",
     "PT Astronaut Teknologi Indonesia",
     "ASTRNT Developer"
@@ -64,8 +64,8 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio Website",
   openGraph: {
-    title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
-    description: "Full-stack and mobile engineer. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Based in Bandung.",
+    title: "Farid Savarudin - Mobile Engineer (Android, Flutter)",
+    description: "Mobile engineer. Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro, Kotlin. AI-assisted development and n8n automation. Open to hybrid and remote work.",
     url: "/",
     siteName: "Farid Savarudin Portfolio",
     locale: "en_US",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Farid Savarudin - Full-Stack & Mobile Engineer",
+        alt: "Farid Savarudin - Mobile & Full-Stack Engineer",
         type: "image/png",
       },
     ],
@@ -83,12 +83,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@faridsavarudin",
-    title: "Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI)",
-    description: "Full-stack and mobile engineer | Flutter | Python / FastAPI | Laravel | PostgreSQL | React | Astro | Kotlin | AI-assisted development | Bandung",
+    title: "Farid Savarudin - Mobile Engineer (Android, Flutter)",
+    description: "Mobile engineer | Android | Flutter | Kotlin | Python / FastAPI | Laravel | React | Next.js | AI-assisted development",
     creator: "@faridsavarudin",
     images: {
       url: "/opengraph-image",
-      alt: "Farid Savarudin - Full-Stack & Mobile Engineer"
+      alt: "Farid Savarudin - Mobile & Full-Stack Engineer"
     },
   },
   robots: {
@@ -118,7 +118,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bricolage.variable} ${inter.variable}`}>
       <head>
-        <title>Farid Savarudin - Full-Stack & Mobile Engineer (Flutter, Python/FastAPI) | Portfolio</title>
+        <title>Farid Savarudin - Mobile Engineer (Android, Flutter) | Portfolio</title>
         <meta name="theme-color" content="#070a13" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

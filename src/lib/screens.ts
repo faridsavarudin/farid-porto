@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { ProjectDetail, Screen } from '@/data/projects';
 
-const EXT = ['png', 'webp', 'jpg', 'jpeg'];
+const EXT = ['png', 'gif', 'webp', 'jpg', 'jpeg'];
 
 /** Server-only. Attaches src to each screen whose file exists under /public/projects/<slug>/, so missing files never 404. */
 export function resolveScreens(project: ProjectDetail): Screen[] {

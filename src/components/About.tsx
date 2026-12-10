@@ -52,8 +52,7 @@ export default function About() {
             Earlier mobile work includes four realtime Android systems and a Kotlin Multiplatform
             passenger app for Android and iOS, plus production Flutter apps built with BLoC and
             GetX. I am most useful on failure modes that only show up in production: half-open
-            sockets, sync bugs and errors that never raise. Based in Bandung, open to hybrid and
-            remote work.
+            sockets, sync bugs and errors that never raise. Open to hybrid and remote work.
           </p>
         </div>
         </div>

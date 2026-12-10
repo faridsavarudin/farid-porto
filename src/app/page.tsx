@@ -12,9 +12,9 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Farid Savarudin",
-    alternateName: "Farid Savarudin Full-Stack Developer",
-    jobTitle: "Full-Stack & Mobile Engineer",
-    description: "Full-stack and mobile engineer working in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Based in Bandung, Indonesia.",
+    alternateName: "Farid Savarudin Mobile Developer",
+    jobTitle: "Mobile & Full-Stack Engineer",
+    description: "Full-stack and mobile engineer working in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Open to hybrid and remote work.",
     url: "https://faridsavarudin.vercel.app",
     image: "https://faridsavarudin.vercel.app/opengraph-image",
     sameAs: [
@@ -54,11 +54,7 @@ export default function Home() {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Full-Stack & Mobile Engineer",
-      occupationLocation: {
-        "@type": "City",
-        name: "Bandung"
-      },
+      name: "Mobile & Full-Stack Engineer",
       estimatedSalary: {
         "@type": "MonetaryAmountDistribution",
         name: "base",
@@ -112,10 +108,10 @@ export default function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Farid Savarudin - Full-Stack & Mobile Engineer Portfolio",
+    "name": "Farid Savarudin - Mobile Engineer Portfolio",
     "alternateName": ["Farid Savarudin", "Farid Savarudin Portfolio"],
     "url": "https://faridsavarudin.vercel.app",
-    "description": "Portfolio of a full-stack and mobile engineer: Flutter, Python / FastAPI, Laravel, React, Next.js, Astro and AI-assisted development",
+    "description": "Portfolio of a mobile engineer and full-stack developer: Flutter, Python / FastAPI, Laravel, React, Next.js, Astro and AI-assisted development",
     "inLanguage": "en",
     "potentialAction": {
       "@type": "SearchAction",

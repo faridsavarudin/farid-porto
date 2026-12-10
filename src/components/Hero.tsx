@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
-import Mockups from './Mockups';
 import { projects } from '@/data/projects';
-import { resolveScreens } from '@/lib/screens';
 
-const showcase = projects.find((p) => p.slug === 'gov-construction-monitoring')!;
+/** One screen from each of three real projects, so no single project stars in the hero. */
+const deck = [
+  { slug: 'gov-construction-monitoring', src: '/projects/gov-construction-monitoring/screen-4.png', title: 'Construction Monitoring' },
+  { slug: 'xora-connect', src: '/projects/xora-connect/screen-1.png', title: 'XORA Connect' },
+  { slug: 'astrnt-video-interview', src: '/projects/astrnt-video-interview/screen-1.png', title: 'ASTRNT Video Interview' },
+];
 
 const stats = [
   { value: '9 yrs', label: 'native Android' },
@@ -20,12 +23,13 @@ export default function Hero() {
       <div className="wrap hero__inner">
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker">Available for work ·{'\u00a0'}Bandung, Indonesia</p>
+            <p className="hero__kicker">Android{'\u00a0'}· Flutter · Kotlin — 9 years shipping mobile</p>
             <h1 itemProp="jobTitle">
-              Full-stack and <span className="grad">mobile</span> engineer
+              Mobile <span className="grad">engineer</span>
             </h1>
             <p className="lead" itemProp="description">
-              Shipping mobile, backend and web apps, now with AI agents.
+              Android and Flutter first, now building the backend and web around them with
+              FastAPI, Laravel and Next.js.
             </p>
             <div className="hero__actions">
               <a href="#projects" className="btn btn--primary">View my work</a>
@@ -38,11 +42,20 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <figure className="hero__visual" style={{ '--hue': showcase.hue } as CSSProperties}>
-            <Mockups screens={resolveScreens(showcase)} layout={showcase.layout} title={showcase.title} />
+          <figure className="hero__visual">
+            <div className="hero__deck" aria-label="Screens from recent projects">
+              {deck.map((s, i) => (
+                <div className="dev dev--phone hero__phone" key={s.slug} style={{ '--i': i } as CSSProperties}>
+                  <div className="dev__screen">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.src} alt={`${s.title} screen`} loading={i === 1 ? 'eager' : 'lazy'} decoding="async" />
+                  </div>
+                </div>
+              ))}
+            </div>
             <figcaption>
-              <span className="eyebrow">Now building</span>
-              <span>{showcase.title}, {showcase.dateRange}</span>
+              <span className="eyebrow">Recent work</span>
+              <span>Mobile screens from three different projects</span>
             </figcaption>
           </figure>
         </div>

@@ -496,7 +496,7 @@ const jplScreens = [
 ];
 
 /* =========================================================================
-   xora-pis (obupis) — id.agora.xora_pis, light, landscape driver tablet
+   xora-pis — id.agora.xora_pis, light, landscape driver tablet
    ========================================================================= */
 const PIS = {
   bg: '#F5F7F8', card: '#FFFFFF', primary: '#0D5C63', primaryLight: '#1A8A94',
@@ -954,7 +954,7 @@ const xcScreens = [
 const all = [
   ...locoScreens.map((s, i) => ({ slug: 'locoandroid', n: i + 1, w: 1024, h: 672, html: s.html })),
   ...jplScreens.map((s, i) => ({ slug: 'jplmonitor', n: i + 1, w: 1024, h: 672, html: s.html })),
-  ...pisScreens.map((s, i) => ({ slug: 'obupis', n: i + 1, w: 1024, h: 672, html: s.html })),
+  ...pisScreens.map((s, i) => ({ slug: 'xora-pis', n: i + 1, w: 1024, h: 672, html: s.html })),
   ...xcScreens.map((s, i) => ({ slug: 'xora-connect', n: i + 1, w: 390, h: 845, html: s.html })),
 ];
 for (const s of all) {

@@ -3,19 +3,15 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 import { glue, splitTitle, type ProjectDetail, type Screen } from '@/data/projects';
-import Mockups from './Mockups';
 
 interface Props {
   project: ProjectDetail;
-  /** Present only on featured cards, which show the device gallery. */
-  screens?: Screen[];
-  /** Real screens shown side by side on compact cards. */
-  thumbs?: Screen[];
+  /** Real screens shown side by side on the card. */
+  thumbs: Screen[];
 }
 
-export default function ProjectCard({ project, screens, thumbs }: Props) {
-  const feature = Boolean(screens);
-  const visible = feature ? 5 : 4;
+export default function ProjectCard({ project, thumbs }: Props) {
+  const visible = 4;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const uid = useId();
@@ -33,40 +29,32 @@ export default function ProjectCard({ project, screens, thumbs }: Props) {
 
   return (
     <article
-      className={feature ? 'pcard pcard--feature' : 'pcard pcard--compact'}
+      className="pcard pcard--compact"
       style={{ '--hue': project.hue } as CSSProperties}
       aria-labelledby={`${uid}-title`}
       data-open={open}
       onKeyDown={onKeyDown}
     >
-      {screens && (
-        <div className="pcard__media">
-          <Mockups screens={screens} layout={project.layout} title={project.title} />
-        </div>
-      )}
-
-      {!screens && thumbs?.length ? (
-        <div className="pcard__thumb">
-          {thumbs.some((t) => t.src) ? (
-            thumbs.map((t, i) => (
-              <span className="thumb__dev" key={`${t.label}-${i}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={t.src}
-                  alt={`${project.title}: ${t.label}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-            ))
-          ) : (
-            <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumbs[0].label}`}>
-              <strong>{thumbs[0].label}</strong>
-              <em aria-hidden="true">Illustrative</em>
-            </div>
-          )}
-        </div>
-      ) : null}
+      <div className="pcard__thumb">
+        {thumbs.some((t) => t.src) ? (
+          thumbs.map((t, i) => (
+            <span className={`thumb__dev thumb__dev--${t.device}`} key={`${t.label}-${i}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={t.src}
+                alt={`${project.title}: ${t.label}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          ))
+        ) : (
+          <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumbs[0]?.label ?? project.title}`}>
+            <strong>{thumbs[0]?.label ?? project.title}</strong>
+            <em aria-hidden="true">Illustrative</em>
+          </div>
+        )}
+      </div>
 
       <div className="pcard__body">
         <p className="pcard__meta">
@@ -76,7 +64,7 @@ export default function ProjectCard({ project, screens, thumbs }: Props) {
             {'\u00a0'}
             {project.duration}
           </span>
-          {thumbs?.some((t) => t.src) && <em className="pcard__ill">Illustrative</em>}
+          {thumbs.some((t) => t.src) && <em className="pcard__ill">Illustrative</em>}
         </p>
         <div className="pcard__head">
           <h3 id={`${uid}-title`}>

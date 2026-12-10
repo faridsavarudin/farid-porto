@@ -34,14 +34,14 @@ export default async function Image() {
           padding: '72px',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: muted }}>Bandung, Indonesia</div>
+        <div style={{ display: 'flex', fontSize: 28, color: muted }}>Android · Flutter · Kotlin</div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 96, fontWeight: 500, color: ink, letterSpacing: -3, lineHeight: 1.02 }}>
             Farid Savarudin
           </div>
           <div style={{ fontSize: 40, color: ink2, marginTop: 20 }}>
-            Full-stack and mobile engineer
+            Mobile and full-stack engineer
           </div>
         </div>
 
