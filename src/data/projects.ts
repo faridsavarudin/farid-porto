@@ -115,23 +115,23 @@ export const projects: ProjectDetail[] = [
   screens: shots("xora-connect", [["Route browsing", "phone"], ["Journey planner", "phone"], ["Live vehicle map", "phone"]])
 },
 {
-  title: "LOCOAndroid — In-Vehicle Driver Tablet",
+  title: "LOCO — Train Driver Console (Proof of Concept)",
   dateRange: "Feb 2026 - Aug 2026",
   company: "Agora Techno Solution (Contract)",
-  description: "Vehicle-mounted Android tablet used by drivers for the length of a shift. Streams GPS telemetry to an operations control centre, raises proximity warnings for upcoming waypoints and stops, and shows live roadside-camera feeds. Sole engineer.",
+  description: "Proof-of-concept cab app for train drivers (masinis) on an Android tablet. Runs for the length of a shift, streams GPS telemetry to the operations control centre, warns the driver of upcoming track waypoints and crossings ahead, and shows live track-side camera feeds. Sole engineer.",
   highlights: [
     "Built on Clean Architecture + MVI with Jetpack Compose, Hilt, Room and DataStore",
     "Led a live transport migration from REST/WebSocket to MQTT (HiveMQ), defining the shared topic / payload / acknowledgement contract with the control centre",
     "Rolled the migration out behind layered feature flags so the running operational path was never interrupted",
-    "Integrated live roadside camera streams over RTSP/HLS and WebRTC",
+    "Integrated live track-side camera streams over RTSP/HLS and WebRTC",
     "Designed offline durability for telemetry — a Room buffer with mutex-serialised sync that observes network state and broker acknowledgement separately"
   ],
   challenges: [
-    "A checkpoint-skip failure where a vehicle passed several waypoints between two GPS ticks in battery-saving mode",
+    "A checkpoint-skip failure where the train passed several waypoints between two GPS ticks in battery-saving mode",
     "Keeping a safety-critical path alive during a transport-layer migration",
     "Half-open connections that report healthy while delivering nothing"
   ],
-  impact: "Replaced nearest-versus-next waypoint logic with a greedy sweep over unpassed waypoints plus sequential-inversion detection, and delivered a working in-vehicle telemetry and warning system on MQTT with no interruption to the operational path.",
+  impact: "Shipped the proof of concept, replacing nearest-versus-next waypoint logic with a greedy sweep over unpassed waypoints plus sequential-inversion detection, and delivered a working on-board telemetry and warning system on MQTT with no interruption to the operational path.",
   technologies: ["Kotlin", "Jetpack Compose", "MVI", "Clean Architecture", "Hilt", "Room", "DataStore", "MQTT (HiveMQ)", "WebRTC", "RTSP/HLS"],
   duration: "7 months",
   role: "Sole Android Engineer",
@@ -141,13 +141,13 @@ export const projects: ProjectDetail[] = [
   screens: shots("locoandroid", [["Driver console", "tablet"], ["Waypoint warnings", "tablet"], ["Advanced monitoring", "tablet"]])
 },
 {
-  title: "JPLMonitor — Roadside Monitoring Unit",
+  title: "JPL Monitor — Level Crossing Monitor (Proof of Concept)",
   dateRange: "Feb 2026 - Aug 2026",
   company: "Agora Techno Solution (Contract)",
-  description: "Android unit installed at fixed roadside monitoring posts. Consumes approaching-vehicle telemetry over a shared MQTT contract and drives alarm, siren and barrier control, alongside a camera and an on-site AI object-detection feed. Sole engineer.",
+  description: "Proof-of-concept app for the keeper on duty at a railway level crossing (penjaga palang pintu). Installed at the crossing post, it consumes approaching-train telemetry over a shared MQTT contract and drives the alarm, siren and barrier controls, alongside a camera and an on-site AI object-detection feed. Sole engineer.",
   highlights: [
     "Built on MVVM with a StateFlow / SharedFlow event bus, Jetpack Compose and multi-module Hilt DI",
-    "Consumed the same MQTT contract as LOCOAndroid — subscribing to vehicle telemetry and replying with acknowledgements",
+    "Consumed the same MQTT contract as LOCO — subscribing to train telemetry and replying with acknowledgements",
     "Implemented generation-guarded reconnect so a stale reconnect cannot silently overwrite the live subscription",
     "Wired alarm, siren and barrier control plus an RTSP camera feed and an on-site AI object-detection feed"
   ],
@@ -155,14 +155,14 @@ export const projects: ProjectDetail[] = [
     "cleanStart broker sessions that drop every subscription on reconnect — telemetry stops silently while indicators stay green",
     "Coordinating one payload and acknowledgement contract across two independent apps"
   ],
-  impact: "A reliable roadside monitoring unit that stays in sync with in-vehicle telemetry and fails loudly rather than silently when the connection drops.",
+  impact: "A reliable crossing monitor that stays in sync with on-board telemetry and fails loudly rather than silently when the connection drops.",
   technologies: ["Kotlin", "Jetpack Compose", "MVVM", "StateFlow / SharedFlow", "Hilt", "MQTT (HiveMQ)", "RTSP"],
   duration: "7 months",
   role: "Sole Android Engineer",
   slug: "jplmonitor",
   hue: 60,
   layout: "cascade",
-  screens: shots("jplmonitor", [["Monitoring post", "tablet"], ["Train alarm", "tablet"], ["Notification history", "tablet"]])
+  screens: shots("jplmonitor", [["Crossing post", "tablet"], ["Train alarm", "tablet"], ["Notification history", "tablet"]])
 },
 {
   title: "Xora PIS — On-Board Passenger Information Unit",
