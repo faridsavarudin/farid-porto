@@ -104,6 +104,7 @@ export default function ProjectCard({ project, thumbs }: Props) {
         className="pcard__dialog"
         aria-labelledby={`${uid}-dialog-title`}
         onClick={(e) => {
+          e.stopPropagation();
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
