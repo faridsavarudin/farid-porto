@@ -61,7 +61,7 @@ export const projects: ProjectDetail[] = [
 },
 {
   title: "Government Construction Monitoring Platform",
-  dateRange: "Sep 2026 - Present",
+  dateRange: "Sep 2026 - Dec 2026",
   company: "Government project (client name withheld)",
   description: "Full-stack platform for monitoring field construction progress: an offline-first Flutter mobile app, a FastAPI backend on PostgreSQL / PostGIS, and a Next.js dashboard with Tailwind CSS, developed with an AI-assisted workflow.",
   highlights: [
@@ -79,7 +79,7 @@ export const projects: ProjectDetail[] = [
   ],
   impact: "One consistent system across mobile, web and API, where AI agents speed up delivery and human review, strict CI and an end-to-end test keep the quality bar.",
   technologies: ["Flutter", "Dart", "Riverpod", "Python", "FastAPI", "PostgreSQL / PostGIS", "Next.js", "TypeScript", "Tailwind CSS", "Docker Compose", "GitLab CI", "OpenCode"],
-  duration: "Ongoing",
+  duration: "4 months",
   role: "Full-Stack Developer",
   shortName: "Construction Monitoring",
   shortTag: "Government platform · Flutter + FastAPI + Next.js",
@@ -359,7 +359,7 @@ export const projects: ProjectDetail[] = [
   slug: "ars-ar-vr",
   hue: 5,
   layout: "phones",
-  screens: shots("ars-ar-vr", [["New upload", "phone"], ["Sign in", "phone"], ["Register", "phone"]])
+  screens: shots("ars-ar-vr", [["Featured post", "phone"], ["New upload", "phone"], ["Sign in", "phone"], ["Home feed", "phone"]])
 },
 {
   title: "CeriTech — Smart Coffee Monitoring",

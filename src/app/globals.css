@@ -258,6 +258,8 @@ body:has(.pcard__dialog[open]) { overflow: hidden; }
     .lbl-long { display: none; }
   .lbl-short { display: inline; }
   .pcard__thumb { aspect-ratio: 7 / 5; }
+  /* four screens still fit the phone stage without clipping at the edges */
+  .pcard__thumb:has(> .thumb__dev:nth-child(4)) { aspect-ratio: 2.1 / 1; }
   .pcard__dialog { width: calc(100vw - 1rem); max-height: 92vh; }
   .pcard__dialog-inner { gap: var(--space-lg); padding: var(--space-lg); }
   .dcard__head { margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) 0; padding: var(--space-md) var(--space-lg); }
