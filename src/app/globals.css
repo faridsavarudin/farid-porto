@@ -128,7 +128,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .pcard__toggle svg { flex: none; transition: transform var(--dur-short) var(--ease-out); }
 .pcard__toggle:hover svg { transform: translate(1px, -1px); }
 .lbl-short { display: none; }
-.pcard--compact { grid-template-rows: auto 1fr; }
+.pcard--compact { grid-template-rows: auto 1fr; cursor: pointer; }
 .pcard--compact .pcard__body { padding: var(--space-lg); }
 .pcard--compact h3 { font-size: var(--text-xl); }
 .pcard--compact .pcard__tag { font-size: 0.72em; }
@@ -146,7 +146,7 @@ body:has(.pcard__dialog[open]) { overflow: hidden; }
 .pcard__dialog { position: fixed; inset: 0; width: min(46rem, calc(100vw - 2rem)); height: fit-content; max-height: min(86vh, 46rem); margin: auto; padding: 0; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper)); color: var(--color-ink); overflow: auto; overscroll-behavior: contain; }
 .pcard__dialog::backdrop { background: rgb(3 6 15 / 0.68); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .pcard__dialog[open] { animation: dialog-in var(--dur-short) var(--ease-out); }
-.pcard__dialog-inner { display: grid; gap: var(--space-lg); padding: 0 var(--space-lg) var(--space-lg); }
+.pcard__dialog-inner { display: grid; cursor: auto; gap: var(--space-lg); padding: 0 var(--space-lg) var(--space-lg); }
 .dcard__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg) 0 var(--space-md); background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper)); }
 .dcard__title { margin-top: var(--space-xs); font-size: var(--text-2xl); line-height: 1.1; }
 .dcard__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-full); background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }

@@ -19,13 +19,18 @@ export default function ProjectCard({ project, thumbs }: Props) {
   const tag = project.shortTag ? glue(project.shortTag) : split.tag;
   const extra = project.technologies.length - visible;
   const illustrative = thumbs.some((t) => t.src);
-  const openDialog = () => dialogRef.current?.showModal();
+  const openDialog = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+  };
 
   return (
     <article
       className="pcard pcard--compact"
       style={{ '--hue': project.hue } as CSSProperties}
       aria-labelledby={`${uid}-title`}
+      onClick={openDialog}
     >
       <div className="pcard__thumb">
         {thumbs.some((t) => t.src) ? (
