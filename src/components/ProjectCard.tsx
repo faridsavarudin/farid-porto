@@ -1,7 +1,7 @@
 'use client';
 
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { FiChevronDown } from 'react-icons/fi';
+import { useId, useRef, type CSSProperties } from 'react';
+import { FiArrowUpRight, FiX } from 'react-icons/fi';
 import { glue, splitTitle, type ProjectDetail, type Screen } from '@/data/projects';
 
 interface Props {
@@ -12,28 +12,20 @@ interface Props {
 
 export default function ProjectCard({ project, thumbs }: Props) {
   const visible = 4;
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const uid = useId();
   const split = splitTitle(project.title);
   const name = project.shortName ?? split.name;
   const tag = project.shortTag ? glue(project.shortTag) : split.tag;
   const extra = project.technologies.length - visible;
-
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && open) {
-      setOpen(false);
-      toggleRef.current?.focus();
-    }
-  };
+  const illustrative = thumbs.some((t) => t.src);
+  const openDialog = () => dialogRef.current?.showModal();
 
   return (
     <article
       className="pcard pcard--compact"
       style={{ '--hue': project.hue } as CSSProperties}
       aria-labelledby={`${uid}-title`}
-      data-open={open}
-      onKeyDown={onKeyDown}
     >
       <div className="pcard__thumb">
         {thumbs.some((t) => t.src) ? (
@@ -64,7 +56,7 @@ export default function ProjectCard({ project, thumbs }: Props) {
             {'\u00a0'}
             {project.duration}
           </span>
-          {thumbs.some((t) => t.src) && <em className="pcard__ill">Illustrative</em>}
+          {illustrative && <em className="pcard__ill">Illustrative</em>}
         </p>
         <div className="pcard__head">
           <h3 id={`${uid}-title`}>
@@ -84,56 +76,84 @@ export default function ProjectCard({ project, thumbs }: Props) {
         <p className="pcard__story">{project.description}</p>
 
         <ul className="chips" aria-label="Technologies">
-          {(open ? project.technologies : project.technologies.slice(0, visible)).map((t) => (
+          {project.technologies.slice(0, visible).map((t) => (
             <li key={t} className="chip chip--accent">{t}</li>
           ))}
-          {extra > 0 && !open && <li className="chip">+{extra} more</li>}
+          {extra > 0 && <li className="chip">+{extra} more</li>}
         </ul>
 
-        <div
-          id={uid}
-          role="region"
-          aria-label={`${project.title} details`}
-          hidden={!open}
-          className={open ? 'pcard__detail' : undefined}
-        >
-          {open && (
-            <>
-              <div>
-                <h4>Key highlights</h4>
-                <ul>{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-              </div>
-              <div>
-                <h4>Technical challenges</h4>
-                <ul className="hard">{project.challenges.map((c) => <li key={c}>{c}</li>)}</ul>
-              </div>
-              <div>
-                <h4>Impact and results</h4>
-                <p>{project.impact}</p>
-              </div>
-            </>
-          )}
-        </div>
-
         <button
-          ref={toggleRef}
           type="button"
           className="pcard__toggle"
-          aria-expanded={open}
-          aria-controls={uid}
-          onClick={() => setOpen((v) => !v)}
+          aria-haspopup="dialog"
+          onClick={openDialog}
         >
-          {open ? (
-            'Hide details'
-          ) : (
-            <>
-              <span className="lbl-long">Highlights, challenges and impact</span>
-              <span className="lbl-short">Highlights &amp; impact</span>
-            </>
-          )}
-          <FiChevronDown aria-hidden="true" />
+          <span className="lbl-long">Highlights, challenges and impact</span>
+          <span className="lbl-short">View details</span>
+          <FiArrowUpRight aria-hidden="true" />
         </button>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        className="pcard__dialog"
+        aria-labelledby={`${uid}-dialog-title`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <div className="pcard__dialog-inner">
+          <header className="dcard__head">
+            <div>
+              <p className="pcard__meta">
+                <span className="when">{project.dateRange}</span>
+                <span>
+                  <span aria-hidden="true">·</span>
+                  {'\u00a0'}
+                  {project.duration}
+                </span>
+                {illustrative && <em className="pcard__ill">Illustrative</em>}
+              </p>
+              <h2 id={`${uid}-dialog-title`} className="dcard__title">
+                {project.title}
+              </h2>
+              <p className="pcard__org">{project.role}, {project.company}</p>
+            </div>
+            <button
+              type="button"
+              className="dcard__close"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close project details"
+            >
+              <FiX aria-hidden="true" />
+            </button>
+          </header>
+
+          <p className="dcard__desc">{project.description}</p>
+
+          <div className="pcard__detail dcard__body">
+            <div>
+              <h4>Key highlights</h4>
+              <ul>{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+            </div>
+            <div>
+              <h4>Technical challenges</h4>
+              <ul className="hard">{project.challenges.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
+            <div>
+              <h4>Impact and results</h4>
+              <p>{project.impact}</p>
+            </div>
+          </div>
+
+          <div className="dcard__tech">
+            <h4>Technologies</h4>
+            <ul className="chips" aria-label="Technologies">
+              {project.technologies.map((t) => <li key={t} className="chip chip--accent">{t}</li>)}
+            </ul>
+          </div>
+        </div>
+      </dialog>
     </article>
   );
 }
