@@ -216,7 +216,7 @@ export const projects: ProjectDetail[] = [
   slug: "astrnt-video-interview",
   hue: 290,
   layout: "phones",
-  screens: shots("astrnt-video-interview", [["Interview recording", "phone"], ["Upload progress", "phone"], ["Interview list", "phone"]])
+  screens: shots("astrnt-video-interview", [["Enter code", "phone"], ["Section overview", "phone"], ["Multiple-choice question", "phone"]])
 },
 {
   title: "Islamic Mind — Flutter E-Learning App",
@@ -239,7 +239,7 @@ export const projects: ProjectDetail[] = [
   slug: "islamic-mind",
   hue: 175,
   layout: "phones",
-  screens: shots("islamic-mind", [["Assessment result", "phone"], ["Profile summary", "phone"], ["Settings", "phone"]])
+  screens: shots("islamic-mind", [["Assessment result", "phone"], ["Home", "phone"], ["Quiz question", "phone"]])
 },
 {
   title: "Ars. - AR/VR Media Platform",
@@ -264,7 +264,7 @@ export const projects: ProjectDetail[] = [
   slug: "ars-ar-vr",
   hue: 5,
   layout: "phones",
-  screens: shots("ars-ar-vr", [["Content publishing", "phone"], ["AR viewer", "phone"], ["Media library", "phone"]])
+  screens: shots("ars-ar-vr", [["New upload", "phone"], ["Sign in", "phone"], ["Register", "phone"]])
 },
 {
   title: "kendali — Enterprise Workflow App (Flutter)",
@@ -287,7 +287,7 @@ export const projects: ProjectDetail[] = [
   slug: "kendali",
   hue: 220,
   layout: "phones",
-  screens: shots("kendali", [["Registration", "phone"], ["Calendar", "phone"], ["Quick actions", "phone"]])
+  screens: shots("kendali", [["Registration", "phone"], ["Sign in", "phone"], ["Dashboard", "phone"]])
 },
 {
   title: "SMARTernak - Livestock Monitoring System",
@@ -362,7 +362,7 @@ export const projects: ProjectDetail[] = [
   slug: "my-nissan-car",
   hue: 25,
   layout: "phones",
-  screens: shots("my-nissan-car", [["Service booking", "phone"], ["Test drive", "phone"], ["Dealer locator", "phone"]])
+  screens: shots("my-nissan-car", [["Service booking", "phone"], ["Dashboard", "phone"], ["Sign in", "phone"]])
 },
 {
   title: "APIaward - Anugerah Pesona Indonesia",

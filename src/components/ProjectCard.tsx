@@ -9,11 +9,11 @@ interface Props {
   project: ProjectDetail;
   /** Present only on featured cards, which show the device gallery. */
   screens?: Screen[];
-  /** First screen, shown as a 16:9 crop on compact cards. */
-  thumb?: Screen;
+  /** Real screens shown side by side on compact cards. */
+  thumbs?: Screen[];
 }
 
-export default function ProjectCard({ project, screens, thumb }: Props) {
+export default function ProjectCard({ project, screens, thumbs }: Props) {
   const feature = Boolean(screens);
   const visible = feature ? 5 : 4;
   const [open, setOpen] = useState(false);
@@ -45,19 +45,27 @@ export default function ProjectCard({ project, screens, thumb }: Props) {
         </div>
       )}
 
-      {!screens && thumb && (
-        <div className="pcard__thumb">
-          {thumb.src ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={thumb.src} alt={`${project.title}: ${thumb.label}`} loading="lazy" decoding="async" />
+      {!screens && thumbs?.length ? (
+        <div className="pcard__thumb" data-count={thumbs.length}>
+          {thumbs.some((t) => t.src) ? (
+            thumbs.map((t, i) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                key={`${t.label}-${i}`}
+                src={t.src}
+                alt={`${project.title}: ${t.label}`}
+                loading="lazy"
+                decoding="async"
+              />
+            ))
           ) : (
-            <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumb.label}`}>
-              <strong>{thumb.label}</strong>
+            <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumbs[0].label}`}>
+              <strong>{thumbs[0].label}</strong>
               <em aria-hidden="true">Illustrative</em>
             </div>
           )}
         </div>
-      )}
+      ) : null}
 
       <div className="pcard__body">
         <p className="pcard__meta">
@@ -67,7 +75,7 @@ export default function ProjectCard({ project, screens, thumb }: Props) {
             {'\u00a0'}
             {project.duration}
           </span>
-          {thumb?.src && <em className="pcard__ill">Illustrative</em>}
+          {thumbs?.some((t) => t.src) && <em className="pcard__ill">Illustrative</em>}
         </p>
         <div className="pcard__head">
           <h3 id={`${uid}-title`}>

@@ -27,11 +27,15 @@ export default function Projects() {
       <div className="more">
         <SectionHeader eyebrow="Earlier work" title="More work" intro="Earlier and supporting projects, newest first." />
         <ol className="plist__more">
-          {more.map((p) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} thumb={resolveScreens(p)[0]} />
-            </li>
-          ))}
+          {more.map((p) => {
+            const shots = resolveScreens(p);
+            const real = shots.filter((s) => s.src);
+            return (
+              <li key={p.slug}>
+                <ProjectCard project={p} thumbs={real.length ? real : shots.slice(0, 1)} />
+              </li>
+            );
+          })}
         </ol>
       </div>
     </Section>
