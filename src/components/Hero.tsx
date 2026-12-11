@@ -10,7 +10,7 @@ const deck = [
 ];
 
 const stats = [
-  { value: '9 yrs', label: 'native Android' },
+  { value: '9 yrs', label: 'production experience' },
   { value: String(projects.length), label: 'projects' },
   { value: '4', label: 'realtime systems' },
 ];
@@ -23,14 +23,21 @@ export default function Hero() {
       <div className="wrap hero__inner">
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker">Android{'\u00a0'}· Kotlin Multiplatform · Flutter</p>
+            <p className="hero__kicker">Farid Savarudin · Mobile & Full-Stack Engineer</p>
             <h1 itemProp="jobTitle">
-              Mobile <span className="grad">engineer</span>
+              From mobile apps<br />to production systems.
             </h1>
             <p className="lead" itemProp="description">
-              Native Android, Kotlin Multiplatform for Android and iOS, and Flutter — plus the
-              backend and web around them with FastAPI, Laravel and Next.js.
+              Nine years shipping and maintaining production software. Android in Kotlin and
+              Jetpack Compose, shared Android and iOS apps with Compose Multiplatform,
+              and full-stack web systems built with Python, FastAPI and PostgreSQL.
             </p>
+            <p className="hero__detail">I own features from implementation and automated testing to release and deployment:
+              Clean Architecture, MVI/MVVM and Hilt on mobile; REST APIs, Docker, Linux VPS and CI/CD on the backend.
+              I use AI coding agents daily, reviewing and testing their output before merge, and build LLM and n8n automations.</p>
+            <p className="hero__detail">My iOS experience comes through Kotlin Multiplatform, including Kotlin/Native and MapKit interop;
+              native Swift is my next focus. I work closely with Product, Backend, QA and Design,
+              with clear written English for async remote collaboration.</p>
             <div className="hero__actions">
               <a href="#projects" className="btn btn--primary">View my work</a>
               <a href="#contact" className="btn">Contact me</a>
@@ -42,7 +49,13 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <figure className="hero__visual">
+          <figure className="hero__portrait">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/farid-savarudin.jpg" alt="Farid Savarudin smiling in front of a colorful LEGO wall" width="1400" height="1050" fetchPriority="high" />
+            <figcaption>Farid Savarudin <span>Mobile · Web · Automation</span></figcaption>
+          </figure>
+        </div>
+          <figure className="hero__visual hero__recent">
             <div className="hero__deck" aria-label="Screens from recent projects">
               {deck.map((s, i) => (
                 <div className="dev dev--phone hero__phone" key={s.slug} style={{ '--i': i } as CSSProperties}>
@@ -58,7 +71,6 @@ export default function Hero() {
               <span>Mobile screens from three different projects</span>
             </figcaption>
           </figure>
-        </div>
         <ul className="stat-chips" aria-label="At a glance">
           {stats.map((s) => (
             <li key={s.label} className="stat-chip">
