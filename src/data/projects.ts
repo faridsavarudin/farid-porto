@@ -206,6 +206,36 @@ export const projects: ProjectDetail[] = [
   screens: shots("xora-pis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
 },
 {
+  title: "Job Scraper Service — Node.js + Puppeteer + Playwright",
+  dateRange: "Jun 2025 - Jan 2026",
+  company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
+  description: "Backend service that scrapes fresh-graduate and internship postings from six job boards in Indonesia and the Philippines (JobStreet, Prosple, LinkedIn, Disnaker, BossJob, Jobs180), validates them, and posts them to the ASTRNT Laravel API that feeds the AwalKarir job marketplace. REST-triggered, with a daily batch runner.",
+  highlights: [
+    "Consolidated separate per-site scrapers into one Express service: eight GET endpoints for Indonesia and the Philippines, a shared payload format and a daily batch run",
+    "Puppeteer for client-rendered sites and Playwright for LinkedIn and Disnaker, with randomized delays, keyword sweeps and pagination per source",
+    "Ran scrapers in parallel batches, cutting a full run from about 8-9 hours to 2-4 hours; reduced pages and jobs per keyword where extra pages added only duplicates",
+    "Validation before posting: minimum 50-word descriptions, valid company URL and logo, salary info, duplicate and registered-company checks",
+    "Worked with the Laravel insert endpoint, where an AI enrichment step fills missing company descriptions, locations and job titles in one call instead of four",
+    "Wrote the service README and a module specification (inputs, outputs, rules, error states, performance notes) for the team"
+  ],
+  challenges: [
+    "Sites that render client-side, rate-limit or detect automation, handled with per-source strategy and sequential runs where needed",
+    "Inconsistent listing data across sources: missing logos, empty descriptions, descriptions that are just the company name",
+    "Keeping hours-long scraping jobs recoverable when one source fails mid-run"
+  ],
+  impact: "A single maintainable service replaced several one-off scripts and keeps the job marketplace stocked with validated, de-duplicated listings in two countries.",
+  technologies: ["Node.js", "Express", "Puppeteer", "Playwright", "Axios", "Laravel API", "Gemini API", "REST"],
+  duration: "7 months",
+  role: "Backend Developer (scraping)",
+  shortName: "Job Scraper Service",
+  shortTag: "ASTRNT backend · Node.js + Puppeteer + Playwright",
+  slug: "astrnt-job-scraper",
+  tracks: ['Full-Stack'],
+  hue: 150,
+  layout: "cascade",
+  screens: shots("astrnt-job-scraper", [["Server startup and endpoints", "browser"], ["Endpoint index (GET /)", "browser"], ["Parallel scraper run", "browser"]])
+},
+{
   title: "ASTRNT Video Interview Platform",
   dateRange: "Nov 2020 - Aug 2026",
   company: "PT Astronaut Teknologi Indonesia • Bandung (Hybrid)",
