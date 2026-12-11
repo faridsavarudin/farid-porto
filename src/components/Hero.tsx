@@ -32,12 +32,6 @@ export default function Hero() {
               Jetpack Compose, shared Android and iOS apps with Compose Multiplatform,
               and full-stack web systems built with Python, FastAPI and PostgreSQL.
             </p>
-            <p className="hero__detail">I own features from implementation and automated testing to release and deployment:
-              Clean Architecture, MVI/MVVM and Hilt on mobile; REST APIs, Docker, Linux VPS and CI/CD on the backend.
-              I use AI coding agents daily, reviewing and testing their output before merge, and build LLM and n8n automations.</p>
-            <p className="hero__detail">My iOS experience comes through Kotlin Multiplatform, including Kotlin/Native and MapKit interop;
-              native Swift is my next focus. I work closely with Product, Backend, QA and Design,
-              with clear written English for async remote collaboration.</p>
             <div className="hero__actions">
               <a href="#projects" className="btn btn--primary">View my work</a>
               <a href="#contact" className="btn">Contact me</a>
