@@ -206,7 +206,7 @@ export const projects: ProjectDetail[] = [
   screens: shots("xora-pis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
 },
 {
-  title: "ASTRNT Dashboard v2 — Recruiter Platform (Next.js + Laravel)",
+  title: "ASTRNT Dashboard — Recruiter Platform (Next.js + Laravel)",
   dateRange: "Apr 2026 - Aug 2026",
   company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
   description: "Recruiter-facing dashboard of the ASTRNT hiring platform (Next.js 16, React 19, TypeScript, Prisma on MySQL) together with its Laravel API. I worked across both codebases on AI-assisted matching and scoring, the migration to a new data architecture, job publishing, and performance fixes. The candidate data shown is test data.",
@@ -227,7 +227,7 @@ export const projects: ProjectDetail[] = [
   technologies: ["Next.js", "React", "TypeScript", "Prisma", "MySQL", "Laravel", "PHP", "Gemini API", "OpenAI API", "Vitest", "Cypress", "Tailwind CSS"],
   duration: "5 months",
   role: "Full-Stack Developer",
-  shortName: "ASTRNT Dashboard v2",
+  shortName: "ASTRNT Dashboard",
   shortTag: "Recruiter platform · Next.js + Laravel",
   slug: "astrnt-recruiter-dashboard",
   tracks: ['Full-Stack'],
