@@ -14,5 +14,5 @@ export function resolveScreens(project: ProjectDetail): Screen[] {
     const hit = EXT.map((e) => `screen-${i + 1}.${e}`).find((f) => files.includes(f));
     const still = `screen-${i + 1}-still.png`;
     return hit ? { ...screen, src: `/projects/${project.slug}/${hit}`, ...(files.includes(still) ? { still: `/projects/${project.slug}/${still}` } : {}) } : screen;
-  });
+  }).filter((_, i) => !(project.slug === 'astrnt-video-interview' && i === 1) && !(project.slug === 'ars-ar-vr' && i === 2));
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type CSSProperties } from 'react';
-import { FiArrowUpRight, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi';
 import { glue, splitTitle, type ProjectDetail, type Screen } from '@/data/projects';
 
 interface Props {
@@ -143,6 +143,9 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
 
           <p className="dcard__desc">{project.description}</p>
           {screens.length > 0 && <section aria-label="Project screenshots">
+            <div className="dcard__viewer">
+            <button type="button" className="dcard__arrow dcard__arrow--prev" aria-label="Previous screenshot" disabled={slide === 0}
+              onClick={() => galleryRef.current?.scrollTo({ left: (slide - 1) * galleryRef.current.clientWidth })}><FiChevronLeft aria-hidden="true" /></button>
             <div className="dcard__gallery" ref={galleryRef} tabIndex={0}
               aria-label="Swipe or scroll to browse screenshots"
               onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
@@ -154,6 +157,9 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
                 </picture>
                 <figcaption>{i + 1} / {screens.length} · {screen.label}</figcaption>
               </figure>)}
+            </div>
+            <button type="button" className="dcard__arrow dcard__arrow--next" aria-label="Next screenshot" disabled={slide === screens.length - 1}
+              onClick={() => galleryRef.current?.scrollTo({ left: (slide + 1) * galleryRef.current.clientWidth })}><FiChevronRight aria-hidden="true" /></button>
             </div>
             <div className="dcard__dots" aria-label="Choose screenshot">
               {screens.map((screen, i) => <button key={screen.src} type="button"
