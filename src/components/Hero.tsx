@@ -23,9 +23,9 @@ export default function Hero() {
       <div className="wrap hero__inner">
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker">Farid Savarudin · Mobile & Full-Stack Engineer</p>
+            <p className="hero__kicker">Bandung / Cimahi, Indonesia · Remote</p>
             <h1 itemProp="jobTitle">
-              From mobile apps<br />to production systems.
+              Mobile & full-stack<br />engineer in Bandung.
             </h1>
             <p className="lead" itemProp="description">
               Nine years shipping and maintaining production software. Android in Kotlin and

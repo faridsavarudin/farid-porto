@@ -17,6 +17,12 @@ export default function About() {
           <SectionHeader eyebrow="About" title="Built for real-world production" />
         <div className="about__body">
           <p>
+            I’m Farid Savarudin, an Android and mobile developer based in the Bandung–Cimahi
+            area of Indonesia, available for remote collaboration. My work spans native Android
+            engineering with Kotlin and Jetpack Compose, Flutter development, Kotlin Multiplatform
+            for Android and iOS, and full-stack development with Python, FastAPI, PostgreSQL and Next.js.
+          </p>
+          <p>
             Today I’m building a government monitoring platform end to end: an offline-first
             field app, backend APIs, and a web dashboard connected through a CI-checked OpenAPI contract.
           </p>

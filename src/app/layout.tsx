@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const title = "Farid Savarudin | Android & Mobile Developer Bandung";
+const description = "Mobile and full-stack engineer in Bandung / Cimahi, Indonesia. 9 years building Android, Flutter and Kotlin Multiplatform apps. Available for remote work.";
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://faridsavarudin.vercel.app'),
   title: {
-    default: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter) | Portfolio",
+    default: title,
     template: "%s | Farid Savarudin"
   },
-  description: "Mobile engineer: native Android and Kotlin Multiplatform in Kotlin, Flutter in Dart, plus full-stack work in Python / FastAPI, Laravel, PostgreSQL, React, Next.js and Astro. Builds with AI coding agents and n8n automation, deployed with Docker and CI/CD. Open to hybrid and remote opportunities.",
+  description,
   applicationName: "Farid Savarudin Portfolio",
   icons: {
     icon: [
@@ -60,8 +63,8 @@ export const metadata: Metadata = {
   category: "technology",
   classification: "Portfolio Website",
   openGraph: {
-    title: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
-    description: "Mobile engineer. Android, Kotlin Multiplatform, Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Astro. AI-assisted development and n8n automation. Open to hybrid and remote work.",
+    title,
+    description,
     url: "/",
     siteName: "Farid Savarudin Portfolio",
     locale: "en_US",
@@ -79,8 +82,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@faridsavarudin",
-    title: "Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
-    description: "Mobile engineer | Android | Kotlin Multiplatform | Flutter | Python / FastAPI | Laravel | React | Next.js | AI-assisted development",
+    title,
+    description,
     creator: "@faridsavarudin",
     images: {
       url: "/opengraph-image",
