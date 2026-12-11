@@ -879,10 +879,10 @@ const xcScreens = [
         <div class="seg"><div class="on">${svg(IC.route, 14)}Rute</div><div>${svg(IC.pin, 14)}Halte</div></div>
         <div class="search">${svg(IC.search, 14)}Cari rute...</div>
         <div class="rlist">
-          ${xcRouteCard('K1', 'Blok M &ndash; Kota', '#E84040', '18 halte', '4 bus aktif')}
-          ${xcRouteCard('K2', 'Pulogadung &ndash; HI', '#0E5CAD', '20 halte', '3 bus aktif')}
-          ${xcRouteCard('K3', 'Kalideres &ndash; Pasar Baru', '#27AE60', '19 halte', '5 bus aktif')}
-          ${xcRouteCard('K4', 'Harmoni &ndash; Pulo Gadung', '#F5A623', '12 halte', '2 bus aktif')}
+          ${xcRouteCard('K1', 'Denpasar &ndash; Singaraja', '#E84040', '18 halte', '4 bus aktif')}
+          ${xcRouteCard('K2', 'Tabanan &ndash; Gianyar', '#0E5CAD', '20 halte', '3 bus aktif')}
+          ${xcRouteCard('K3', 'Bangli &ndash; Semarapura', '#27AE60', '19 halte', '5 bus aktif')}
+          ${xcRouteCard('K4', 'Negara &ndash; Amlapura', '#F5A623', '12 halte', '2 bus aktif')}
         </div>
       </div>`,
     }, { tabs: true, map: true }),
@@ -897,7 +897,7 @@ const xcScreens = [
         <div style="display:flex;gap:8px;align-items:stretch">
           <div style="flex:1;display:flex;flex-direction:column;gap:6px">
             <div class="frow"><span class="ic">${svg(IC.pin, 13)}</span><div><div class="lb">Dari</div><div class="vl">Lokasi Saya</div></div></div>
-            <div class="frow"><span class="ic" style="color:${XC.danger}">${svg(IC.pin, 13)}</span><div><div class="lb">Ke</div><div class="vl">Harmoni Central Bus</div></div></div>
+            <div class="frow"><span class="ic" style="color:${XC.danger}">${svg(IC.pin, 13)}</span><div><div class="lb">Ke</div><div class="vl">Singaraja</div></div></div>
           </div>
           <div class="swap">${svg(IC.swap, 14)}</div>
         </div>
@@ -921,7 +921,7 @@ const xcScreens = [
             <div class="meta"><span>10 mnt jalan</span><span>1 transit</span></div>
             <div class="time">
               <div class="tl"><span class="dt" style="background:${XC.muted}"></span>Jalan 3 mnt</div>
-              <div class="tl"><span class="dt" style="background:#E84040"></span><b>K1 &ndash; Blok M &ndash; Kota</b><em>ETA 4 mnt</em></div>
+              <div class="tl"><span class="dt" style="background:#E84040"></span><b>K1 &ndash; Denpasar &ndash; Singaraja</b><em>ETA 4 mnt</em></div>
               <div class="tl" style="padding-left:13px;font-size:9.5px">Halte Sudirman &rarr; Halte Bundaran HI</div>
               <div class="tl"><span class="dt" style="background:${XC.muted}"></span>Jalan 7 mnt</div>
             </div>
@@ -965,10 +965,10 @@ const xcScreens = [
       <div class="zoomc"><div>+</div><i></i><div>&minus;</div></div>
       <div class="legend">
         <div class="h">LEGENDA<span>${svg('<path d="m6 15 6-6 6 6"/>', 12)}</span></div>
-        ${[['Rute 1 &mdash; Blok M &ndash; Kota', '#E84040'], ['Rute 2 &mdash; Pulogadung &ndash; HI', '#0E5CAD'],
-           ['Rute 3 &mdash; Kalideres &ndash; Pasar Baru', '#27AE60'], ['Rute 4 &mdash; Harmoni &ndash; Pulo Gadung', '#F5A623'],
-           ['Rute 5 &mdash; Kampung Melayu &ndash; Ancol', '#8B5CF6'], ['Rute 6 &mdash; Ragunan &ndash; Dukuh Atas', '#EC4899'],
-           ['Rute 7 &mdash; Kp. Rambutan &ndash; Kp. Melayu', '#0EA5E9'], ['Bus delay &gt; 5 menit', '#E57373']]
+         ${[['Rute 1 &mdash; Denpasar &ndash; Singaraja', '#E84040'], ['Rute 2 &mdash; Tabanan &ndash; Gianyar', '#0E5CAD'],
+            ['Rute 3 &mdash; Bangli &ndash; Semarapura', '#27AE60'], ['Rute 4 &mdash; Negara &ndash; Amlapura', '#F5A623'],
+            ['Rute 5 &mdash; Denpasar &ndash; Bangli', '#8B5CF6'], ['Rute 6 &mdash; Singaraja &ndash; Negara', '#EC4899'],
+            ['Rute 7 &mdash; Gianyar &ndash; Amlapura', '#0EA5E9'], ['Bus delay &gt; 5 menit', '#E57373']]
           .map(([l, c]) => `<div class="r"><i style="background:${c}"></i>${l}</div>`).join('')}
       </div>
       <div class="fab">${svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', 19)}</div>`,

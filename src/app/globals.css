@@ -285,3 +285,11 @@ body:has(.pcard__dialog[open]) { overflow: hidden; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .hero__visual, .hero__phone, .hero__copy > *, .hero .stat-chips, .thumb__dev img, .pcard__dialog, [data-reveal="in"] .eyebrow::before { animation: none !important; }
 }
+.dcard__gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.dcard__slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; text-align: center; }
+.dcard__slide img { display: block; width: 100%; height: min(52vh, 480px); object-fit: contain; }
+.dcard__slide figcaption { padding: 12px; }
+.dcard__dots { display: flex; justify-content: center; margin-bottom: 24px; }
+.dcard__dots button { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; }
+.dcard__dots span { width: 8px; height: 8px; border-radius: 50%; background: #79818e; }
+.dcard__dots [aria-current] span { background: #21d4dc; }

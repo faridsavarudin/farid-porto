@@ -72,7 +72,7 @@ try {
           document.querySelector('.search').lastChild.textContent = stops ? 'Cari halte...' : 'Cari rute...';
           document.querySelectorAll('.rlist .rcard').forEach((e,i) => {
             e.innerHTML = e.dataset.original;
-            if (stops) { e.querySelector('.nm').textContent = ['Blok M','Harmoni','Kota','Pasar Baru'][i]; e.querySelector('.mt').textContent = `${200+i*150} m · Halte terdekat`; }
+            if (stops) { e.querySelector('.nm').textContent = ['Denpasar','Singaraja','Tabanan','Gianyar'][i]; e.querySelector('.mt').textContent = `${200+i*150} m · Halte terdekat`; }
             const selected = (t > 1.5 && t < 3 && i === 0) || (t > 4.5 && t < 6 && i === 1);
             e.style.background = selected ? '#d4efec' : '';
             e.style.outline = selected ? '2px solid #0D5C63' : '';

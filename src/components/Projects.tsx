@@ -25,6 +25,7 @@ export default function Projects() {
               <Reveal className="plist__item" style={{ '--rd': i % 2 } as CSSProperties}>
                 <ProjectCard
                   project={p}
+                  screens={real}
                   thumbs={phones.length ? phones.slice(0, 4) : real.length ? real.slice(0, 4) : shots.slice(0, 1)}
                 />
               </Reveal>

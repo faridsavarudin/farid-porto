@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, type CSSProperties } from 'react';
+import { useId, useRef, useState, type CSSProperties } from 'react';
 import { FiArrowUpRight, FiX } from 'react-icons/fi';
 import { glue, splitTitle, type ProjectDetail, type Screen } from '@/data/projects';
 
@@ -8,9 +8,12 @@ interface Props {
   project: ProjectDetail;
   /** Real screens shown side by side on the card. */
   thumbs: Screen[];
+  screens: Screen[];
 }
 
-export default function ProjectCard({ project, thumbs }: Props) {
+export default function ProjectCard({ project, thumbs, screens }: Props) {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
   const visible = 4;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const uid = useId();
@@ -139,6 +142,25 @@ export default function ProjectCard({ project, thumbs }: Props) {
           </header>
 
           <p className="dcard__desc">{project.description}</p>
+          {screens.length > 0 && <section aria-label="Project screenshots">
+            <div className="dcard__gallery" ref={galleryRef} tabIndex={0}
+              aria-label="Swipe or scroll to browse screenshots"
+              onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+              {screens.map((screen, i) => <figure className="dcard__slide" key={screen.src}>
+                <picture>
+                  {screen.still && <source media="(prefers-reduced-motion: reduce)" srcSet={screen.still} />}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={screen.src} alt={`${project.title}: ${screen.label}`} loading="lazy" />
+                </picture>
+                <figcaption>{i + 1} / {screens.length} · {screen.label}</figcaption>
+              </figure>)}
+            </div>
+            <div className="dcard__dots" aria-label="Choose screenshot">
+              {screens.map((screen, i) => <button key={screen.src} type="button"
+                aria-label={`Show screenshot ${i + 1}: ${screen.label}`} aria-current={slide === i ? 'true' : undefined}
+                onClick={() => galleryRef.current?.scrollTo({ left: i * galleryRef.current.clientWidth })}><span /></button>)}
+            </div>
+          </section>}
 
           <div className="pcard__detail dcard__body">
             <div>
