@@ -7,6 +7,7 @@ const numbers = [
   { value: '~6 yrs', label: 'owning the ASTRNT candidate app' },
   { value: '~89%', label: 'shared code in XORA Connect (KMP)' },
   { value: '4', label: 'realtime Android systems shipped' },
+  { value: '4', label: 'Flutter apps, incl. a national e-government platform' },
 ];
 
 export default function About() {
@@ -17,10 +18,10 @@ export default function About() {
           <SectionHeader eyebrow="About" title="Built for real-world production" />
         <div className="about__body">
           <p>
-            I’m Farid Savarudin, an Android and mobile developer based in the Bandung–Cimahi
-            area of Indonesia, available for remote collaboration. My work spans native Android
-            engineering with Kotlin and Jetpack Compose, Flutter development, Kotlin Multiplatform
-            for Android and iOS, and full-stack development with Python, FastAPI, PostgreSQL and Next.js.
+            I’m Farid Savarudin, a software engineer based in the Bandung–Cimahi area of
+            Indonesia, available for remote collaboration. My work spans native Android with
+            Kotlin and Jetpack Compose, Flutter, Kotlin Multiplatform for Android and iOS, and
+            full-stack development with Python, FastAPI, PostgreSQL and Next.js.
           </p>
           <p>
             Today I’m building a government monitoring platform end to end: an offline-first
@@ -29,6 +30,10 @@ export default function About() {
           <p>
             At ASTRNT, I owned the candidate-facing Android app from 2020 to 2026,
             including its Java-to-Kotlin migration without freezing feature delivery.
+          </p>
+          <p>
+            I review code on every change, have led small Android teams and trained junior
+            developers, and write the engineering guidelines my projects follow.
           </p>
           <p>
             My focus is reliability beyond the happy path: recovering connections, keeping offline

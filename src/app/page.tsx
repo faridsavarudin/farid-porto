@@ -13,7 +13,7 @@ export default function Home() {
     "@type": "Person",
     name: "Farid Savarudin",
     alternateName: "Farid Savarudin Mobile Developer",
-    jobTitle: "Mobile and Full-Stack Engineer",
+    jobTitle: "Software Engineer (Android, Flutter, Kotlin Multiplatform, Full-Stack)",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bandung–Cimahi",
@@ -60,7 +60,7 @@ export default function Home() {
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
+      name: "Software Engineer (Android, Flutter, Kotlin Multiplatform, Full-Stack)",
       description: "Builds Flutter and native Android apps, Python / FastAPI and Laravel backends, and React, Next.js and Astro web interfaces",
       skills: "Flutter, Dart, Riverpod, Python, FastAPI, PostgreSQL, Laravel, React, Next.js, Astro, Tailwind CSS, Docker, Kotlin, Android SDK, n8n"
     },

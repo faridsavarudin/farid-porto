@@ -3,8 +3,16 @@ import SectionHeader from './SectionHeader';
 
 const skillCategories: { category: string; skills: string[] }[] = [
     {
-      category: "Mobile Development",
-      skills: ["Android SDK", "Kotlin Multiplatform", "Jetpack Compose", "Compose Multiplatform", "Flutter", "Android Studio"],
+      category: "Android",
+      skills: ["Kotlin", "Jetpack Compose", "Android SDK", "Hilt", "Room", "WorkManager", "Coroutines & Flow", "Codemagic CI/CD"],
+    },
+    {
+      category: "Flutter",
+      skills: ["Dart", "Riverpod", "BLoC", "GetX", "go_router", "Drift / SQLite", "Dio", "Firebase Messaging", "Maestro E2E"],
+    },
+    {
+      category: "Kotlin Multiplatform",
+      skills: ["Compose Multiplatform", "Ktor", "SQLDelight", "Koin", "Kotlin/Native cinterop", "iOS interop (MapKit)"],
     },
     {
       category: "Backend & Database",
@@ -27,8 +35,8 @@ const skillCategories: { category: string; skills: string[] }[] = [
       skills: ["Python", "Dart", "TypeScript", "Kotlin", "Java", "PHP", "Git", "Gradle", "Postman", "Figma"],
     },
     {
-      category: "Architecture & Libraries",
-      skills: ["MVVM / MVI", "Clean Architecture", "Coroutines & Flow", "Hilt / Koin", "Room / SQLDelight", "Ktor", "Riverpod / BLoC / GetX"],
+      category: "Architecture & Practice",
+      skills: ["MVVM / MVI", "Clean Architecture", "Offline-first sync", "OpenAPI contracts", "Code review", "Mentoring", "Agile / Scrum"],
     },
     {
       category: "Realtime, Location & IoT",
@@ -43,7 +51,7 @@ export default function Skills() {
 
       <div className="skills">
         {skillCategories.map((category) => (
-          <div key={category.category} className={category.category === 'Architecture & Libraries' ? 'skill skill--wide' : 'skill'}>
+          <div key={category.category} className={category.category === 'Architecture & Practice' ? 'skill skill--wide' : 'skill'}>
             <h3>{category.category}</h3>
             <ul className="chips">
               {category.skills.map((skill) => (

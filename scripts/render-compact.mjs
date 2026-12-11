@@ -13,6 +13,7 @@
  *   my-nissan-car /Volumes/Data Farid/kerja/kerja/kerja/nissan-android (Android, Java)
  *   astrnt        /Volumes/Data Farid/kerja/kerja/android-qna copy 3/android-qna-sdk/sample
  *   seo-pulse     /Users/farid/seo-pulse (FastAPI data model + Astro page; desktop layout illustrative)
+ *   spbe-tata-kelola  see scripts/render-spbe.mjs
  *
  * Writes /tmp/porto-screens/<slug>/screen-N.html (390x845 phone).
  */

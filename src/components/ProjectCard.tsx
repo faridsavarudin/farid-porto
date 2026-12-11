@@ -21,7 +21,6 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
   const name = project.shortName ?? split.name;
   const tag = project.shortTag ? glue(project.shortTag) : split.tag;
   const extra = project.technologies.length - visible;
-  const illustrative = thumbs.some((t) => t.src);
   const openDialog = () => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
@@ -52,9 +51,8 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
             </span>
           ))
         ) : (
-          <div className="dev__ph" role="img" aria-label={`Illustrative screen: ${thumbs[0]?.label ?? project.title}`}>
+          <div className="dev__ph" role="img" aria-label={`Screen placeholder: ${thumbs[0]?.label ?? project.title}`}>
             <strong>{thumbs[0]?.label ?? project.title}</strong>
-            <em aria-hidden="true">Illustrative</em>
           </div>
         )}
       </div>
@@ -67,7 +65,6 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
             {'\u00a0'}
             {project.duration}
           </span>
-          {illustrative && <em className="pcard__ill">Illustrative</em>}
         </p>
         <div className="pcard__head">
           <h3 id={`${uid}-title`}>
@@ -124,8 +121,7 @@ export default function ProjectCard({ project, thumbs, screens }: Props) {
                   {'\u00a0'}
                   {project.duration}
                 </span>
-                {illustrative && <em className="pcard__ill">Illustrative</em>}
-              </p>
+                    </p>
               <h2 id={`${uid}-dialog-title`} className="dcard__title">
                 {project.title}
               </h2>

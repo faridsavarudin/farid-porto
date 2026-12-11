@@ -28,7 +28,15 @@ export interface ProjectDetail {
   hue: number;
   layout: 'phones' | 'browser-phones' | 'cascade';
   screens: Screen[];
+  /** Filter tabs this project appears under. */
+  tracks: Track[];
 }
+
+export type Track = 'Android' | 'Flutter' | 'KMP' | 'Full-Stack';
+export const tracks: Track[] = ['Android', 'Flutter', 'KMP', 'Full-Stack'];
+
+/** One project per track, shown first. */
+export const featured = ['gov-construction-monitoring', 'xora-connect', 'xora-pis', 'seo-pulse'];
 
 // slug is kept in the call as documentation of where screen-N files go: /public/projects/<slug>/screen-N.png
 const shots = (_slug: string, list: [string, Device][]): Screen[] => list.map(([label, device]) => ({ label, device }));
@@ -56,6 +64,7 @@ export const projects: ProjectDetail[] = [
   duration: "1 week",
   role: "Solo project",
   slug: "seo-pulse",
+  tracks: ['Full-Stack'],
   hue: 165,
   layout: "cascade",
   screens: shots("seo-pulse", [["Metrics dashboard", "browser"], ["AI daily summary", "browser"], ["Metric trend", "browser"]])
@@ -81,10 +90,11 @@ export const projects: ProjectDetail[] = [
   impact: "One consistent system across mobile, web and API, where AI agents speed up delivery and human review, strict CI and an end-to-end test keep the quality bar.",
   technologies: ["Flutter", "Dart", "Riverpod", "Python", "FastAPI", "PostgreSQL / PostGIS", "Next.js", "TypeScript", "Tailwind CSS", "Docker Compose", "GitLab CI", "OpenCode"],
   duration: "4 months",
-  role: "Full-Stack Developer",
+  role: "Flutter & Full-Stack Developer",
   shortName: "Construction Monitoring",
   shortTag: "Government platform · Flutter + FastAPI + Next.js",
   slug: "gov-construction-monitoring",
+  tracks: ['Flutter', 'Full-Stack'],
   hue: 275,
   layout: "browser-phones",
   screens: shots("gov-construction-monitoring", [["PPK workspace", "browser"], ["Sign in", "phone"], ["Create report", "phone"], ["Field report", "phone"]])
@@ -111,6 +121,7 @@ export const projects: ProjectDetail[] = [
   duration: "7 months",
   role: "Sole Engineer",
   slug: "xora-connect",
+  tracks: ['KMP', 'Android'],
   hue: 235,
   layout: "phones",
   screens: shots("xora-connect", [["Route browsing", "phone"], ["Journey planner", "phone"], ["Live vehicle map", "phone"]])
@@ -137,6 +148,7 @@ export const projects: ProjectDetail[] = [
   duration: "7 months",
   role: "Sole Android Engineer",
   slug: "locoandroid",
+  tracks: ['Android'],
   hue: 160,
   layout: "cascade",
   screens: shots("locoandroid", [["Driver console", "tablet"], ["Waypoint warnings", "tablet"], ["Advanced monitoring", "tablet"]])
@@ -161,6 +173,7 @@ export const projects: ProjectDetail[] = [
   duration: "7 months",
   role: "Sole Android Engineer",
   slug: "jplmonitor",
+  tracks: ['Android'],
   hue: 60,
   layout: "cascade",
   screens: shots("jplmonitor", [["Crossing post", "tablet"], ["Train alarm", "tablet"], ["Notification history", "tablet"]])
@@ -187,6 +200,7 @@ export const projects: ProjectDetail[] = [
   duration: "7 months",
   role: "Sole Android Engineer",
   slug: "xora-pis",
+  tracks: ['Android'],
   hue: 330,
   layout: "cascade",
   screens: shots("xora-pis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
@@ -215,6 +229,7 @@ export const projects: ProjectDetail[] = [
   duration: "~6 years",
   role: "Android Developer (scope later expanded to full-stack)",
   slug: "astrnt-video-interview",
+  tracks: ['Android', 'Full-Stack'],
   hue: 290,
   layout: "phones",
   screens: shots("astrnt-video-interview", [["Enter code", "phone"], ["Section overview", "phone"], ["Multiple-choice question", "phone"], ["Video recording", "phone"]])
@@ -239,6 +254,7 @@ export const projects: ProjectDetail[] = [
   duration: "10 months",
   role: "Frontend Developer",
   slug: "awalkarir",
+  tracks: ['Full-Stack'],
   hue: 80,
   layout: "cascade",
   screens: shots("awalkarir", [["Landing page", "browser"], ["Career expo event", "browser"], ["Self-assessment", "browser"]])
@@ -262,9 +278,38 @@ export const projects: ProjectDetail[] = [
   duration: "4 months",
   role: "Frontend Developer",
   slug: "cdc-ui",
+  tracks: ['Full-Stack'],
   hue: 95,
   layout: "cascade",
   screens: shots("cdc-ui", [["Landing page", "browser"], ["About CDC-UI", "browser"], ["Log in", "browser"]])
+},
+{
+  title: "SPBE Tata Kelola — E-Government Governance App (Flutter)",
+  dateRange: "Oct 2022 - Dec 2023",
+  company: "Codelite (Freelance) • Kementerian PANRB",
+  description: "Flutter app for Indonesia's national e-government (SPBE) governance platform: the multi-stage SPBE maturity self-assessment (TAUVAL) with operator, supervisor and reviewer roles, plus agency, work-unit, user and role administration. Android and iOS, BLoC architecture, Dio REST client.",
+  highlights: [
+    "Built the TAUVAL assessment flow: maturity-index forms per domain, aspect and indicator, general questions, stage progression and evaluation status across seven stages",
+    "Admin surface: agency, work-unit, user and role management (CRUD) with role-based menu visibility",
+    "Evidence document upload and delete, strategic-plan and recommendation screens, remote image loading and url_launcher integration",
+    "Android release setup (flavors, keystore) and an iOS captcha fix; base-URL and routing fixes on the companion risk-management (ManRisk) app",
+    "Worked in a multi-developer BLoC codebase with staged, dev and production entry points"
+  ],
+  challenges: [
+    "Keeping a multi-role, multi-stage assessment consistent on the client when each role sees a different subset of the same form",
+    "Validating long evidence forms (word limits, required files) without blocking reviewers who only need to read"
+  ],
+  impact: "Shipped the mobile assessment and administration flows used by government agencies to submit and review their SPBE maturity evaluation.",
+  technologies: ["Flutter", "Dart", "BLoC", "Dio", "Firebase", "Syncfusion Charts", "url_launcher", "file_picker"],
+  duration: "15 months",
+  role: "Flutter Developer, Freelance",
+  shortName: "SPBE Tata Kelola",
+  shortTag: "E-government governance app · Flutter",
+  slug: "spbe-tata-kelola",
+  tracks: ['Flutter'],
+  hue: 20,
+  layout: "phones",
+  screens: shots("spbe-tata-kelola", [["Sign in", "phone"], ["Main menu", "phone"], ["TAUVAL assessment", "phone"]])
 },
 {
   title: "SIDIK Mobile — Asset Inventory & Distribution",
@@ -286,6 +331,7 @@ export const projects: ProjectDetail[] = [
   duration: "4 months",
   role: "Android Developer",
   slug: "sidikmobile",
+  tracks: ['Android'],
   hue: 30,
   layout: "cascade",
   screens: shots("sidikmobile", [["Sign in", "tablet"], ["Asset dashboard", "tablet"], ["QR scanner", "tablet"]])
@@ -309,6 +355,7 @@ export const projects: ProjectDetail[] = [
   duration: "3 months",
   role: "Flutter Developer, Freelance",
   slug: "islamic-mind",
+  tracks: ['Flutter'],
   hue: 175,
   layout: "phones",
   screens: shots("islamic-mind", [["Assessment result", "phone"], ["Home", "phone"], ["Quiz question", "phone"]])
@@ -333,6 +380,7 @@ export const projects: ProjectDetail[] = [
   duration: "2 months",
   role: "Android Developer",
   slug: "tomaas",
+  tracks: ['Android'],
   hue: 15,
   layout: "phones",
   screens: shots("tomaas", [["Log in", "phone"], ["Home", "phone"], ["Choose car", "phone"]])
@@ -358,6 +406,7 @@ export const projects: ProjectDetail[] = [
   duration: "2 years",
   role: "Mobile Application Developer",
   slug: "ars-ar-vr",
+  tracks: ['Android'],
   hue: 5,
   layout: "phones",
   screens: shots("ars-ar-vr", [["Featured post", "phone"], ["New upload", "phone"], ["Sign in", "phone"], ["Home feed", "phone"]])
@@ -382,6 +431,7 @@ export const projects: ProjectDetail[] = [
   duration: "~3 years",
   role: "Android Developer",
   slug: "ceritech",
+  tracks: ['Android'],
   hue: 265,
   layout: "phones",
   screens: shots("ceritech", [["Log in", "phone"], ["Home", "phone"], ["Measurement graph", "phone"]])
@@ -405,6 +455,7 @@ export const projects: ProjectDetail[] = [
   duration: "2 months",
   role: "Flutter Developer, Freelance",
   slug: "kendali",
+  tracks: ['Flutter'],
   hue: 220,
   layout: "phones",
   screens: shots("kendali", [["Registration", "phone"], ["Sign in", "phone"], ["Dashboard", "phone"]])
@@ -430,6 +481,7 @@ export const projects: ProjectDetail[] = [
   duration: "8 months",
   role: "Android Developer",
   slug: "my-nissan-car",
+  tracks: ['Android'],
   hue: 25,
   layout: "phones",
   screens: shots("my-nissan-car", [["Service booking", "phone"], ["Dashboard", "phone"], ["Sign in", "phone"]])

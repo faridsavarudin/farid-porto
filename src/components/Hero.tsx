@@ -12,7 +12,7 @@ const deck = [
 const stats = [
   { value: '9 yrs', label: 'production experience' },
   { value: String(projects.length), label: 'projects' },
-  { value: '4', label: 'realtime systems' },
+  { value: '3', label: 'mobile stacks: Android, Flutter, KMP' },
 ];
 
 export default function Hero() {
@@ -25,12 +25,12 @@ export default function Hero() {
           <div className="hero__copy">
             <p className="hero__kicker">Bandung / Cimahi, Indonesia · Remote</p>
             <h1 itemProp="jobTitle">
-              Mobile & full-stack<br />engineer in Bandung.
+              Software engineer:<br />mobile & full-stack.
             </h1>
             <p className="lead" itemProp="description">
-              Nine years shipping and maintaining production software. Android in Kotlin and
-              Jetpack Compose, shared Android and iOS apps with Compose Multiplatform,
-              and full-stack web systems built with Python, FastAPI and PostgreSQL.
+              Nine years shipping production software. Android in Kotlin and Jetpack Compose,
+              Flutter, Android and iOS from one Kotlin Multiplatform codebase, and full-stack
+              web systems with Python, FastAPI, PostgreSQL and Next.js.
             </p>
             <div className="hero__actions">
               <a href="#projects" className="btn btn--primary">View my work</a>
@@ -46,7 +46,7 @@ export default function Hero() {
           <figure className="hero__portrait">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/farid-savarudin.jpg" alt="Farid Savarudin smiling in front of a colorful LEGO wall" width="1400" height="1050" fetchPriority="high" />
-            <figcaption>Farid Savarudin <span>Mobile · Web · Automation</span></figcaption>
+            <figcaption>Farid Savarudin <span>Android · Flutter · KMP · Full-Stack</span></figcaption>
           </figure>
         </div>
           <figure className="hero__visual hero__recent">

@@ -25,7 +25,8 @@ capitals, never mono.
 ## Structure
 
 Masthead nav, a Banner hero (headline, one sentence, two actions, three panels), then Projects as a trail
-(first, because it is the evidence), About, Skills as one divided surface, Contact, and a statement footer.
+(first, because it is the evidence; one featured entry per stack, then newest first, with a stack filter from `tracks` in
+`src/data/projects.ts`), About, Skills as one divided surface, Contact, and a statement footer.
 One container width (`--container`). Layout rules live in `src/app/globals.css`; `tokens.css` and `base.css`
 come from the Hallmark scaffold.
 

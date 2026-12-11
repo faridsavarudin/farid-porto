@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const title = "Farid Savarudin | Android & Mobile Developer Bandung";
-const description = "Mobile and full-stack engineer in Bandung / Cimahi, Indonesia. 9 years building Android, Flutter and Kotlin Multiplatform apps. Available for remote work.";
+const title = "Farid Savarudin | Software Engineer: Android, Flutter, KMP & Full-Stack";
+const description = "Software engineer in Bandung / Cimahi, Indonesia. 9 years building Android, Flutter and Kotlin Multiplatform apps plus full-stack web with Python, FastAPI and Next.js. Available for remote work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://faridsavarudin.vercel.app'),
@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     "LLM API Integration",
     "Docker Compose",
     "CI/CD GitHub Actions",
+    "Software Engineer Indonesia",
+    "Senior Mobile Developer",
     "Android Developer",
     "Kotlin Developer",
     "Kotlin Multiplatform Developer",
