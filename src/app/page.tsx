@@ -16,7 +16,7 @@ export default function Home() {
     jobTitle: "Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
     description: "Full-stack and mobile engineer working in Flutter, Python / FastAPI, Laravel, PostgreSQL, React, Next.js, Kotlin and Android, building with AI coding agents. Open to hybrid and remote work.",
     url: "https://faridsavarudin.vercel.app",
-    image: "https://faridsavarudin.vercel.app/opengraph-image",
+    image: "https://faridsavarudin.vercel.app/farid-savarudin.jpg",
     sameAs: [
       "https://github.com/faridsavarudin",
       "https://www.linkedin.com/in/farid-savarudin",
@@ -55,11 +55,6 @@ export default function Home() {
     hasOccupation: {
       "@type": "Occupation",
       name: "Mobile Engineer (Android, Kotlin Multiplatform, Flutter)",
-      estimatedSalary: {
-        "@type": "MonetaryAmountDistribution",
-        name: "base",
-        currency: "IDR"
-      },
       description: "Builds Flutter and native Android apps, Python / FastAPI and Laravel backends, and React, Next.js and Astro web interfaces",
       skills: "Flutter, Dart, Riverpod, Python, FastAPI, PostgreSQL, Laravel, React, Next.js, Astro, Tailwind CSS, Docker, Kotlin, Android SDK, n8n"
     },
@@ -112,12 +107,7 @@ export default function Home() {
     "alternateName": ["Farid Savarudin", "Farid Savarudin Portfolio"],
     "url": "https://faridsavarudin.vercel.app",
     "description": "Portfolio of a mobile engineer and full-stack developer: Flutter, Python / FastAPI, Laravel, React, Next.js, Astro and AI-assisted development",
-    "inLanguage": "en",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://faridsavarudin.vercel.app/?s={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
+    "inLanguage": "en"
   };
 
   return (

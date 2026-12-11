@@ -114,7 +114,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>Farid Savarudin - Mobile Engineer (Android, Kotlin Multiplatform, Flutter) | Portfolio</title>
         <meta name="theme-color" content="#070a13" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
