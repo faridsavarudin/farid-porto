@@ -4,9 +4,9 @@ import { projects } from '@/data/projects';
 
 /** One screen from each of three real projects, so no single project stars in the hero. */
 const deck = [
-  { slug: 'gov-construction-monitoring', src: '/projects/gov-construction-monitoring/screen-4.png', title: 'Construction Monitoring' },
-  { slug: 'xora-connect', src: '/projects/xora-connect/screen-1.png', title: 'XORA Connect' },
-  { slug: 'astrnt-video-interview', src: '/projects/astrnt-video-interview/screen-1.png', title: 'ASTRNT Video Interview' },
+  { slug: 'gov-construction-monitoring', src: '/projects/gov-construction-monitoring/screen-3.gif', title: 'Construction Monitoring' },
+  { slug: 'xora-connect', src: '/projects/xora-connect/screen-1.gif', title: 'XORA Connect' },
+  { slug: 'astrnt-video-interview', src: '/projects/astrnt-video-interview/screen-1.gif', title: 'ASTRNT Video Interview' },
 ];
 
 const stats = [
@@ -48,7 +48,7 @@ export default function Hero() {
                 <div className="dev dev--phone hero__phone" key={s.slug} style={{ '--i': i } as CSSProperties}>
                   <div className="dev__screen">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.src} alt={`${s.title} screen`} loading={i === 1 ? 'eager' : 'lazy'} decoding="async" />
+                    <picture><source media="(prefers-reduced-motion: reduce)" srcSet={s.src.replace('.gif', '-still.png')} /><img src={s.src} alt={`${s.title} screen`} loading={i === 1 ? 'eager' : 'lazy'} decoding="async" /></picture>
                   </div>
                 </div>
               ))}

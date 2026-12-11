@@ -5,6 +5,7 @@ export interface Screen {
   device: Device;
   /** Set at build time by resolveScreens() when /public/projects/<slug>/screen-N.(png|webp|jpg) exists. */
   src?: string;
+  still?: string;
 }
 
 export interface ProjectDetail {

@@ -37,12 +37,15 @@ export default function ProjectCard({ project, thumbs }: Props) {
           thumbs.map((t, i) => (
             <span className={`thumb__dev thumb__dev--${t.device}`} key={`${t.label}-${i}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
+              <picture>
+              {t.still && <source media="(prefers-reduced-motion: reduce)" srcSet={t.still} />}
               <img
                 src={t.src}
                 alt={`${project.title}: ${t.label}`}
                 loading="lazy"
                 decoding="async"
               />
+              </picture>
             </span>
           ))
         ) : (
