@@ -365,7 +365,7 @@ export const projects: ProjectDetail[] = [
 {
   title: "CeriTech — Smart Coffee Monitoring",
   dateRange: "Jan 2020 - Apr 2023",
-  company: "CeriTech • PT Dycode Cominfotech Development",
+  company: "Kartala Digital",
   description: "Android app for coffee fermentation and drying. CeriFer and CeriGar devices stream pH, temperature, light, bean moisture and MC readings into charts, with process history, device pairing, alarms and product/bean records.",
   highlights: [
     "Live measurement graphs in MPAndroidChart with All / 1 hour / 1 day / 7 days / 15 days ranges and PDF export",
