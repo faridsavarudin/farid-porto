@@ -215,7 +215,7 @@ export const projects: ProjectDetail[] = [
     "Assessment intelligence: English Fluency auto-scoring with real-data end-to-end coverage, RIASEC scoring, revised psychometric norm calculation with unit tests, and a regression suite that detects calculation errors early",
     "Dual-database migration: mirrored jobs, competency frameworks, CV parsing and candidate feedback into the new architecture through a prisma-new namespace while the old schema stayed live",
     "AI services: Gemini 3 migration, a prompt registry, 503 model fallback across every AI call-site, and AI-generated competencies and scoring matrices from interview questions",
-    "Job publishing to the AwalKarir and university CDC job boards (segment types, channels, Popskul connection); cut candidate-list load time on high-volume jobs with query and pagination fixes",
+    "Job publishing to partner job boards and university career portals (segment types, channels); cut candidate-list load time on high-volume jobs with query and pagination fixes",
     "Cypress end-to-end and smoke suites, login tracking, and CV de-duplication on import and in the Documents tab"
   ],
   challenges: [
@@ -236,34 +236,34 @@ export const projects: ProjectDetail[] = [
   screens: shots("astrnt-recruiter-dashboard", [["Sign in", "browser"], ["Applicants with filter panel", "browser"], ["Column picker with competency and AI columns", "browser"], ["Brand color settings", "browser"]])
 },
 {
-  title: "Job Scraper Service — Node.js + Puppeteer + Playwright",
+  title: "Job Ingestion Service — Node.js + Puppeteer + Playwright",
   dateRange: "Jun 2025 - Jan 2026",
   company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
-  description: "Backend service that scrapes fresh-graduate and internship postings from six job boards in Indonesia and the Philippines (JobStreet, Prosple, LinkedIn, Disnaker, BossJob, Jobs180), validates them, and posts them to the ASTRNT Laravel API that feeds the AwalKarir job marketplace. REST-triggered, with a daily batch runner.",
+  description: "Backend service that collects entry-level job postings from several public sources in Indonesia and the Philippines, normalizes and validates them, and submits them to the platform's Laravel API, where an AI step fills in missing company data. REST-triggered, with a daily batch runner.",
   highlights: [
-    "Consolidated separate per-site scrapers into one Express service: eight GET endpoints for Indonesia and the Philippines, a shared payload format and a daily batch run",
-    "Puppeteer for client-rendered sites and Playwright for LinkedIn and Disnaker, with randomized delays, keyword sweeps and pagination per source",
-    "Ran scrapers in parallel batches, cutting a full run from about 8-9 hours to 2-4 hours; reduced pages and jobs per keyword where extra pages added only duplicates",
-    "Validation before posting: minimum 50-word descriptions, valid company URL and logo, salary info, duplicate and registered-company checks",
-    "Worked with the Laravel insert endpoint, where an AI enrichment step fills missing company descriptions, locations and job titles in one call instead of four",
+    "Consolidated a set of one-off scripts into one Express service with a shared payload format, one endpoint per source and country, and a daily batch run",
+    "Per-source collection strategy: Puppeteer for client-rendered pages, Playwright where stricter automation detection applies, with randomized delays, keyword sweeps and pagination",
+    "Ran sources in parallel batches, cutting a full run from about 8-9 hours to 2-4 hours; trimmed pages per keyword where extra pages only added duplicates",
+    "Validation before submission: minimum description length, valid company URL and logo, salary fields, duplicate and already-registered-company checks, blocked external-apply domains",
+    "Extended the Laravel insert endpoint so AI enrichment (company description, location, industry, job title) happens in one call instead of four, with country-specific timezone and language settings",
     "Wrote the service README and a module specification (inputs, outputs, rules, error states, performance notes) for the team"
   ],
   challenges: [
-    "Sites that render client-side, rate-limit or detect automation, handled with per-source strategy and sequential runs where needed",
-    "Inconsistent listing data across sources: missing logos, empty descriptions, descriptions that are just the company name",
-    "Keeping hours-long scraping jobs recoverable when one source fails mid-run"
+    "Sources that render client-side, rate-limit or detect automation, handled with a per-source strategy and sequential runs where needed",
+    "Inconsistent listing data: missing logos, empty descriptions, descriptions that are just the company name",
+    "Keeping hours-long collection runs recoverable when one source fails mid-run"
   ],
-  impact: "A single maintainable service replaced several one-off scripts and keeps the job marketplace stocked with validated, de-duplicated listings in two countries.",
+  impact: "A single maintainable service replaced several scripts and keeps the platform supplied with validated, de-duplicated listings in two countries, with far less manual cleanup.",
   technologies: ["Node.js", "Express", "Puppeteer", "Playwright", "Axios", "Laravel API", "Gemini API", "REST"],
   duration: "7 months",
-  role: "Backend Developer (scraping)",
-  shortName: "Job Scraper Service",
+  role: "Backend Developer",
+  shortName: "Job Ingestion Service",
   shortTag: "ASTRNT backend · Node.js + Puppeteer + Playwright",
   slug: "astrnt-job-scraper",
   tracks: ['Full-Stack'],
   hue: 150,
   layout: "cascade",
-  screens: shots("astrnt-job-scraper", [["Server startup and endpoints", "browser"], ["Endpoint index (GET /)", "browser"], ["Parallel scraper run", "browser"]])
+  screens: shots("astrnt-job-scraper", [["Server startup and endpoints", "browser"], ["Validation summary", "browser"], ["Parallel collection run", "browser"]])
 },
 {
   title: "ASTRNT Video Interview Platform",
