@@ -18,7 +18,7 @@ export default function About() {
           <SectionHeader eyebrow="About" title="Built for real-world production" />
         <div className="about__body">
           <p>
-            I’m Farid Savarudin, a software engineer based in the Bandung–Cimahi area of
+            I’m Farid Savarudin, a software engineer based in Bandung,
             Indonesia, available for remote collaboration. My work spans native Android with
             Kotlin and Jetpack Compose, Flutter, Kotlin Multiplatform for Android and iOS, and
             full-stack development with Python, FastAPI, PostgreSQL and Next.js.

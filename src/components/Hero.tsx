@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="wrap hero__inner">
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker">Bandung / Cimahi, Indonesia · Remote</p>
+            <p className="hero__kicker">Bandung, Indonesia · Remote</p>
             <h1 itemProp="jobTitle">
               Software engineer:<br />mobile & full-stack.
             </h1>

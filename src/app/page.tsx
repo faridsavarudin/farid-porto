@@ -16,7 +16,7 @@ export default function Home() {
     jobTitle: "Software Engineer (Android, Flutter, Kotlin Multiplatform, Full-Stack)",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bandung–Cimahi",
+      addressLocality: "Bandung",
       addressRegion: "West Java",
       addressCountry: "ID",
     },
