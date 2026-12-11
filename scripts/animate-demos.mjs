@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 const root = path.resolve('public/projects');
 const browser = await chromium.launch({ channel: 'chrome' });
 const jobs = [
+  ['islamic-mind', 1, 390, 845, 8], ['islamic-mind', 2, 390, 845, 8], ['islamic-mind', 3, 390, 845, 8],
   ['gov-construction-monitoring', 2, 390, 845, 8],
   ['xora-connect', 2, 390, 845, 8],
   ['locoandroid', 2, 1024, 672, 9], ['jplmonitor', 2, 1024, 672, 6],
@@ -46,12 +47,47 @@ try {
       }));
     }
     await page.evaluate(() => document.getAnimations().forEach(a => a.pause()));
+    if (slug === 'islamic-mind' && n === 2) {
+      const quiz = fs.readFileSync('/tmp/porto-screens/islamic-mind/screen-3.html', 'utf8');
+      await page.evaluate(html => {
+        const frame = document.createElement('iframe');
+        frame.id = 'quiz'; frame.srcdoc = html;
+        frame.style.cssText = 'position:absolute;inset:0;border:0;width:100%;height:100%;visibility:hidden';
+        document.body.append(frame);
+      }, quiz);
+    }
     await page.evaluate(() => {
       document.querySelectorAll('.rlist .rcard').forEach(e => e.dataset.original = e.innerHTML);
     });
     for (let i = 0; i < seconds * 10; i++) {
       await page.evaluate(({ slug, n, t }) => {
         document.getAnimations().forEach(a => { a.currentTime = t * 1000; });
+        if (slug === 'islamic-mind' && n === 1) {
+          const score = Math.round(80 * Math.min(1, t / 2.5));
+          document.querySelector('.summary .vl').textContent = score;
+          document.querySelector('.stat .val').textContent = Math.round(score / 10);
+          document.querySelector('.top i').textContent = `You got ${Math.round(score/10)} answer correct!`;
+          document.querySelector('.act').style.outline = t > 5 ? '3px solid #014F34' : '';
+        }
+        if (slug === 'islamic-mind' && n === 2) {
+          document.querySelector('.menu2 .btn').style.outline = t > 1 && t < 3 ? '4px solid #FDD100' : '';
+          const frame = document.querySelector('#quiz');
+          frame.style.visibility = t >= 3 ? 'visible' : 'hidden';
+          frame.style.transform = `translateX(${Math.max(0, 1-(t-3)*3)*100}%)`;
+        }
+        if (slug === 'islamic-mind' && n === 3) {
+          const next = t >= 5;
+          document.querySelector('.q .card').textContent = next ? 'Berapa jumlah rukun Islam?' : 'Berikut ini yang termasuk rukun Islam adalah …';
+          document.querySelectorAll('.opt').forEach((e,i) => {
+            e.lastChild.textContent = (next ? ['Tiga','Empat','Lima','Enam'] : ['Syahadat','Shalat','Zakat','Semua benar'])[i];
+            const selected = next ? t > 6 && i === 2 : t > 1.5 && i === 3;
+            e.style.background = selected ? '#bde7ca' : '#E6ECEA';
+            e.style.outline = selected ? '2px solid #014F34' : '';
+            e.querySelector('.radio i').style.background = selected ? '#014F34' : '#fff';
+          });
+          document.querySelectorAll('.dots .dot').forEach((e,i) => e.className = `dot ${i < (next ? 3 : 2) ? 'done' : i === (next ? 3 : 2) ? 'on' : ''}`);
+          document.querySelector('.next').textContent = (!next && t > 2.5) || (next && t > 6.5) ? 'Correct! · Next' : 'Next';
+        }
         if (slug === 'astrnt-video-interview') {
           document.querySelector('.fld').textContent = t < .5 ? 'Enter Code' : 'DEMO24'.slice(0, Math.min(6, Math.floor(t * 2)));
           document.querySelector('.submit').style.background = t > 3 ? '#d8d5ff' : '#fff';
