@@ -299,6 +299,9 @@ body:has(.pcard__dialog[open]) { overflow: hidden; }
 .dcard__dots span { width: 8px; height: 8px; border-radius: 50%; background: #79818e; }
 .dcard__dots [aria-current] span { background: #21d4dc; }
 .hero__portrait { margin: 0; min-width: 0; width: 49%; justify-self: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__portrait { animation: fade-in 1400ms var(--ease-in-out) 300ms both; }
+}
 .hero__portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .hero__portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 16px; font-size: .875rem; }
 .hero__portrait figcaption span { color: var(--color-muted); }

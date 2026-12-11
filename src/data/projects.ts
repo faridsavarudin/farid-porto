@@ -269,7 +269,7 @@ export const projects: ProjectDetail[] = [
 {
   title: "SIDIK Mobile — Asset Inventory & Distribution",
   dateRange: "Oct 2023 - Jan 2024",
-  company: "ABE (client project)",
+  company: "Agora Techno Solution (Contract)",
   description: "Kotlin Android app for asset inventory and distribution, run on landscape field tablets, \"Inventarisasi dan Distribusi\": QR-code asset lookup, condition reporting (serviceable, rusak ringan, rusak berat, unserviceable), distribution and delivery tracking, and Mapbox location views.",
   highlights: [
     "Dashboard summarising asset counts by condition, built on a Navigation Component + Hilt architecture",
@@ -293,7 +293,7 @@ export const projects: ProjectDetail[] = [
 {
   title: "Islamic Mind — Flutter E-Learning App",
   dateRange: "Aug 2022 - Oct 2022",
-  company: "Islamic Mind (Freelance)",
+  company: "Kartala Digital (Freelance)",
   description: "Islamic-studies e-learning app built in Flutter — quizzes, assessments, video lessons and in-app payment, on a GetX-based architecture. Freelance work alongside a full-time Android role.",
   highlights: [
     "Built settings, profile-summary and confirmation-dialog screens",
