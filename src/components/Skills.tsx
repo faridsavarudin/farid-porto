@@ -16,7 +16,7 @@ const skillCategories: { category: string; skills: string[] }[] = [
     },
     {
       category: "Backend & Database",
-      skills: ["FastAPI", "Laravel", "Node.js / Express", "REST API / OpenAPI", "Web scraping (Puppeteer, Playwright)", "PostgreSQL", "Alembic migrations", "Firebase", "SQLite"],
+      skills: ["FastAPI", "Laravel", "Node.js / Express", "Prisma", "MySQL", "REST API / OpenAPI", "Web scraping (Puppeteer, Playwright)", "PostgreSQL", "Alembic migrations", "Firebase"],
     },
     {
       category: "Web Frontend",

@@ -29,8 +29,9 @@ export default function About() {
           </p>
           <p>
             At ASTRNT, I owned the candidate-facing Android app from 2020 to 2026,
-            including its Java-to-Kotlin migration without freezing feature delivery. Later I also
-            worked on the backend there, building the Node.js scraping service that feeds the job marketplace.
+            including its Java-to-Kotlin migration without freezing feature delivery. From 2025 the
+            scope grew to full-stack: the Next.js recruiter dashboard, its Laravel API, AI matching and
+            scoring, and the Node.js scraping service that feeds the job marketplace.
           </p>
           <p>
             I review code on every change, have led small Android teams and trained junior

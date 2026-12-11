@@ -206,6 +206,36 @@ export const projects: ProjectDetail[] = [
   screens: shots("xora-pis", [["Stop announcement", "tablet"], ["Route progress", "tablet"]])
 },
 {
+  title: "ASTRNT Dashboard v2 — Recruiter Platform (Next.js + Laravel)",
+  dateRange: "Apr 2026 - Aug 2026",
+  company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
+  description: "Recruiter-facing dashboard of the ASTRNT hiring platform (Next.js 16, React 19, TypeScript, Prisma on MySQL) together with its Laravel API. I worked across both codebases on AI-assisted matching and scoring, the migration to a new data architecture, job publishing, and performance fixes. The candidate data shown is test data.",
+  highlights: [
+    "ASTRNT Recommends: fixed silent correctness bugs in the talent-matching pipeline (an INNER JOIN that dropped unscored candidates, a hardcoded NULL auto-score, a missing assessment-pending stage) and added a data-completeness gate that suppresses match scores when candidate or job data is insufficient",
+    "Assessment intelligence: English Fluency auto-scoring with real-data end-to-end coverage, RIASEC scoring, revised psychometric norm calculation with unit tests, and a regression suite that detects calculation errors early",
+    "Dual-database migration: mirrored jobs, competency frameworks, CV parsing and candidate feedback into the new architecture through a prisma-new namespace while the old schema stayed live",
+    "AI services: Gemini 3 migration, a prompt registry, 503 model fallback across every AI call-site, and AI-generated competencies and scoring matrices from interview questions",
+    "Job publishing to the AwalKarir and university CDC job boards (segment types, channels, Popskul connection); cut candidate-list load time on high-volume jobs with query and pagination fixes",
+    "Cypress end-to-end and smoke suites, login tracking, and CV de-duplication on import and in the Documents tab"
+  ],
+  challenges: [
+    "Finding bugs that produced wrong rankings without raising any error, by tracing data end to end from SQL to UI",
+    "Writing to two schemas at once during the migration without the mirrors drifting (utf8mb4, owner and namespace mismatches)",
+    "Keeping AI generation usable when the model provider is overloaded"
+  ],
+  impact: "More defensible candidate recommendations and assessment scores, a new data architecture reached without a freeze, and 42 tickets closed across the Recommends, Assessment, Competency and Platform capabilities in one period.",
+  technologies: ["Next.js", "React", "TypeScript", "Prisma", "MySQL", "Laravel", "PHP", "Gemini API", "OpenAI API", "Vitest", "Cypress", "Tailwind CSS"],
+  duration: "5 months",
+  role: "Full-Stack Developer",
+  shortName: "ASTRNT Dashboard v2",
+  shortTag: "Recruiter platform · Next.js + Laravel",
+  slug: "astrnt-recruiter-dashboard",
+  tracks: ['Full-Stack'],
+  hue: 255,
+  layout: "cascade",
+  screens: shots("astrnt-recruiter-dashboard", [["Sign in", "browser"], ["Applicants with filter panel", "browser"], ["Column picker with competency and AI columns", "browser"], ["Brand color settings", "browser"]])
+},
+{
   title: "Job Scraper Service — Node.js + Puppeteer + Playwright",
   dateRange: "Jun 2025 - Jan 2026",
   company: "PT Astronaut Teknologi Indonesia (ASTRNT)",
