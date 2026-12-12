@@ -28,7 +28,7 @@ try {
       const image = fs.readFileSync(`${root}/${slug}/screen-3.png`).toString('base64');
       await page.setContent(`<style>*{box-sizing:border-box}body{margin:0;font:14px Arial;color:#111827}img{position:absolute;width:390px;height:845px}.weather{position:absolute;left:33px;top:323px;display:flex;gap:6px}.weather div{width:76px;height:75px;border:1px solid #718096;border-radius:5px;background:white;text-align:center;padding:12px 5px}.weather .on{background:#e5f3ee;border:2px solid #00875d}.progress{position:absolute;top:203px;bottom:75px;background:#f7f9fc;width:390px;padding:16px}.panel{background:white;border:1px solid #dce3ed;border-radius:12px;padding:18px;margin:16px 0}input{display:block;width:100%;padding:14px;margin:12px 0;font-size:22px;border:2px solid #00875d;border-radius:6px}progress{width:100%;accent-color:#00875d}</style><img src="data:image/png;base64,${image}"><div class="weather">${['☀<br>Cerah','☁<br>Berawan','●<br>Hujan Ringan','ϟ<br>Hujan Lebat'].map(x=>`<div>${x}</div>`).join('')}</div><section class="progress"><b>2. Progres Pekerjaan</b><div class="panel"><b>Pengecoran beton</b><p>Volume hari ini (m³)</p><input aria-label="Volume hari ini" readonly><p>Progres kumulatif</p><progress max="100"></progress><p class="value"></p></div><p>Ilustrasi pengisian laporan harian</p></section>`);
     } else {
-      await page.goto(`file:///tmp/porto-screens/${slug}/screen-${slug === 'nucoin' && n === 3 ? 1 : n}.html`);
+      await page.goto(`file:///tmp/porto-screens/${slug}/screen-${n}.html`);
     }
     if (slug === 'astrnt-video-interview') {
       const instructions = fs.readFileSync('/tmp/porto-screens/astrnt-video-interview/screen-2.html', 'utf8');
@@ -64,7 +64,15 @@ try {
       await page.evaluate(({ slug, n, t }) => {
         document.getAnimations().forEach(a => { a.currentTime = t * 1000; });
         if (slug === 'nucoin') {
-          if (n === 1 || n === 3) document.querySelector('#total').textContent = `Rp ${Math.round(1250000 * Math.min(1,t/3)).toLocaleString('id-ID')}`;
+          if (n === 1) document.querySelector('#total').textContent = `Rp ${Math.round(1250000 * Math.min(1,t/3)).toLocaleString('id-ID')}`;
+          if (n === 3) {
+            const profile = t >= 4;
+            document.querySelector('header').textContent = `Zisnu Koin · ${profile ? 'Profile' : 'Transaksi'}`;
+            document.querySelector('#transactions').style.display = profile ? 'none' : 'block';
+            document.querySelector('#profile').style.display = profile ? 'block' : 'none';
+            document.querySelector('main').style.transform = `translateX(${Math.max(0, 1-(t%4)*3)*30}px)`;
+            document.querySelector('footer').textContent = profile ? 'Home · Donatur · Transaksi · [Profile]' : 'Home · Donatur · [Transaksi] · Profile';
+          }
           if (n === 2) {
             document.querySelectorAll('.donor').forEach((e,i) => e.style.background = t > 1 && i === 1 ? '#d9f2e2' : 'white');
             document.querySelector('#detail').style.visibility = t >= 3 ? 'visible' : 'hidden';
