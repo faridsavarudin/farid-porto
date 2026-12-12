@@ -43,6 +43,23 @@ const shots = (_slug: string, list: [string, Device][]): Screen[] => list.map(([
 
 export const projects: ProjectDetail[] = [
 {
+  title: "NuCoin — Zisnu Koin Donation Management",
+  dateRange: "Nov 2022 - Apr 2023",
+  company: "Zisnu Koin",
+  description: "Native Android app for managing kotak infak, donor records and coin collection transactions. Includes donation entry, deposit tracking, QR scanning and account management. Screens use illustrative sample data; dates reflect repository history.",
+  highlights: ["Donor management and kotak infak collection workflows", "Setor Koin forms with period, nominal amount, payment method and notes", "QR scanning and generation, Firebase messaging, Crashlytics and Sentry integration"],
+  challenges: ["Coordinating donor records, collection amounts and transaction status across screens", "Supporting camera and storage permissions for field workflows"],
+  impact: "Brings donor records, coin collection entry and deposit history into one Android application.",
+  technologies: ["Kotlin", "Android SDK", "ViewBinding", "Retrofit", "Coroutines", "Paging 3", "Firebase", "Sentry"],
+  duration: "Repository activity: 6 months",
+  role: "Android Developer",
+  slug: "nucoin",
+  hue: 145,
+  layout: "phones",
+  tracks: ["Android"],
+  screens: shots("nucoin", [["Collection dashboard", "phone"], ["Donor selection", "phone"], ["Setor Koin", "phone"]])
+},
+{
   title: "SEO Pulse — Astro + FastAPI + PostgreSQL + n8n",
   dateRange: "Dec 2026",
   company: "Personal project (github.com/faridsavarudin/seo-pulse)",

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 const root = path.resolve('public/projects');
 const browser = await chromium.launch({ channel: 'chrome' });
 const jobs = [
+  ['nucoin', 1, 390, 845, 8], ['nucoin', 2, 390, 845, 8], ['nucoin', 3, 390, 845, 8],
   ['islamic-mind', 1, 390, 845, 8], ['islamic-mind', 2, 390, 845, 8], ['islamic-mind', 3, 390, 845, 8],
   ['gov-construction-monitoring', 2, 390, 845, 8],
   ['xora-connect', 2, 390, 845, 8],
@@ -62,6 +63,19 @@ try {
     for (let i = 0; i < seconds * 10; i++) {
       await page.evaluate(({ slug, n, t }) => {
         document.getAnimations().forEach(a => { a.currentTime = t * 1000; });
+        if (slug === 'nucoin') {
+          if (n === 1) document.querySelector('#total').textContent = `Rp ${Math.round(1250000 * Math.min(1,t/3)).toLocaleString('id-ID')}`;
+          if (n === 2) {
+            document.querySelectorAll('.donor').forEach((e,i) => e.style.background = t > 1 && i === 1 ? '#d9f2e2' : 'white');
+            document.querySelector('#detail').style.visibility = t >= 3 ? 'visible' : 'hidden';
+            document.querySelector('#detail').style.transform = `translateY(${Math.max(0,1-(t-3)*3)*25}px)`;
+          }
+          if (n === 3) {
+            document.querySelector('#nominal').value = '250000'.slice(0, Math.min(6,Math.floor(t*2)));
+            document.querySelector('#save').textContent = t > 5 ? 'Tersimpan' : t > 4 ? 'Menyimpan…' : 'Simpan';
+            document.querySelector('#success').style.visibility = t > 5 ? 'visible' : 'hidden';
+          }
+        }
         if (slug === 'islamic-mind' && n === 1) {
           const score = Math.round(80 * Math.min(1, t / 2.5));
           document.querySelector('.summary .vl').textContent = score;
@@ -175,6 +189,7 @@ try {
     }
     assert.notDeepEqual(fs.readFileSync(`${dir}/000.png`), fs.readFileSync(`${dir}/040.png`), `${slug}: frames must change`);
     const out = `${root}/${slug}/screen-${n}`;
+    fs.mkdirSync(`${root}/${slug}`, { recursive: true });
     fs.copyFileSync(`${dir}/040.png`, `${out}-still.png`);
     execFileSync('ffmpeg', ['-y','-loglevel','error','-framerate','10','-i',`${dir}/%03d.png`,'-filter_complex','[0:v]split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=none','-loop','0',`${out}.gif`]);
     console.log(`${slug}/${n}: animated frames verified`);
