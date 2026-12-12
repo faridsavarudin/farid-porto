@@ -57,7 +57,7 @@ export const projects: ProjectDetail[] = [
   hue: 145,
   layout: "phones",
   tracks: ["Android"],
-  screens: shots("nucoin", [["Collection dashboard", "phone"], ["Donor selection", "phone"], ["Setor Koin", "phone"]])
+  screens: shots("nucoin", [["Collection dashboard", "phone"], ["Donor selection", "phone"], ["Home", "phone"]])
 },
 {
   title: "SEO Pulse — Astro + FastAPI + PostgreSQL + n8n",
